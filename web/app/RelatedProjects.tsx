@@ -80,7 +80,7 @@ export default function RelatedProjects() {
           <span>
             A project by{" "}
             <a href="https://dreierlabs.com" style={{ color: "#8a84a0" }}>
-              Dreier Labs
+              Dreier Labs™
             </a>
             {" · "}
             <a href="https://dreierlabs.com/impressum.html" style={{ color: "#8a84a0" }}>
