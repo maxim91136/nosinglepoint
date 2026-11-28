@@ -20,6 +20,9 @@ jobs:
 
       - run: npm ci
 
+      - name: Unit tests (scoring)
+        run: npm test
+
       - run: npm run pipeline
 
       - name: Commit snapshot and score updates
