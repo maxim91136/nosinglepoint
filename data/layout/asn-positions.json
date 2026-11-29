@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-28T11:52:23.154Z",
-  "asn_count": 2481,
+  "generated_at": "2026-11-29T12:01:30.868Z",
+  "asn_count": 2482,
   "positions": [
     {
       "asn": "AS10010",
@@ -4215,6 +4215,15 @@
       "z": 0.36481548784412804
     },
     {
+      "asn": "AS199457",
+      "category": "Unknown",
+      "providerName": null,
+      "country": "DE",
+      "x": -0.9414739506392942,
+      "y": -0.2756900792882498,
+      "z": 0.1939633482121776
+    },
+    {
       "asn": "AS199524",
       "category": "Unknown",
       "providerName": null,
@@ -6729,7 +6738,7 @@
       "asn": "AS211019",
       "category": "Unknown",
       "providerName": null,
-      "country": "US",
+      "country": "AE",
       "x": 0.852438212946251,
       "y": -0.10402129661606957,
       "z": 0.5123755097185205
