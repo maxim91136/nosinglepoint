@@ -7,7 +7,7 @@
   "scripts": {
     "pipeline": "tsx src/pipeline/run.ts",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/scoring.test.ts"
+    "test": "tsx --test --experimental-test-coverage \"tests/*.test.*\""
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
