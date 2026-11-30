@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/" },
+  appleWebApp: { title: "NoSinglePoint" },
   openGraph: {
     type: "website",
     url: "https://nosinglepoint.com",
