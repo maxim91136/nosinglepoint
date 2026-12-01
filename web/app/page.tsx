@@ -83,7 +83,7 @@ export default function Home() {
               Single
             </span>
             Point
-            <span style={{ color: "#726c86", fontSize: "0.55em", fontStyle: "normal" }}>.com</span>
+            <span style={{ color: "#8a84a0", fontSize: "0.55em", fontStyle: "normal" }}>.com</span>
           </h1>
           <p
             style={{
@@ -155,7 +155,7 @@ export default function Home() {
             bottom: "1rem",
             left: "50%",
             transform: "translateX(-50%)",
-            color: "#726c86",
+            color: "#8a84a0",
             fontFamily: "system-ui, sans-serif",
             fontSize: "0.75rem",
             pointerEvents: "none",

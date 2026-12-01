@@ -108,7 +108,7 @@ function StatTile({
       >
         {value}
       </div>
-      {sub && <div style={{ fontSize: "0.75rem", color: "#726c86" }}>{sub}</div>}
+      {sub && <div style={{ fontSize: "0.75rem", color: "#8a84a0" }}>{sub}</div>}
     </div>
   );
 }
@@ -204,7 +204,7 @@ function ScoreCell({ value, avg, showAvg, dotColor }: { value: number; avg: numb
         </span>
       </div>
       {showAvg && (
-        <div style={{ color: "#726c86", fontSize: "0.72rem", fontVariantNumeric: "tabular-nums" }}>
+        <div style={{ color: "#8a84a0", fontSize: "0.72rem", fontVariantNumeric: "tabular-nums" }}>
           avg {fmtAvg(avg)}
         </div>
       )}
@@ -217,7 +217,7 @@ function ScoreRow({ row, showAvg }: { row: Row; showAvg: boolean }) {
     <tr>
       <td style={{ padding: "0.6rem 0.9rem", borderBottom: "1px solid #262234" }}>
         <div style={{ color: "#e8e6f0" }}>{row.label}</div>
-        <div style={{ fontSize: "0.72rem", color: "#726c86" }}>{row.note}</div>
+        <div style={{ fontSize: "0.72rem", color: "#8a84a0" }}>{row.note}</div>
       </td>
       <ScoreCell value={row.bitcoin} avg={row.bitcoinAvg} showAvg={showAvg} dotColor={COLOR_BITCOIN} />
       <ScoreCell value={row.tor} avg={row.torAvg} showAvg={showAvg} dotColor={COLOR_TOR} />
@@ -230,7 +230,7 @@ function SectionHeading({ title, subtitle }: { title: string; subtitle: string }
     <tr>
       <td colSpan={3} style={{ padding: "1.2rem 0.9rem 0.3rem" }}>
         <div style={{ fontSize: "0.85rem", fontWeight: 600, color: "#e8e6f0" }}>{title}</div>
-        <div style={{ fontSize: "0.72rem", color: "#726c86", marginTop: "0.1rem" }}>{subtitle}</div>
+        <div style={{ fontSize: "0.72rem", color: "#8a84a0", marginTop: "0.1rem" }}>{subtitle}</div>
       </td>
     </tr>
   );
@@ -289,7 +289,7 @@ export default function ScoreTable({ data }: { data: NetworkData }) {
 
         <Highlights data={data} />
 
-        <div style={{ overflowX: "auto", marginTop: "1.8rem" }}>
+        <div style={{ overflowX: "auto", marginTop: "1.8rem" }} tabIndex={0} role="region" aria-label="Table, scrolls sideways">
           <table style={{ width: "100%", borderCollapse: "collapse", minWidth: "28rem" }}>
             <thead>
               <tr>
@@ -298,7 +298,7 @@ export default function ScoreTable({ data }: { data: NetworkData }) {
                     textAlign: "left",
                     padding: "0 0.9rem 0.5rem",
                     fontSize: "0.75rem",
-                    color: "#726c86",
+                    color: "#8a84a0",
                     fontWeight: 500,
                   }}
                 >
@@ -348,7 +348,7 @@ export default function ScoreTable({ data }: { data: NetworkData }) {
           </table>
         </div>
 
-        <p style={{ fontSize: "0.72rem", color: "#726c86", marginTop: "1.2rem" }}>
+        <p style={{ fontSize: "0.72rem", color: "#8a84a0", marginTop: "1.2rem" }}>
           {fmt(data.bitcoin.node_count)} Bitcoin nodes ({" "}
           <a href="https://bitnodes.io" style={{ color: "#8a84a0" }}>
             bitnodes.io

@@ -29,7 +29,7 @@ export default function RelatedProjects() {
       }}
     >
       <div style={{ maxWidth: "44rem", margin: "0 auto" }}>
-        <div style={{ fontSize: "0.72rem", color: "#57516b", letterSpacing: "0.05em", marginBottom: "0.9rem" }}>
+        <div style={{ fontSize: "0.72rem", color: "#8a84a0", letterSpacing: "0.05em", marginBottom: "0.9rem" }}>
           PART OF A SERIES ON NETWORK DECENTRALIZATION
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
@@ -65,35 +65,35 @@ export default function RelatedProjects() {
             justifyContent: "space-between",
             gap: "0.5rem",
             fontSize: "0.78rem",
-            color: "#57516b",
+            color: "#8a84a0",
           }}
         >
           <span>
             Built by{" "}
-            <a href="https://github.com/maxim91136" style={{ color: "#8a84a0" }}>
+            <a href="https://github.com/maxim91136" style={{ color: "#8a84a0", display: "inline-block", padding: "5px 0" }}>
               maxim91136
             </a>
           </span>
-          <a href="https://github.com/maxim91136/nosinglepoint" style={{ color: "#8a84a0" }}>
+          <a href="https://github.com/maxim91136/nosinglepoint" style={{ color: "#8a84a0", display: "inline-block", padding: "5px 0" }}>
             View source on GitHub
           </a>
           <span>
             A project by{" "}
-            <a href="https://dreierlabs.com" style={{ color: "#8a84a0" }}>
+            <a href="https://dreierlabs.com" style={{ color: "#8a84a0", display: "inline-block", padding: "5px 0" }}>
               Dreier Labs™
             </a>
             {" · "}
-            <a href="https://dreierlabs.com/impressum.html" style={{ color: "#8a84a0" }}>
+            <a href="https://dreierlabs.com/impressum.html" style={{ color: "#8a84a0", display: "inline-block", padding: "5px 0" }}>
               Impressum
             </a>
             {" · "}
-            <a href="https://dreierlabs.com/datenschutz.html" style={{ color: "#8a84a0" }}>
+            <a href="https://dreierlabs.com/datenschutz.html" style={{ color: "#8a84a0", display: "inline-block", padding: "5px 0" }}>
               Datenschutz
             </a>
           </span>
           <a
             href={`https://github.com/maxim91136/nosinglepoint/releases/tag/v${pkg.version}`}
-            style={{ color: "#8a84a0" }}
+            style={{ color: "#8a84a0", display: "inline-block", padding: "5px 0" }}
           >
             v{pkg.version}
           </a>
