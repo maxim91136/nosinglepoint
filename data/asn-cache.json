@@ -194228,7 +194228,7 @@
     "asn": "AS5",
     "asName": "Unknown",
     "cc": "1984-02-02",
-    "resolvedAt": "2026-12-01T19:45:35.347Z"
+    "resolvedAt": "2026-12-01T21:13:01.620Z"
   },
   "45.32.28.24": {
     "asn": "AS20473",
@@ -267075,5 +267075,269 @@
     "asName": "M247 - M247 Europe SRL, RO",
     "cc": "RO",
     "resolvedAt": "2026-12-01T19:45:35.699Z"
+  },
+  "83.51.117.28": {
+    "asn": "AS3352",
+    "asName": "Telefonica_de_EspaNa - TELEFONICA DE ESPANA S.A.U., ES",
+    "cc": "ES",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2a00:23c8:9641:e801:7c57:1e04:32a9:f43d": {
+    "asn": "AS2856",
+    "asName": "BT-UK-AS - British Telecommunications Limited, GB",
+    "cc": "GB",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2600:1700:488:10:c47c:362e:e868:1426": {
+    "asn": "AS7018",
+    "asName": "ATT-INTERNET4 - AT&T Enterprises, LLC, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "95.235.253.191": {
+    "asn": "AS3269",
+    "asName": "ASN-IBSNAZ - Telecom Italia S.p.A., IT",
+    "cc": "IT",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2409:8a4c:e6:1cc0:95d9:5211:dddd:6de4": {
+    "asn": "AS9808",
+    "asName": "CHINAMOBILE-CN - China Mobile Communications Group Co., Ltd., CN",
+    "cc": "CN",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2a01:e0a:e5a:9e0:c9c6:8d39:fabe:8397": {
+    "asn": "AS12322",
+    "asName": "PROXAD - Free SAS, FR",
+    "cc": "FR",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2607:73c0:2402:ed00:39d8:6be8:cb68:90c0": {
+    "asn": "AS18731",
+    "asName": "CITYSIDE-01 - Cityside Fiber, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "170.75.136.83": {
+    "asn": "AS18632",
+    "asName": "VOLCANO-VISION - Volcano Vision, Inc., US",
+    "cc": "US",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "71.36.32.204": {
+    "asn": "AS209",
+    "asName": "CENTURYLINK-US-LEGACY-QWEST - CenturyLink Communications, LLC, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "86.60.135.237": {
+    "asn": "AS39699",
+    "asName": "SSPOY-AS - Lounea Palvelut Oy, FI",
+    "cc": "FI",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "172.110.177.195": {
+    "asn": "AS399337",
+    "asName": "NETCRAWLER-INC - Netcrawler Inc, CA",
+    "cc": "CA",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "72.105.82.145": {
+    "asn": "AS6167",
+    "asName": "CELLCO-PART - Verizon Business, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2804:1124:fdad:5400:5b92:7b49:25c6:df3d": {
+    "asn": "AS53142",
+    "asName": "AS53142 - Friburgo Online LTDA ME, BR",
+    "cc": "BR",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2a01:e0a:1196:7950:7006:b9f5:3848:7fa3": {
+    "asn": "AS12322",
+    "asName": "PROXAD - Free SAS, FR",
+    "cc": "FR",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2806:264:4486:41:7d70:c855:98ba:8339": {
+    "asn": "AS13999",
+    "asName": "AS13999 - Mega Cable, S.A. de C.V., MX",
+    "cc": "MX",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2a02:1210:400d:4600:e810:1c7:f4d3:f87e": {
+    "asn": "AS3303",
+    "asName": "SWISSCOM - Swisscom (Schweiz) AG, CH",
+    "cc": "CH",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "209.89.240.176": {
+    "asn": "AS852",
+    "asName": "ASN852 - TELUS Communications Inc., CA",
+    "cc": "CA",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2a00:d420:5:8800:5b31:96e1:857f:f78b": {
+    "asn": "AS15600",
+    "asName": "QUICKLINE - Quickline AG, CH",
+    "cc": "CH",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2804:5b40:aa48:8100:b451:a12a:2aca:9368": {
+    "asn": "AS268829",
+    "asName": "AS268829 - ZUTTEL FIBRA LTDA, BR",
+    "cc": "BR",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2001:1c04:698:3114::2": {
+    "asn": "AS33915",
+    "asName": "TNF-AS - Vodafone Libertel B.V., NL",
+    "cc": "NL",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2.242.11.86": {
+    "asn": "AS6805",
+    "asName": "TDDE-ASN1 - Telefonica Germany GmbH & Co.OHG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2001:ee0:4f13:9d10:48b:72f2:8840:a41": {
+    "asn": "AS45899",
+    "asName": "VNPT-AS-VN - VNPT Corp, VN",
+    "cc": "VN",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2a02:8308:216:6f00:2047:8980:cf7a:9e34": {
+    "asn": "AS16019",
+    "asName": "VODAFONE-CZ-AS - Vodafone Czech Republic a.s., CZ",
+    "cc": "CZ",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2a02:810b:5186:6400::2d88": {
+    "asn": "AS3209",
+    "asName": "VODANET - Vodafone GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "62.27.220.159": {
+    "asn": "AS12312",
+    "asName": "ECOTEL - ecotel communication ag, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2a01:e0a:887:9a30:6c5b:4423:45b1:76c5": {
+    "asn": "AS12322",
+    "asName": "PROXAD - Free SAS, FR",
+    "cc": "FR",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2604:a880:cad:d0:0:1:ccde:1001": {
+    "asn": "AS14061",
+    "asName": "DIGITALOCEAN-ASN - DigitalOcean, LLC, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "188.109.36.135": {
+    "asn": "AS3209",
+    "asName": "VODANET - Vodafone GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "89.245.97.144": {
+    "asn": "AS8881",
+    "asName": "VERSATEL - 1&1 Versatel GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "94.126.205.89": {
+    "asn": "AS210656",
+    "asName": "YACLOUDBMS - Yandex.Cloud LLC, RU",
+    "cc": "RU",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2001:16a2:f34f:6700:c827:5287:ee59:2016": {
+    "asn": "AS25019",
+    "asName": "SAUDINETSTC-AS - Saudi Telecom Company JSC, SA",
+    "cc": "SA",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "66.196.28.203": {
+    "asn": "AS7459",
+    "asName": "GRANDECOM-AS1 - Grande Communications Networks, LLC, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "23.95.187.197": {
+    "asn": "AS36352",
+    "asName": "AS-COLOCROSSING - HostPapa, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "2605:c900:800:9870::f5e": {
+    "asn": "AS26223",
+    "asName": "SILVERSTAR-TELEPHONE - Silver Star Communications, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "185.144.71.37": {
+    "asn": "AS51202",
+    "asName": "NUXOA - NUXOA GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "185.144.71.79": {
+    "asn": "AS51202",
+    "asName": "NUXOA - NUXOA GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "189.230.175.145": {
+    "asn": "AS8151",
+    "asName": "AS8151 - UNINET, MX",
+    "cc": "MX",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "100.35.77.36": {
+    "asn": "AS701",
+    "asName": "UUNET - Verizon Business, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "85.253.10.38": {
+    "asn": "AS2586",
+    "asName": "ELISAEE-AS - Elisa Eesti AS, EE",
+    "cc": "EE",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "204.44.119.2": {
+    "asn": "AS136258",
+    "asName": "ONEPROVIDER-AS - BrainStorm Network, Inc, CA",
+    "cc": "US",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "217.156.67.221": {
+    "asn": "AS48753",
+    "asName": "AVAHOHST - AVA HOST SRL, MD",
+    "cc": "RO",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "37.115.249.52": {
+    "asn": "AS15895",
+    "asName": "KSNET-AS - _Kyivstar_ PJSC, UA",
+    "cc": "UA",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "179.37.95.175": {
+    "asn": "AS22927",
+    "asName": "AS22927 - Telefonica de Argentina, AR",
+    "cc": "AR",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
+  },
+  "185.230.162.21": {
+    "asn": "AS51202",
+    "asName": "NUXOA - NUXOA GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-01T21:13:02.126Z"
   }
 }
