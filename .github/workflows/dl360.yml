@@ -1,0 +1,34 @@
+name: dl360
+# Holt einmal täglich das aktuelle Dreier-Labs-360-Siegel dieser Seite von dreierlabs.com und legt es als eigene Datei ab.
+# So baut der Besucher keine Verbindung zu einer fremden Adresse auf. Vorgabe: dreierlabs, audit/MARKE.md.
+on:
+  schedule:
+    - cron: "37 7 * * *"   # nach den Audit-Läufen bei Dreier Labs
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: dl360
+jobs:
+  siegel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Siegel holen und prüfen
+        run: |
+          set -euo pipefail
+          curl -fsS --max-time 30 --retry 2 -A "dreierlabs-dl360" "https://dreierlabs.com/audit/siegel/dl360-nosinglepoint.com-klein.svg" -o /tmp/dl360.svg
+          head -c 200 /tmp/dl360.svg | grep -q "^<svg "
+          if grep -qiE "<script|javascript:|on[a-z]+=|<foreignObject|xlink:href=\"http" /tmp/dl360.svg; then echo "Siegel enthält Unerlaubtes"; exit 1; fi
+          test "$(stat -c%s /tmp/dl360.svg)" -lt 100000
+          cp /tmp/dl360.svg web/public/dl360.svg
+      - name: Speichern, falls geändert
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/public/dl360.svg
+          if git diff --cached --quiet; then echo "unverändert"; exit 0; fi
+          git commit -m "DL-360-Siegel aktualisiert"
+          git pull --rebase
+          git push

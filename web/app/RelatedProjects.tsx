@@ -97,6 +97,17 @@ export default function RelatedProjects() {
           >
             v{pkg.version}
           </a>
+          {/* Dreier-Labs-360-Siegel: Bild liegt als /dl360.svg auf dieser Seite, täglicher Abgleich per .github/workflows/dl360.yml (Vorgabe Dreier Labs) */}
+          <a
+            id="dl360-marke"
+            href="https://dreierlabs.com/en/audit/#dl360-nosinglepoint.com"
+            title="Dreier Labs 360 Seal: current result on dreierlabs.com"
+            style={{ color: "#8a84a0", display: "inline-flex", alignItems: "center", gap: 10, minHeight: 44, textDecoration: "underline", textUnderlineOffset: 3 }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/dl360.svg" width={44} height={44} alt="" style={{ width: 44, height: 44, flex: "none" }} />
+            Dreier Labs 360 Seal ↗
+          </a>
         </div>
       </div>
     </section>
