@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - name: Siegel holen und prüfen
         run: |
           set -euo pipefail
@@ -23,6 +25,8 @@ jobs:
           test "$(stat -c%s /tmp/dl360.svg)" -lt 100000
           cp /tmp/dl360.svg web/public/dl360.svg
       - name: Speichern, falls geändert
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -31,4 +35,6 @@ jobs:
           if git diff --cached --quiet; then echo "unverändert"; exit 0; fi
           git commit -m "DL-360-Siegel aktualisiert"
           git pull --rebase
-          git push
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" push
