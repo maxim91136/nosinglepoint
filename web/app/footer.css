@@ -84,3 +84,21 @@
     margin-left: 0;
   }
 }
+@media (max-width: 900px) {
+  .footer {
+    padding-top: var(--s6);
+  }
+  .footer-brand p,
+  .footer-series li span {
+    display: none;
+  }
+  .footer-series ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s5);
+  }
+  .footer-bottom {
+    gap: 0 var(--s4);
+    margin-top: var(--s5);
+  }
+}

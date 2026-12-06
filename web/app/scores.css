@@ -146,3 +146,19 @@
     width: 30%;
   }
 }
+.score-more {
+  margin-top: var(--s6);
+}
+.score-more > summary {
+  list-style: none;
+  width: fit-content;
+}
+.score-more > summary::-webkit-details-marker {
+  display: none;
+}
+.score-more[open] > summary {
+  margin-bottom: var(--s2);
+}
+.score-more .score-facts {
+  margin-top: var(--s3);
+}

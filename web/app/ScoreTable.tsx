@@ -2,6 +2,7 @@
 // 7-day average beside each value and a few supporting facts underneath.
 
 import type { NetworkData, NetworkNode, Side } from "./networkData";
+import Fold from "./Fold";
 import "./scores.css";
 
 function fmt(n: number): string {
@@ -138,7 +139,7 @@ export default function ScoreTable({ data }: { data: NetworkData }) {
   const shared = data.connections[0] ? data.nodes.find((n) => n.asn === data.connections[0]!.asn) : undefined;
 
   return (
-    <section className="section" id="scores" aria-labelledby="scores-title">
+    <Fold id="scores" title="Today’s scores" summary={`Bitcoin ${data.bitcoin.nakamoto_infra}, Tor ${data.tor.nakamoto_infra}: providers that hold half`}>
       <div className="wrap section-grid">
         <div className="rail">
           <div className="rail-sticky">
@@ -166,6 +167,8 @@ export default function ScoreTable({ data }: { data: NetworkData }) {
             <MetricRow key={m.name} m={m} showAvg={showAvg} />
           ))}
 
+          <details className="score-more">
+            <summary className="btn">More figures: counts, largest hosts, countries</summary>
           <table className="score-facts">
             <caption className="sr-only">Supporting facts</caption>
             <thead>
@@ -215,6 +218,7 @@ export default function ScoreTable({ data }: { data: NetworkData }) {
               </tr>
             </tbody>
           </table>
+          </details>
 
           {shared && (
             <p className="score-shared">
@@ -234,6 +238,6 @@ export default function ScoreTable({ data }: { data: NetworkData }) {
           </p>
         </div>
       </div>
-    </section>
+    </Fold>
   );
 }

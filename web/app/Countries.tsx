@@ -2,6 +2,7 @@
 // and Tor relays are registered, and how few countries hold half.
 
 import type { CountrySide, NetworkData } from "./networkData";
+import Fold from "./Fold";
 import "./countries.css";
 
 const regionNames = (() => {
@@ -67,7 +68,7 @@ export default function Countries({ data }: { data: NetworkData }) {
   const same = btcHalf.length === torHalf.length && btcHalf.every((x) => torHalf.includes(x));
 
   return (
-    <section className="section" id="countries" aria-labelledby="countries-title">
+    <Fold id="countries" title="Which countries" summary={same ? `${listNames(btcHalf).replace(/^the /, "The ")} hold half of both` : `${btcHalf.length} countries for Bitcoin, ${torHalf.length} for Tor`}>
       <div className="wrap section-grid">
         <div className="rail">
           <div className="rail-sticky">
@@ -89,6 +90,6 @@ export default function Countries({ data }: { data: NetworkData }) {
           <Column name="Tor" unit="relays" side={c.tor} dot="dot-tor" />
         </div>
       </div>
-    </section>
+    </Fold>
   );
 }

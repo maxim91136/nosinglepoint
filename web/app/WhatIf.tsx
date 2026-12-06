@@ -11,6 +11,7 @@ import { COLOR_BITCOIN, COLOR_TOR } from "./colors";
 /** Shown switched off on first load so the effect is visible at once (Hetzner). */
 const DEFAULT_OFF = "AS24940";
 import type { NetworkData, NetworkNode, Side } from "./networkData";
+import Fold from "./Fold";
 import "./whatif.css";
 
 const CHOICES = 12;
@@ -192,6 +193,10 @@ export default function WhatIf({ data }: { data: NetworkData }) {
   const valid = known;
   const [off, setOff] = useState<Set<string>>(new Set());
   const [copied, setCopied] = useState(false);
+  const [allChips, setAllChips] = useState(true);
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 900px)").matches) setAllChips(false);
+  }, []);
 
   useEffect(() => {
     const fromHash = readHash(valid);
@@ -232,7 +237,7 @@ export default function WhatIf({ data }: { data: NetworkData }) {
   };
 
   return (
-    <section className="section whatif" id="whatif" aria-labelledby="whatif-title">
+    <Fold id="whatif" className="whatif" title="What if a provider goes down?" summary={off.size > 0 ? `${off.size} off: Bitcoin −${pct(btc.lostShare)}, Tor −${pct(tor.lostShare)}` : "Switch providers off"}>
       <div className="wrap section-grid">
         <div className="rail">
           <div className="rail-sticky">
@@ -282,7 +287,7 @@ export default function WhatIf({ data }: { data: NetworkData }) {
             {CHOICES} providers that matter most to both networks together:
           </p>
           <div className="whatif-chips" role="group" aria-label="Hosting providers">
-            {choices.map((n) => {
+            {(allChips ? choices : choices.filter((n, i) => i < 6 || off.has(n.asn))).map((n) => {
               const pressed = off.has(n.asn);
               return (
                 <button
@@ -306,8 +311,13 @@ export default function WhatIf({ data }: { data: NetworkData }) {
               );
             })}
           </div>
+          {!allChips && (
+            <button type="button" className="btn whatif-more" onClick={() => setAllChips(true)}>
+              Show all {choices.length} providers
+            </button>
+          )}
         </div>
       </div>
-    </section>
+    </Fold>
   );
 }

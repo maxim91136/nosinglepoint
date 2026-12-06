@@ -7,6 +7,7 @@
 import { useMemo, useState, type PointerEvent } from "react";
 import { COLOR_BITCOIN, COLOR_TOR } from "./colors";
 import type { HistoryDay, HistoryPoint, Side } from "./networkData";
+import Fold from "./Fold";
 import "./trends.css";
 
 type MetricKey = "count" | "nn" | "ni" | "hhi" | "nc";
@@ -211,6 +212,7 @@ function Sparkline({ points, color, label }: { points: Point[]; color: string; l
 
 export default function Trends({ history }: { history: HistoryDay[] }) {
   const [range, setRange] = useState<number>(90);
+  const [net, setNet] = useState<TrendSide>("bitcoin");
 
   const visible = useMemo(() => {
     if (range === 0 || history.length === 0) return history;
@@ -220,9 +222,10 @@ export default function Trends({ history }: { history: HistoryDay[] }) {
   }, [history, range]);
 
   if (history.length < 2) return null;
+  const shownSides = SIDES.filter(({ side }) => side !== "lightning" || history.filter((d) => d.lightning).length >= 7);
 
   return (
-    <section className="section trends" id="trends" aria-labelledby="trends-title">
+    <Fold id="trends" className="trends" title="Over time" summary={`${history.length} days of history`}>
       <div className="wrap section-grid">
         <div className="rail">
           <div className="rail-sticky">
@@ -231,6 +234,13 @@ export default function Trends({ history }: { history: HistoryDay[] }) {
               {history.length} daily snapshots since {shortDate(history[0]!.date)}. Green means a network got more
               spread out, red more concentrated.
             </p>
+            <div className="seg trends-net" role="group" aria-label="Network">
+              {shownSides.map(({ side, name }) => (
+                <button key={side} type="button" aria-pressed={net === side} onClick={() => setNet(side)}>
+                  {name}
+                </button>
+              ))}
+            </div>
             <div className="seg" role="group" aria-label="Time range">
               {RANGES.map((r) => (
                 <button key={r.label} type="button" aria-pressed={range === r.days} onClick={() => setRange(r.days)}>
@@ -241,7 +251,7 @@ export default function Trends({ history }: { history: HistoryDay[] }) {
           </div>
         </div>
         <div className="stage">
-        {SIDES.filter(({ side }) => side !== "lightning" || history.filter((d) => d.lightning).length >= 7).map(({ side, name, color }) => (
+        {SIDES.filter(({ side }) => side === net).map(({ side, name, color }) => (
           <div key={side} className="trends-network">
             <h3>
               <span className="trends-swatch" style={{ background: color }} />
@@ -275,6 +285,6 @@ export default function Trends({ history }: { history: HistoryDay[] }) {
         ))}
         </div>
       </div>
-    </section>
+    </Fold>
   );
 }

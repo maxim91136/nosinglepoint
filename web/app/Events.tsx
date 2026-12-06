@@ -7,6 +7,7 @@
 
 import { useEffect, useState } from "react";
 import type { NetworkEvent } from "./networkData";
+import Fold from "./Fold";
 import "./events.css";
 
 const SHOW = 6;
@@ -26,6 +27,10 @@ const TONE_MARK = { better: "▲", worse: "▼", neutral: "•" } as const;
 
 export default function Events({ events }: { events: NetworkEvent[] }) {
   const [all, setAll] = useState(false);
+  const [show, setShow] = useState(SHOW);
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 900px)").matches) setShow(3);
+  }, []);
   const [lastVisit, setLastVisit] = useState<string | null>(null);
 
   useEffect(() => {
@@ -39,11 +44,11 @@ export default function Events({ events }: { events: NetworkEvent[] }) {
   }, [events]);
 
   if (events.length === 0) return null;
-  const shown = all ? events : events.slice(0, SHOW);
+  const shown = all ? events : events.slice(0, show);
   const newCount = lastVisit ? events.filter((e) => e.date > lastVisit).length : 0;
 
   return (
-    <section className="section events" id="events" aria-labelledby="events-title">
+    <Fold id="events" className="events" title="What changed" summary={newCount > 0 ? `${newCount} new since your last visit` : `${events.length} changes, latest ${longDate(events[0]!.date)}`}>
       <div className="wrap section-grid">
         <div className="rail">
           <div className="rail-sticky">
@@ -80,13 +85,13 @@ export default function Events({ events }: { events: NetworkEvent[] }) {
           })}
         </ol>
 
-        {events.length > SHOW && (
+        {events.length > show && (
           <button type="button" className="btn events-more" onClick={() => setAll(!all)} aria-expanded={all}>
             {all ? "Show fewer" : `Show all ${events.length}`}
           </button>
         )}
         </div>
       </div>
-    </section>
+    </Fold>
   );
 }

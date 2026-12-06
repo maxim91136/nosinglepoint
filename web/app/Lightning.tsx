@@ -2,6 +2,7 @@
 // many of its largest providers also carry Bitcoin nodes and Tor relays.
 
 import type { LightningSummary } from "./networkData";
+import Fold from "./Fold";
 import "./lightning.css";
 
 function fmt(n: number): string {
@@ -15,7 +16,7 @@ export default function Lightning({ l }: { l: LightningSummary }) {
   const hollow = l.top.filter((h) => h.share >= 3 && h.capacityShare < 0.1).map((h) => h.name);
 
   return (
-    <section className="section" id="lightning" aria-labelledby="lightning-title">
+    <Fold id="lightning" title="A third network: Lightning" summary={`${l.nakamoto_capacity} providers hold half of the money`}>
       <div className="wrap section-grid">
         <div className="rail">
           <div className="rail-sticky">
@@ -116,6 +117,6 @@ export default function Lightning({ l }: { l: LightningSummary }) {
           </p>
         </div>
       </div>
-    </section>
+    </Fold>
   );
 }

@@ -216,3 +216,6 @@
     left: 12px;
   }
 }
+.whatif-more {
+  margin-top: var(--s3);
+}

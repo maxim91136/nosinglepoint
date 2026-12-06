@@ -138,3 +138,11 @@
 .trend-card:last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
+.trends-net {
+  display: flex;
+  width: fit-content;
+  margin-bottom: var(--s3);
+}
+.trends .rail .seg + .seg {
+  margin-top: 0;
+}
