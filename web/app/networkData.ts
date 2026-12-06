@@ -72,6 +72,8 @@ export interface NetworkData {
   connections: Connection[];
   history?: HistoryDay[];
   events?: NetworkEvent[];
+  /** Providers with their own page under /hosts/<slug>. */
+  hostSlugs?: string[];
   rollingAverage: {
     window_days: number;
     bitcoin: RollingAverageStats;

@@ -42,7 +42,7 @@ function topHost(nodes: NetworkNode[], side: Side) {
     total += count(n, side);
     if (!best || count(n, side) > count(best, side)) best = n;
   }
-  return best ? { name: hostLabel(best), share: total > 0 ? (count(best, side) / total) * 100 : 0 } : null;
+  return best ? { name: hostLabel(best), asn: best.asn, share: total > 0 ? (count(best, side) / total) * 100 : 0 } : null;
 }
 
 function distinct(nodes: NetworkNode[], side: Side, key: "asn" | "country"): number {
@@ -53,6 +53,11 @@ function distinct(nodes: NetworkNode[], side: Side, key: "asn" | "country"): num
     if (v !== "??") set.add(v);
   }
   return set.size;
+}
+
+/** Name linked to the provider's own page when it has one. */
+function HostLink({ data, asn, name }: { data: NetworkData; asn: string; name: string }) {
+  return data.hostSlugs?.includes(asn.toLowerCase()) ? <a href={`/hosts/${asn.toLowerCase()}`}>{name}</a> : <>{name}</>;
 }
 
 interface Metric {
@@ -190,11 +195,11 @@ export default function ScoreTable({ data }: { data: NetworkData }) {
               <tr>
                 <th scope="row">Largest host</th>
                 <td>
-                  {btcTop?.name}
+                  {btcTop && <HostLink data={data} asn={btcTop.asn} name={btcTop.name} />}
                   <span className="fact-sub num">{btcTop && fmtPct(btcTop.share)}</span>
                 </td>
                 <td>
-                  {torTop?.name}
+                  {torTop && <HostLink data={data} asn={torTop.asn} name={torTop.name} />}
                   <span className="fact-sub num">{torTop && fmtPct(torTop.share)}</span>
                 </td>
               </tr>
@@ -215,7 +220,7 @@ export default function ScoreTable({ data }: { data: NetworkData }) {
             <p className="score-shared">
               <span className="legend-line" aria-hidden="true" />
               <span>
-                The provider that matters most to both networks together is <strong>{hostLabel(shared)}</strong>, with{" "}
+                The provider that matters most to both networks together is <strong><HostLink data={data} asn={shared.asn} name={hostLabel(shared)} /></strong>, with{" "}
                 {fmt(shared.bitcoinCount)} Bitcoin nodes and {fmt(shared.torCount)} Tor relays.
               </span>
             </p>

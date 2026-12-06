@@ -5,6 +5,7 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { detectEvents } from "./events.mjs";
 import { buildReports, monthLabel } from "./reports.mjs";
+import { buildHosts } from "./hosts.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const SNAPSHOTS_DIR = path.join(ROOT, "data", "snapshots");
@@ -123,6 +124,11 @@ const history = readdirSync(SNAPSHOTS_DIR)
 const allEvents = detectEvents(history);
 const events = allEvents.slice(0, 60);
 const reports = buildReports(history, hostName, allEvents, snapshotFile.replace(".json", ""));
+const hosts = buildHosts(history, (asn) => ({
+  name: hostName(asn),
+  country: positionByAsn.get(asn)?.country ?? "??",
+  category: positionByAsn.get(asn)?.category ?? "Unknown",
+}));
 
 const output = {
   generated_at: new Date().toISOString(),
@@ -150,6 +156,7 @@ const output = {
     tor: { ...tor, top: undefined, topShare: undefined, dist: undefined },
   })),
   events,
+  hostSlugs: hosts.map((h) => h.slug),
   rollingAverage: {
     window_days: rollingAverages.window_days,
     bitcoin: {
@@ -174,7 +181,16 @@ const SITE = "https://nosinglepoint.com";
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // Monthly reports: open data file for the /reports pages, plus sitemap entries.
 writeFileSync(path.join(OUT_DIR, "reports.json"), JSON.stringify(reports));
-const sitemapUrls = ["/", "/guide", "/guide/de", "/reports", ...reports.map((r) => `/reports/${r.month}`)];
+writeFileSync(path.join(OUT_DIR, "hosts.json"), JSON.stringify(hosts));
+const sitemapUrls = [
+  "/",
+  "/guide",
+  "/guide/de",
+  "/reports",
+  ...reports.map((r) => `/reports/${r.month}`),
+  "/hosts",
+  ...hosts.map((h) => `/hosts/${h.slug}`),
+];
 writeFileSync(
   path.join(import.meta.dirname, "..", "public", "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>
@@ -183,7 +199,7 @@ ${sitemapUrls.map((u) => `  <url><loc>https://nosinglepoint.com${u}</loc></url>`
 </urlset>
 `,
 );
-console.log(`Wrote ${reports.length} monthly reports`);
+console.log(`Wrote ${reports.length} monthly reports, ${hosts.length} host profiles`);
 
 const reportEntries = reports.slice(0, 12).map(
   (r) => `  <entry>

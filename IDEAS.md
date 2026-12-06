@@ -12,7 +12,7 @@
 - [x] **Beginner guide (EN/DE).** Done 2026-12-06. Own page: what a node, a relay, an ASN, Nakamoto and HHI are, with small pictures; linked from the intro.
 - [x] **Short videos.** First clip 2026-12-06 (video/whatif.py), on the site as the 30-second intro. 20–40 s vertical clips from the real data ("What if Hetzner goes down?", "Tor this month"), rebuilt from the snapshots so they stay true.
 - [x] **Monthly report.** Done 2026-12-06 (/reports). Auto-generated "State of the networks" page at month end, archived.
-- [ ] **Provider pages.** One page per major host with its share in Bitcoin and Tor over time.
+- [x] **Provider pages.** Done 2026-12-06 (/hosts, top 40). One page per major host with its share in Bitcoin and Tor over time.
 - [ ] **Country level.** Nakamoto by jurisdiction (country codes are already in the ASN cache).
 - [ ] **More networks.** Lightning, Ethereum nodes, Nostr relays, Monero, Mastodon instances.
 - [ ] **Embeddable badge + documented open data.**

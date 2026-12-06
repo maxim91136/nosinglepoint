@@ -171,23 +171,32 @@ function Result({
 }
 
 export default function WhatIf({ data }: { data: NetworkData }) {
+  // A shared link may name a provider outside the top list (e.g. from a provider page): add it as an extra button.
+  const [extra, setExtra] = useState<string[]>([]);
   const choices = useMemo(() => {
     const bt = data.bitcoin.resolved_count ?? data.bitcoin.node_count;
     const tt = data.tor.relay_count;
-    return [...data.nodes]
+    const top = [...data.nodes]
       .map((n) => ({ node: n, weight: n.bitcoinCount / bt + n.torCount / tt }))
       .sort((a, b) => b.weight - a.weight)
       .slice(0, CHOICES)
       .map((c) => c.node);
-  }, [data]);
+    const more = extra
+      .filter((a) => !top.some((n) => n.asn === a))
+      .map((a) => data.nodes.find((n) => n.asn === a))
+      .filter((n): n is NetworkNode => Boolean(n));
+    return [...top, ...more];
+  }, [data, extra]);
 
-  const valid = useMemo(() => new Set(choices.map((c) => c.asn)), [choices]);
+  const known = useMemo(() => new Set(data.nodes.map((n) => n.asn)), [data]);
+  const valid = known;
   const [off, setOff] = useState<Set<string>>(new Set());
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const fromHash = readHash(valid);
     if (fromHash.size > 0) {
+      setExtra([...fromHash]);
       setOff(fromHash);
       document.getElementById("whatif")?.scrollIntoView();
     } else if (valid.has(DEFAULT_OFF)) {
@@ -234,6 +243,9 @@ export default function WhatIf({ data }: { data: NetworkData }) {
             </p>
             <p className="whatif-model">
               Simple model: everything at a provider goes down with it, nothing moves elsewhere.
+            </p>
+            <p>
+              <a href="/hosts">Profiles of the 40 most important providers</a>
             </p>
             <div className="whatif-actions">
               <button type="button" className="btn" onClick={() => update(new Set(choices.slice(0, 3).map((c) => c.asn)))}>

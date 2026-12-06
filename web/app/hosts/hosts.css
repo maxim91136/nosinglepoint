@@ -1,0 +1,137 @@
+/* Hosting provider pages. */
+.muted {
+  color: var(--muted) !important;
+}
+.hosts-scroll {
+  overflow-x: auto;
+  max-width: 860px;
+}
+.hosts-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.hosts-table th,
+.hosts-table td {
+  text-align: left;
+  padding: var(--s3) var(--s4) var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: baseline;
+}
+.hosts-table thead th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.hosts-table thead .dot {
+  margin-right: 4px;
+  vertical-align: 1px;
+}
+.hosts-table tbody th {
+  font-weight: 500;
+}
+.hosts-table .r {
+  text-align: right;
+}
+.hosts-table td {
+  color: var(--text);
+}
+.hosts-asn {
+  display: block;
+  font-size: 12px;
+  color: var(--faint);
+  margin-top: 2px;
+}
+
+.host-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  gap: var(--s6);
+  align-items: start;
+}
+.host-side-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.host-big {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--text);
+  margin-top: var(--s3);
+}
+.host-sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: var(--s2);
+}
+.host-outage {
+  border-left: 1px solid var(--line);
+  padding-left: var(--s6);
+}
+.host-outage h2,
+.host-history h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--text);
+  margin: 0 0 var(--s3);
+}
+.host-outage p {
+  font-size: 15px;
+  color: var(--text-2);
+  margin: 0 0 var(--s4);
+  max-width: 60ch;
+}
+.host-history {
+  margin-top: var(--s8);
+  padding-top: var(--s7);
+  border-top: 1px solid var(--line);
+}
+.host-chart {
+  margin: 0;
+  max-width: 860px;
+}
+.host-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.host-chart figcaption {
+  font-size: 13px;
+  color: var(--faint);
+  margin-top: var(--s2);
+}
+@media (max-width: 900px) {
+  .host-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .host-outage {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: var(--s5) 0 0;
+  }
+  .host-big {
+    font-size: 44px;
+  }
+}
+.host-chart-narrow {
+  display: none;
+}
+@media (max-width: 640px) {
+  .host-chart-wide {
+    display: none;
+  }
+  .host-chart-narrow {
+    display: block;
+  }
+}

@@ -19,6 +19,9 @@ export function ReportShell({ children }: { children: React.ReactNode }) {
             <a href="/reports" className="btn btn-quiet">
               Reports
             </a>
+            <a href="/hosts" className="btn btn-quiet topbar-guide">
+              Providers
+            </a>
             <a href="/guide" className="btn btn-quiet topbar-guide">
               Guide
             </a>
