@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { nakamotoCoefficient, herfindahlIndex } from "./scoring.js";
 import type { AsnInfo } from "./asnLookup.js";
+import type { LightningSnapshot } from "./sources/lightning.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SNAPSHOTS_DIR = path.join(__dirname, "..", "..", "data", "snapshots");
@@ -24,6 +25,8 @@ export interface Snapshot {
   timestamp: string;
   bitcoin: NetworkSnapshot;
   tor: NetworkSnapshot;
+  /** Since 2026-12: Lightning nodes per hosting provider (missing on days the source failed). */
+  lightning?: LightningSnapshot;
 }
 
 /** Counts occurrences of each resolved ASN across a list of IPs (duplicates count once per occurrence). */

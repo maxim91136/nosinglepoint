@@ -1,6 +1,7 @@
 import { fetchBitcoinNodes } from "./sources/bitnodes.js";
 import { fetchPoolShares } from "./sources/miningPools.js";
 import { fetchTorRelays } from "./sources/onionoo.js";
+import { fetchLightning } from "./sources/lightning.js";
 import { resolveAsns } from "./asnLookup.js";
 import { buildSnapshot, writeSnapshot, latestBitcoinStandIn } from "./snapshot.js";
 import { computeRollingAverages, writeRollingAverages } from "./rollingAverage.js";
@@ -8,13 +9,18 @@ import { computeAsnLayout, writeAsnLayout } from "./layout.js";
 
 async function main() {
   console.log("Fetching Bitcoin nodes, mining pools, and Tor relays...");
-  const [bitcoinResult, poolShares, torRelays] = await Promise.all([
+  const [bitcoinResult, poolShares, torRelays, lightning] = await Promise.all([
     fetchBitcoinNodes().catch((err) => {
       console.warn("bitnodes.io unreachable, using last known Bitcoin node data:", err);
       return null;
     }),
     fetchPoolShares(),
     fetchTorRelays(),
+    // Optional third network: a failure here must never stop the daily run.
+    fetchLightning().catch((err) => {
+      console.warn("Lightning ISP ranking unavailable, skipping Lightning today:", err);
+      return null;
+    }),
   ]);
   const standIn = bitcoinResult ? null : latestBitcoinStandIn();
   if (!bitcoinResult && !standIn) throw new Error("bitnodes.io unreachable and no earlier snapshot exists");
@@ -41,6 +47,11 @@ async function main() {
     },
     asnByIp,
   });
+
+  if (lightning) {
+    snapshot.lightning = lightning;
+    console.log(`Lightning: ${lightning.node_count} clearnet nodes, Nakamoto ${lightning.nakamoto_infra}.`);
+  }
 
   if (standIn) {
     // Mining-pool (network-level) score stays live; node-based fields carry over.
