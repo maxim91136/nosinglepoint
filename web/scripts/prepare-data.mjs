@@ -122,6 +122,7 @@ const history = readdirSync(SNAPSHOTS_DIR)
       date: f.replace(".json", ""),
       bitcoin: row(s.bitcoin, s.bitcoin.node_count),
       tor: row(s.tor, s.tor.relay_count),
+      ...(s.nostr ? { nostr: { count: s.nostr.relay_count, ni: s.nostr.nakamoto_infra, hhi: s.nostr.hhi_infra } } : {}),
       ...(s.lightning
         ? { lightning: { count: s.lightning.node_count, ni: s.lightning.nakamoto_infra, hhi: s.lightning.hhi_infra, nc: s.lightning.nakamoto_capacity } }
         : {}),
@@ -176,6 +177,36 @@ function lightningSummary() {
   return null;
 }
 
+// Nostr relays (fourth network, since December 2026): latest snapshot that has them.
+function nostrSummary() {
+  const files = readdirSync(SNAPSHOTS_DIR).filter((f) => f.endsWith(".json")).sort().reverse();
+  for (const f of files) {
+    const n = JSON.parse(readFileSync(path.join(SNAPSHOTS_DIR, f), "utf-8")).nostr;
+    if (!n) continue;
+    return {
+      date: f.replace(".json", ""),
+      relay_count: n.relay_count,
+      relays_listed: n.relays_listed,
+      nakamoto_infra: n.nakamoto_infra,
+      hhi_infra: n.hhi_infra,
+      providers: Object.keys(n.asn_distribution).length,
+      countries: countrySummary(n.asn_distribution, countryOf, 3),
+      top: Object.entries(n.asn_distribution)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 10)
+        .map(([asn, relays]) => ({
+          asn,
+          name: hostName(asn),
+          relays,
+          share: Math.round((relays / n.relay_count) * 1000) / 10,
+          bitcoinNodes: snapshot.bitcoin.asn_distribution[asn] ?? 0,
+          torRelays: snapshot.tor.asn_distribution[asn] ?? 0,
+        })),
+    };
+  }
+  return null;
+}
+
 const output = {
   generated_at: new Date().toISOString(),
   snapshot_date: snapshotFile.replace(".json", ""),
@@ -205,6 +236,7 @@ const output = {
   hostSlugs: hosts.map((h) => h.slug),
   // Country level. Bitcoin uses the last day with fresh node data.
   lightning: lightningSummary(),
+  nostr: nostrSummary(),
   countries: {
     bitcoin: {
       ...countrySummary(([...history].reverse().find((d) => !d.bitcoin.stale) ?? history.at(-1)).bitcoin.dist, countryOf),
