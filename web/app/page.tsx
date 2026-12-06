@@ -10,6 +10,7 @@ import WhatIf from "./WhatIf";
 import Events from "./Events";
 import Explainer from "./Explainer";
 import Countries from "./Countries";
+import Lightning from "./Lightning";
 import { Wordmark } from "./Logo";
 import "./home.css";
 
@@ -165,6 +166,7 @@ export default function Home() {
 
         {data && <ScoreTable data={data} />}
         {data && <Countries data={data} />}
+        {data?.lightning && <Lightning l={data.lightning} />}
         {data?.events && <Events events={data.events} />}
         {data && <WhatIf data={data} />}
         {data?.history && <Trends history={data.history} />}

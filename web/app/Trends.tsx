@@ -13,7 +13,7 @@ type MetricKey = "count" | "nn" | "ni" | "hhi" | "nc";
 
 interface Metric {
   key: MetricKey;
-  label: (side: Side) => string;
+  label: (side: TrendSide) => string;
   hint: string;
   /** +1: higher means more decentralized, -1: lower does, 0: neither. */
   better: 1 | -1 | 0;
@@ -45,14 +45,14 @@ const METRICS: Metric[] = [
   },
   {
     key: "nc",
-    label: () => "Nakamoto, countries",
+    label: (side) => (side === "lightning" ? "Nakamoto, channel capacity" : "Nakamoto, countries"),
     hint: "Fewest countries holding more than half",
     better: 1,
     skipStale: true,
   },
   {
     key: "count",
-    label: (side) => (side === "bitcoin" ? "Reachable nodes" : "Relays"),
+    label: (side) => (side === "bitcoin" ? "Reachable nodes" : side === "tor" ? "Relays" : "Nodes with a visible host"),
     hint: "How many were counted that day",
     better: 0,
     skipStale: true,
@@ -65,9 +65,12 @@ const RANGES = [
   { days: 0, label: "All" },
 ] as const;
 
-const SIDES: { side: Side; name: string; color: string }[] = [
+type TrendSide = Side | "lightning";
+
+const SIDES: { side: TrendSide; name: string; color: string }[] = [
   { side: "bitcoin", name: "Bitcoin", color: COLOR_BITCOIN },
   { side: "tor", name: "Tor", color: COLOR_TOR },
+  { side: "lightning", name: "Lightning", color: "#ece9e1" },
 ];
 
 interface Point {
@@ -75,11 +78,13 @@ interface Point {
   value: number;
 }
 
-function series(history: HistoryDay[], side: Side, metric: Metric): Point[] {
+function series(history: HistoryDay[], side: TrendSide, metric: Metric): Point[] {
   const out: Point[] = [];
   for (const day of history) {
-    const p: HistoryPoint = day[side];
+    const p = day[side] as Partial<HistoryPoint> | undefined;
+    if (!p) continue;
     if (metric.skipStale && p.stale) continue;
+    if (side === "lightning" && metric.key === "nn") continue;
     const v = p[metric.key];
     if (v === undefined) continue;
     out.push({ date: day.date, value: v });
@@ -236,7 +241,7 @@ export default function Trends({ history }: { history: HistoryDay[] }) {
           </div>
         </div>
         <div className="stage">
-        {SIDES.map(({ side, name, color }) => (
+        {SIDES.filter(({ side }) => side !== "lightning" || history.filter((d) => d.lightning).length >= 7).map(({ side, name, color }) => (
           <div key={side} className="trends-network">
             <h3>
               <span className="trends-swatch" style={{ background: color }} />

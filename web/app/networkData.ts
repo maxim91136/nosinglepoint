@@ -54,6 +54,27 @@ export interface HistoryDay {
   date: string;
   bitcoin: HistoryPoint;
   tor: HistoryPoint;
+  /** Only on days since Lightning was added; nc here is the capacity Nakamoto. */
+  lightning?: Omit<HistoryPoint, "nn">;
+}
+
+export interface LightningSummary {
+  date: string;
+  node_count: number;
+  nakamoto_infra: number;
+  hhi_infra: number;
+  nakamoto_capacity: number;
+  tor_capacity_share: number;
+  providers: number;
+  top: {
+    asn: string;
+    name: string;
+    nodes: number;
+    share: number;
+    capacityShare: number;
+    bitcoinNodes: number;
+    torRelays: number;
+  }[];
 }
 
 /** A notable day-to-day change (see scripts/events.mjs). */
@@ -85,6 +106,7 @@ export interface NetworkData {
   /** Providers with their own page under /hosts/<slug>. */
   hostSlugs?: string[];
   countries?: { bitcoin: CountrySide; tor: CountrySide };
+  lightning?: LightningSummary | null;
   rollingAverage: {
     window_days: number;
     bitcoin: RollingAverageStats;

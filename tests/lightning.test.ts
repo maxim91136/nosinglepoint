@@ -20,6 +20,7 @@ test("lightning: rows keyed by first ASN, broken rows skipped", () => {
   assert.deepEqual(s.asn_distribution, { AS24940: 60, AS14618: 30, AS16276: 10 });
   assert.equal(s.asn_names.AS14618, "Amazon.com");
   assert.equal(s.node_count, 100);
+  assert.deepEqual(s.asn_groups, { AS24940: ["AS24940", "AS212317"], AS14618: ["AS14618", "AS16509"] });
 });
 
 test("lightning: Nakamoto by nodes and by capacity, Tor capacity share", () => {

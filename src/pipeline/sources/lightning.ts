@@ -32,6 +32,8 @@ export interface LightningSnapshot {
   capacity_distribution: Record<string, number>;
   /** Provider names as mempool.space groups them, keyed by the first ASN. */
   asn_names: Record<string, string>;
+  /** All ASNs of a provider group with more than one, keyed by the first ASN. */
+  asn_groups: Record<string, string[]>;
 }
 
 /** Turns the mempool.space ISP ranking into a snapshot entry. Pure, so it can be tested. */
@@ -39,10 +41,13 @@ export function parseIspRanking(body: IspRankingResponse): LightningSnapshot {
   const nodes: Record<string, number> = {};
   const capacity: Record<string, number> = {};
   const names: Record<string, string> = {};
+  const groups: Record<string, string[]> = {};
   for (const [asns, name, cap, , count] of body.ispRanking) {
-    const first = asns.split(",")[0]?.trim();
-    if (!first || !/^\d+$/.test(first)) continue;
+    const all = asns.split(",").map((a) => a.trim()).filter((a) => /^\d+$/.test(a));
+    const first = all[0];
+    if (!first) continue;
     const asn = `AS${first}`;
+    if (all.length > 1) groups[asn] = all.map((a) => `AS${a}`);
     nodes[asn] = (nodes[asn] ?? 0) + count;
     capacity[asn] = (capacity[asn] ?? 0) + cap;
     names[asn] = name;
@@ -61,6 +66,7 @@ export function parseIspRanking(body: IspRankingResponse): LightningSnapshot {
     asn_distribution: nodes,
     capacity_distribution: capacity,
     asn_names: names,
+    asn_groups: groups,
   };
 }
 

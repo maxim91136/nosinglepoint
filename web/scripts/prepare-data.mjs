@@ -121,6 +121,9 @@ const history = readdirSync(SNAPSHOTS_DIR)
       date: f.replace(".json", ""),
       bitcoin: row(s.bitcoin, s.bitcoin.node_count),
       tor: row(s.tor, s.tor.relay_count),
+      ...(s.lightning
+        ? { lightning: { count: s.lightning.node_count, ni: s.lightning.nakamoto_infra, hhi: s.lightning.hhi_infra, nc: s.lightning.nakamoto_capacity } }
+        : {}),
     };
   });
 
@@ -132,6 +135,45 @@ const hosts = buildHosts(history, (asn) => ({
   country: positionByAsn.get(asn)?.country ?? "??",
   category: positionByAsn.get(asn)?.category ?? "Unknown",
 }));
+
+// Lightning (third network, since December 2026): latest snapshot that has it.
+function lightningSummary() {
+  const files = readdirSync(SNAPSHOTS_DIR).filter((f) => f.endsWith(".json")).sort().reverse();
+  for (const f of files) {
+    const l = JSON.parse(readFileSync(path.join(SNAPSHOTS_DIR, f), "utf-8")).lightning;
+    if (!l) continue;
+    const capTotal = Object.values(l.capacity_distribution).reduce((a, b) => a + b, 0);
+    const top = Object.entries(l.asn_distribution)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 10)
+      .map(([asn, nodes]) => {
+        // A provider group (e.g. Amazon) can span several ASNs; count Bitcoin and Tor on all of them.
+        const group = l.asn_groups?.[asn] ?? [asn];
+        const sum = (dist) => group.reduce((acc, a) => acc + (dist[a] ?? 0), 0);
+        const node = { b: sum(snapshot.bitcoin.asn_distribution), t: sum(snapshot.tor.asn_distribution) };
+        return {
+          asn,
+          name: l.asn_names[asn] ?? hostName(asn),
+          nodes,
+          share: Math.round((nodes / l.node_count) * 1000) / 10,
+          capacityShare: capTotal > 0 ? Math.round(((l.capacity_distribution[asn] ?? 0) / capTotal) * 1000) / 10 : 0,
+          bitcoinNodes: node.b,
+          torRelays: node.t,
+        };
+      });
+    return {
+      date: f.replace(".json", ""),
+      node_count: l.node_count,
+      nakamoto_infra: l.nakamoto_infra,
+      hhi_infra: l.hhi_infra,
+      nakamoto_capacity: l.nakamoto_capacity,
+      tor_capacity_share: l.tor_capacity_share,
+      providers: Object.keys(l.asn_distribution).length,
+      top,
+    };
+  }
+  return null;
+}
 
 const output = {
   generated_at: new Date().toISOString(),
@@ -161,6 +203,7 @@ const output = {
   events,
   hostSlugs: hosts.map((h) => h.slug),
   // Country level. Bitcoin uses the last day with fresh node data.
+  lightning: lightningSummary(),
   countries: {
     bitcoin: {
       ...countrySummary(([...history].reverse().find((d) => !d.bitcoin.stale) ?? history.at(-1)).bitcoin.dist, countryOf),
