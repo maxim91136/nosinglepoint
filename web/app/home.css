@@ -288,3 +288,46 @@
   left: 12px;
   bottom: 12px;
 }
+
+/* Phones: keep the first screen tight. */
+@media (max-width: 560px) {
+  .hero {
+    padding-top: var(--s5);
+  }
+  .hero-status {
+    margin-bottom: var(--s3);
+    font-size: 13px;
+  }
+  .hero h1 {
+    font-size: 30px;
+    margin-bottom: var(--s3);
+  }
+  .hero-text {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .scene-frame {
+    height: 46vh;
+    min-height: 300px;
+  }
+  .scene-legend {
+    gap: 2px var(--s4);
+    font-size: 12px;
+  }
+  .hero-facts {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s4);
+  }
+  .hero-facts div {
+    grid-template-columns: 1fr;
+    align-items: start;
+    align-content: start;
+    gap: var(--s1);
+  }
+  .hero-facts dt {
+    font-size: 40px;
+  }
+  .hero-facts dd {
+    font-size: 13px;
+  }
+}

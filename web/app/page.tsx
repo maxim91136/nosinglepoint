@@ -29,9 +29,9 @@ const COPY = {
     snapshot: "Latest daily snapshot",
     btcFact: "hosting providers run more than half of the Bitcoin nodes with a visible host",
     torFact: "hosting providers run more than half of all Tor relays",
-    legendBtc: "Bitcoin nodes, grouped by hosting provider",
-    legendTor: "Tor relays, grouped by hosting provider",
-    legendLink: "A provider that hosts both",
+    legendBtc: "Bitcoin nodes by provider",
+    legendTor: "Tor relays by provider",
+    legendLink: "Provider hosting both",
   },
   de: {
     toggle: "English",
@@ -45,9 +45,9 @@ const COPY = {
     snapshot: "Letzter Tagesstand",
     btcFact: "Hoster betreiben mehr als die Hälfte der Bitcoin-Knoten mit sichtbarem Hoster",
     torFact: "Hoster betreiben mehr als die Hälfte aller Tor-Relays",
-    legendBtc: "Bitcoin-Knoten, nach Hoster gruppiert",
-    legendTor: "Tor-Relays, nach Hoster gruppiert",
-    legendLink: "Ein Hoster, der beide trägt",
+    legendBtc: "Bitcoin-Knoten nach Hoster",
+    legendTor: "Tor-Relays nach Hoster",
+    legendLink: "Hoster, der beide trägt",
   },
 } as const;
 
@@ -167,7 +167,7 @@ export default function Home() {
         {data && <ScoreTable data={data} />}
         {data && <Countries data={data} />}
         {data?.lightning && <Lightning l={data.lightning} />}
-        {data?.events && <Events events={data.events} />}
+        {data?.events && <Events events={data.events} today={data.snapshot_date} />}
         {data && <WhatIf data={data} />}
         {data?.history && <Trends history={data.history} />}
       </main>
