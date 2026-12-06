@@ -67,6 +67,27 @@ const connections = nodes
   .sort((a, b) => b.dominance - a.dominance)
   .slice(0, TOP_CONNECTIONS);
 
+// Daily history of the headline numbers, oldest first, for the trend section.
+// One small row per snapshot (~100 bytes), so the full archive stays cheap.
+const history = readdirSync(SNAPSHOTS_DIR)
+  .filter((f) => f.endsWith(".json"))
+  .sort()
+  .map((f) => {
+    const s = JSON.parse(readFileSync(path.join(SNAPSHOTS_DIR, f), "utf-8"));
+    const row = (n, count) => ({
+      count,
+      nn: n.nakamoto_network,
+      ni: n.nakamoto_infra,
+      hhi: Math.round(n.hhi_infra),
+      stale: n.stale_since ? true : undefined,
+    });
+    return {
+      date: f.replace(".json", ""),
+      bitcoin: row(s.bitcoin, s.bitcoin.node_count),
+      tor: row(s.tor, s.tor.relay_count),
+    };
+  });
+
 const output = {
   generated_at: new Date().toISOString(),
   snapshot_date: snapshotFile.replace(".json", ""),
@@ -85,6 +106,7 @@ const output = {
   },
   nodes,
   connections,
+  history,
   rollingAverage: {
     window_days: rollingAverages.window_days,
     bitcoin: {

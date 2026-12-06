@@ -1,0 +1,208 @@
+/* "Over time" section. Plain CSS so the layout holds without JavaScript too. */
+.trends {
+  background: #08070f;
+  padding: 0 1.5rem 3.5rem;
+  font-family: system-ui, sans-serif;
+  color: #c9c4dc;
+}
+.trends-inner {
+  max-width: 44rem;
+  margin: 0 auto;
+  border-top: 1px solid #262234;
+  padding-top: 2.5rem;
+}
+.trends-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.8rem 1.5rem;
+}
+.trends h2 {
+  font-size: 1.3rem;
+  color: #e8e6f0;
+  margin: 0 0 0.3rem;
+}
+.trends-head p {
+  font-size: 0.85rem;
+  color: #8a84a0;
+  margin: 0;
+  max-width: 30rem;
+}
+.trends-range {
+  display: inline-flex;
+  border: 1px solid #3a3450;
+  border-radius: 0.4rem;
+  overflow: hidden;
+}
+.trends-range button {
+  background: none;
+  border: 0;
+  border-left: 1px solid #3a3450;
+  color: #8a84a0;
+  font: inherit;
+  font-size: 0.75rem;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+}
+.trends-range button:first-child {
+  border-left: 0;
+}
+.trends-range button[aria-pressed="true"] {
+  background: #1c1930;
+  color: #e8e6f0;
+}
+.trends-range button:focus-visible {
+  outline: 2px solid #e8e6f0;
+  outline-offset: -2px;
+}
+.trends-network {
+  margin-top: 1.8rem;
+}
+.trends h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e8e6f0;
+  margin: 0 0 0.7rem;
+}
+.trends-swatch {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+}
+.trends-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.75rem;
+}
+.trend-card {
+  border: 1px solid #262234;
+  border-radius: 0.4rem;
+  padding: 0.85rem 1rem 0.8rem;
+  min-width: 0;
+}
+.trend-label {
+  font-size: 0.72rem;
+  color: #8a84a0;
+}
+.trend-value {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #e8e6f0;
+  margin-top: 0.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.trend-deltas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.3rem 0 0.55rem;
+  min-height: 1.3rem;
+}
+.trend-delta {
+  font-size: 0.72rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.25rem;
+  background: #16142a;
+  color: #c9c4dc;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.trend-delta-up {
+  color: #7ad69a;
+  background: rgba(122, 214, 154, 0.1);
+}
+.trend-delta-down {
+  color: #f08a8a;
+  background: rgba(240, 138, 138, 0.1);
+}
+.trend-delta-days {
+  color: #8a84a0;
+}
+.trend-chart {
+  position: relative;
+  height: 64px;
+}
+.trend-chart svg {
+  display: block;
+  width: 100%;
+  height: 64px;
+  overflow: visible;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.trend-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #08070f;
+  pointer-events: none;
+}
+.trend-tip {
+  position: absolute;
+  top: -1.9rem;
+  transform: translateX(-50%);
+  background: #1c1930;
+  border: 1px solid #3a3450;
+  border-radius: 0.3rem;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.72rem;
+  color: #c9c4dc;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.trend-tip strong {
+  color: #e8e6f0;
+}
+.trend-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.66rem;
+  color: #6f6a86;
+  margin-top: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+.trend-hint {
+  font-size: 0.68rem;
+  color: #6f6a86;
+  margin-top: 0.45rem;
+}
+.trend-empty {
+  font-size: 0.72rem;
+  color: #6f6a86;
+  height: 64px;
+  display: flex;
+  align-items: center;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .trends {
+    padding: 0 1rem 3rem;
+  }
+  .trends-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .trend-card {
+    padding: 0.7rem 0.7rem 0.65rem;
+  }
+  .trend-value {
+    font-size: 1.15rem;
+  }
+  .trend-axis span:nth-child(2),
+  .trend-hint {
+    display: none;
+  }
+}

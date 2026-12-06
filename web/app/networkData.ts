@@ -32,6 +32,26 @@ export interface RollingAverageStats {
   avg_hhi_infra: number;
 }
 
+/** One day of headline numbers (see scripts/prepare-data.mjs). */
+export interface HistoryPoint {
+  /** Nodes (Bitcoin) or relays (Tor). */
+  count: number;
+  /** Nakamoto coefficient, network level. */
+  nn: number;
+  /** Nakamoto coefficient, infrastructure level (ASNs). */
+  ni: number;
+  /** Herfindahl-Hirschman Index over ASNs, 0-10000. */
+  hhi: number;
+  /** Node data carried over because the source was unreachable. */
+  stale?: boolean;
+}
+
+export interface HistoryDay {
+  date: string;
+  bitcoin: HistoryPoint;
+  tor: HistoryPoint;
+}
+
 export interface NetworkData {
   generated_at: string;
   snapshot_date: string;
@@ -39,6 +59,7 @@ export interface NetworkData {
   tor: NetworkStats & { relay_count: number };
   nodes: NetworkNode[];
   connections: Connection[];
+  history?: HistoryDay[];
   rollingAverage: {
     window_days: number;
     bitcoin: RollingAverageStats;

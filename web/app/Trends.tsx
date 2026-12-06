@@ -1,0 +1,267 @@
+"use client";
+
+// Trend section: how each headline number moved over the collected daily
+// snapshots. One small line chart per network and metric (never two scales
+// on one axis), with the change over 7 and 30 days spelled out in words.
+
+import { useMemo, useState, type PointerEvent } from "react";
+import { COLOR_BITCOIN, COLOR_TOR } from "./colors";
+import type { HistoryDay, HistoryPoint, Side } from "./networkData";
+import "./trends.css";
+
+type MetricKey = "count" | "nn" | "ni" | "hhi";
+
+interface Metric {
+  key: MetricKey;
+  label: (side: Side) => string;
+  hint: string;
+  /** +1: higher means more decentralized, -1: lower does, 0: neither. */
+  better: 1 | -1 | 0;
+  /** Day values that are carried over (stale) say nothing new; skip them. */
+  skipStale: boolean;
+}
+
+const METRICS: Metric[] = [
+  {
+    key: "ni",
+    label: () => "Nakamoto, hosting",
+    hint: "Fewest hosting providers holding more than half",
+    better: 1,
+    skipStale: true,
+  },
+  {
+    key: "hhi",
+    label: () => "HHI, hosting",
+    hint: "Concentration index, 0 = spread out, 10,000 = one provider",
+    better: -1,
+    skipStale: true,
+  },
+  {
+    key: "nn",
+    label: (side) => (side === "bitcoin" ? "Nakamoto, mining pools" : "Nakamoto, relay families"),
+    hint: "Fewest entities holding more than half of the network itself",
+    better: 1,
+    skipStale: false,
+  },
+  {
+    key: "count",
+    label: (side) => (side === "bitcoin" ? "Reachable nodes" : "Relays"),
+    hint: "How many were counted that day",
+    better: 0,
+    skipStale: true,
+  },
+];
+
+const RANGES = [
+  { days: 30, label: "30 days" },
+  { days: 90, label: "90 days" },
+  { days: 0, label: "All" },
+] as const;
+
+const SIDES: { side: Side; name: string; color: string }[] = [
+  { side: "bitcoin", name: "Bitcoin", color: COLOR_BITCOIN },
+  { side: "tor", name: "Tor", color: COLOR_TOR },
+];
+
+interface Point {
+  date: string;
+  value: number;
+}
+
+function series(history: HistoryDay[], side: Side, metric: Metric): Point[] {
+  const out: Point[] = [];
+  for (const day of history) {
+    const p: HistoryPoint = day[side];
+    if (metric.skipStale && p.stale) continue;
+    out.push({ date: day.date, value: p[metric.key] });
+  }
+  return out;
+}
+
+function fmt(n: number): string {
+  return n.toLocaleString("en-US", { maximumFractionDigits: 0 });
+}
+
+function shortDate(iso: string): string {
+  const d = new Date(iso + "T00:00:00Z");
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+}
+
+/** Value on or before `days` days before the last point, or null if history is too short. */
+function valueDaysAgo(points: Point[], days: number): number | null {
+  if (points.length === 0) return null;
+  const last = new Date(points[points.length - 1]!.date + "T00:00:00Z").getTime();
+  const cutoff = last - days * 86_400_000;
+  for (let i = points.length - 1; i >= 0; i--) {
+    const t = new Date(points[i]!.date + "T00:00:00Z").getTime();
+    if (t <= cutoff) return points[i]!.value;
+  }
+  return null;
+}
+
+function Delta({ now, then, days, better }: { now: number; then: number | null; days: number; better: Metric["better"] }) {
+  if (then === null) return null;
+  const diff = now - then;
+  let tone = "flat";
+  let word = "no change";
+  if (diff !== 0) {
+    const sign = diff > 0 ? "+" : "−";
+    word = `${sign}${fmt(Math.abs(diff))}`;
+    if (better !== 0) tone = Math.sign(diff) === better ? "up" : "down";
+  }
+  const arrow = diff > 0 ? "▲" : diff < 0 ? "▼" : "•";
+  const meaning = tone === "up" ? ", more spread out" : tone === "down" ? ", more concentrated" : "";
+  return (
+    <span className={`trend-delta trend-delta-${tone}`} title={`Change over ${days} days${meaning}`}>
+      <span aria-hidden="true">{arrow}</span> {word} <span className="trend-delta-days">{days}d</span>
+      <span className="sr-only">{meaning}</span>
+    </span>
+  );
+}
+
+const W = 300;
+const H = 64;
+const PAD_Y = 6;
+
+function Sparkline({ points, color, label }: { points: Point[]; color: string; label: string }) {
+  const [hover, setHover] = useState<number | null>(null);
+
+  const geom = useMemo(() => {
+    const values = points.map((p) => p.value);
+    let min = Math.min(...values);
+    let max = Math.max(...values);
+    if (min === max) {
+      min -= 1;
+      max += 1;
+    }
+    const x = (i: number) => (points.length === 1 ? W / 2 : (i / (points.length - 1)) * W);
+    const y = (v: number) => PAD_Y + (1 - (v - min) / (max - min)) * (H - 2 * PAD_Y);
+    const d = points.map((p, i) => `${i === 0 ? "M" : "L"}${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join("");
+    return { x, y, d, min: Math.min(...values), max: Math.max(...values) };
+  }, [points]);
+
+  if (points.length < 2) return <div className="trend-empty">Not enough history yet</div>;
+
+  const onMove = (e: PointerEvent<SVGSVGElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const frac = (e.clientX - rect.left) / rect.width;
+    const i = Math.round(frac * (points.length - 1));
+    setHover(Math.max(0, Math.min(points.length - 1, i)));
+  };
+
+  const last = points.length - 1;
+  const h = hover ?? null;
+
+  return (
+    <>
+    <div className="trend-chart">
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        preserveAspectRatio="none"
+        role="img"
+        aria-label={`${label}: from ${fmt(points[0]!.value)} on ${shortDate(points[0]!.date)} to ${fmt(points[last]!.value)} on ${shortDate(points[last]!.date)}, range ${fmt(geom.min)} to ${fmt(geom.max)}`}
+        onPointerMove={onMove}
+        onPointerLeave={() => setHover(null)}
+      >
+        <path d={geom.d} fill="none" stroke={color} strokeWidth={2} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+        {h !== null && (
+          <line x1={geom.x(h)} x2={geom.x(h)} y1={0} y2={H} stroke="#8a84a0" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+        )}
+      </svg>
+      {/* Dots live outside the stretched SVG so they stay round. */}
+      <span
+        className="trend-dot"
+        style={{
+          left: `${(geom.x(h ?? last) / W) * 100}%`,
+          top: `${(geom.y(points[h ?? last]!.value) / H) * 100}%`,
+          background: color,
+        }}
+      />
+      {h !== null && (
+        <div className="trend-tip" style={{ left: `${(geom.x(h) / W) * 100}%` }}>
+          <strong>{fmt(points[h]!.value)}</strong> · {shortDate(points[h]!.date)}
+        </div>
+      )}
+    </div>
+      <div className="trend-axis">
+        <span>{shortDate(points[0]!.date)}</span>
+        <span>
+          range {fmt(geom.min)}–{fmt(geom.max)}
+        </span>
+        <span>{shortDate(points[last]!.date)}</span>
+      </div>
+    </>
+  );
+}
+
+export default function Trends({ history }: { history: HistoryDay[] }) {
+  const [range, setRange] = useState<number>(90);
+
+  const visible = useMemo(() => {
+    if (range === 0 || history.length === 0) return history;
+    const last = new Date(history[history.length - 1]!.date + "T00:00:00Z").getTime();
+    const cutoff = last - range * 86_400_000;
+    return history.filter((d) => new Date(d.date + "T00:00:00Z").getTime() > cutoff);
+  }, [history, range]);
+
+  if (history.length < 2) return null;
+
+  return (
+    <section className="trends" aria-labelledby="trends-title">
+      <div className="trends-inner">
+        <div className="trends-head">
+          <div>
+            <h2 id="trends-title">Over time</h2>
+            <p>
+              {history.length} daily snapshots since {shortDate(history[0]!.date)}. Green means the network got more
+              spread out, red more concentrated.
+            </p>
+          </div>
+          <div className="trends-range" role="group" aria-label="Time range">
+            {RANGES.map((r) => (
+              <button
+                key={r.label}
+                type="button"
+                aria-pressed={range === r.days}
+                onClick={() => setRange(r.days)}
+              >
+                {r.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {SIDES.map(({ side, name, color }) => (
+          <div key={side} className="trends-network">
+            <h3>
+              <span className="trends-swatch" style={{ background: color }} />
+              {name}
+            </h3>
+            <div className="trends-grid">
+              {METRICS.map((m) => {
+                const all = series(history, side, m);
+                const pts = series(visible, side, m);
+                if (all.length === 0) return null;
+                const now = all[all.length - 1]!.value;
+                return (
+                  <div key={m.key} className="trend-card">
+                    <div className="trend-label" title={m.hint}>
+                      {m.label(side)}
+                    </div>
+                    <div className="trend-value">{fmt(now)}</div>
+                    <div className="trend-deltas">
+                      <Delta now={now} then={valueDaysAgo(all, 7)} days={7} better={m.better} />
+                      <Delta now={now} then={valueDaysAgo(all, 30)} days={30} better={m.better} />
+                    </div>
+                    <Sparkline points={pts} color={color} label={`${name}, ${m.label(side)}`} />
+                    <div className="trend-hint">{m.hint}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

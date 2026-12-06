@@ -7,6 +7,7 @@ import type { NetworkData } from "./networkData";
 import ScoreTable from "./ScoreTable";
 import "./intro.css";
 import RelatedProjects from "./RelatedProjects";
+import Trends from "./Trends";
 
 const Scene = dynamic(() => import("./Scene"), { ssr: false });
 
@@ -230,6 +231,7 @@ export default function Home() {
       `}</style>
 
       {data && <ScoreTable data={data} />}
+      {data?.history && <Trends history={data.history} />}
       <RelatedProjects />
     </main>
   );
