@@ -246,6 +246,8 @@ const sitemapUrls = [
   "/hosts",
   ...hosts.map((h) => `/hosts/${h.slug}`),
   "/embed",
+  "/privacy",
+  "/datenschutz",
 ];
 writeFileSync(
   path.join(import.meta.dirname, "..", "public", "sitemap.xml"),

@@ -47,7 +47,7 @@ export default function RelatedProjects() {
             A project by <a href="https://dreierlabs.com">Dreier Labs™</a>
           </span>
           <a href="https://dreierlabs.com/impressum.html">Impressum</a>
-          <a href="https://dreierlabs.com/datenschutz.html">Datenschutz</a>
+          <a href="/privacy">Privacy</a>
           <a href="https://github.com/maxim91136/nosinglepoint">Source on GitHub</a>
           <a href="/reports">Monthly reports</a>
           <a href="/hosts">Hosting providers</a>
