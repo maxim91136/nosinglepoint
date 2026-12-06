@@ -53,7 +53,8 @@ const METRICS: Metric[] = [
   },
   {
     key: "count",
-    label: (side) => (side === "bitcoin" ? "Reachable nodes" : side === "tor" ? "Relays" : "Nodes with a visible host"),
+    label: (side) =>
+      side === "bitcoin" ? "Reachable nodes" : side === "tor" || side === "nostr" ? "Relays" : "Nodes with a visible host",
     hint: "How many were counted that day",
     better: 0,
     skipStale: true,
@@ -66,12 +67,13 @@ const RANGES = [
   { days: 0, label: "All" },
 ] as const;
 
-type TrendSide = Side | "lightning";
+type TrendSide = Side | "lightning" | "nostr";
 
 const SIDES: { side: TrendSide; name: string; color: string }[] = [
   { side: "bitcoin", name: "Bitcoin", color: COLOR_BITCOIN },
   { side: "tor", name: "Tor", color: COLOR_TOR },
   { side: "lightning", name: "Lightning", color: "#ece9e1" },
+  { side: "nostr", name: "Nostr", color: "#ece9e1" },
 ];
 
 interface Point {
@@ -85,7 +87,7 @@ function series(history: HistoryDay[], side: TrendSide, metric: Metric): Point[]
     const p = day[side] as Partial<HistoryPoint> | undefined;
     if (!p) continue;
     if (metric.skipStale && p.stale) continue;
-    if (side === "lightning" && metric.key === "nn") continue;
+    if ((side === "lightning" || side === "nostr") && metric.key === "nn") continue;
     const v = p[metric.key];
     if (v === undefined) continue;
     out.push({ date: day.date, value: v });
@@ -222,7 +224,9 @@ export default function Trends({ history }: { history: HistoryDay[] }) {
   }, [history, range]);
 
   if (history.length < 2) return null;
-  const shownSides = SIDES.filter(({ side }) => side !== "lightning" || history.filter((d) => d.lightning).length >= 7);
+  const shownSides = SIDES.filter(
+    ({ side }) => (side !== "lightning" && side !== "nostr") || history.filter((d) => d[side]).length >= 7,
+  );
 
   return (
     <Fold id="trends" className="trends" title="Over time" summary={`${history.length} days of history`}>

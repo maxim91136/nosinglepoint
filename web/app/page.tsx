@@ -11,6 +11,7 @@ import Events from "./Events";
 import Explainer from "./Explainer";
 import Countries from "./Countries";
 import Lightning from "./Lightning";
+import Nostr from "./Nostr";
 import { Wordmark } from "./Logo";
 import "./home.css";
 
@@ -167,6 +168,7 @@ export default function Home() {
         {data && <ScoreTable data={data} />}
         {data && <Countries data={data} />}
         {data?.lightning && <Lightning l={data.lightning} />}
+        {data?.nostr && <Nostr n={data.nostr} />}
         {data?.events && <Events events={data.events} today={data.snapshot_date} />}
         {data && <WhatIf data={data} />}
         {data?.history && <Trends history={data.history} />}

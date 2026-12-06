@@ -32,7 +32,7 @@ const T = {
       {
         h: "Where the numbers come from",
         p: [
-          "Once a day, a script on GitHub (not your browser) fetches public data from bitnodes.io (Bitcoin nodes), mempool.space (mining pools and Lightning), the Tor Project’s Onionoo service (Tor relays) and Team Cymru (which provider an IP address belongs to). The results are saved as files in the public repository and published here. Visiting the site does not contact any of these services.",
+          "Once a day, a script on GitHub (not your browser) fetches public data from bitnodes.io (Bitcoin nodes), mempool.space (mining pools and Lightning), the Tor Project’s Onionoo service (Tor relays), public Nostr monitor relays (lists of Nostr relays, whose host names are then looked up in DNS) and Team Cymru (which provider an IP address belongs to). The results are saved as files in the public repository and published here. Visiting the site does not contact any of these services.",
           "These are addresses of public network servers, not of visitors. The site does not collect or publish anything about the people who run them beyond what those public services already list.",
         ],
       },
@@ -76,7 +76,7 @@ const T = {
       {
         h: "Woher die Zahlen kommen",
         p: [
-          "Einmal täglich holt ein Skript auf GitHub (nicht Ihr Browser) öffentliche Daten von bitnodes.io (Bitcoin-Knoten), mempool.space (Mining-Pools und Lightning), dem Onionoo-Dienst des Tor-Projekts (Tor-Relays) und Team Cymru (zu welchem Anbieter eine IP-Adresse gehört). Die Ergebnisse werden als Dateien im öffentlichen Repository gespeichert und hier veröffentlicht. Beim Besuch der Seite wird keiner dieser Dienste kontaktiert.",
+          "Einmal täglich holt ein Skript auf GitHub (nicht Ihr Browser) öffentliche Daten von bitnodes.io (Bitcoin-Knoten), mempool.space (Mining-Pools und Lightning), dem Onionoo-Dienst des Tor-Projekts (Tor-Relays), öffentlichen Nostr-Monitor-Relays (Listen von Nostr-Relays, deren Hostnamen danach per DNS aufgelöst werden) und Team Cymru (zu welchem Anbieter eine IP-Adresse gehört). Die Ergebnisse werden als Dateien im öffentlichen Repository gespeichert und hier veröffentlicht. Beim Besuch der Seite wird keiner dieser Dienste kontaktiert.",
           "Es handelt sich um Adressen öffentlicher Netzwerk-Server, nicht um Besucher. Über die Menschen, die diese Server betreiben, erhebt oder veröffentlicht die Seite nichts über das hinaus, was diese öffentlichen Dienste ohnehin führen.",
         ],
       },
