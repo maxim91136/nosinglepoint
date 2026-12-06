@@ -2,3 +2,17 @@
 
 - [x] **Fallback for Bitcoin node data.** Done 2026-11-23: if bitnodes.io is unreachable, the pipeline carries over the last known node data (marked `stale_since`, shown on the site, excluded from the infra averages); mining-pool and Tor data stay live.
 - [ ] **Own privacy policy** covering the external services this site uses (Bitnodes, Tor Onionoo, Team Cymru, mempool.space, hosting).
+
+## Roadmap: reasons to come back (Dec 2026)
+
+- [x] **Plain-language intro (EN/DE) and no-JS note.** Done 2026-12-06.
+- [x] **History.** "Over time" section with every daily snapshot, 7/30-day change. Done 2026-12-06.
+- [x] **What-if simulator.** Switch off providers, see Bitcoin and Tor lose at once, shareable link. Done 2026-12-06.
+- [ ] **Event ticker + feed.** Pipeline detects jumps (pool over 30 %, Nakamoto drops, new top-5 host) and writes an event log; shown on the site, as RSS/Atom, optional bot.
+- [ ] **Beginner guide (EN/DE).** Own page: what a node, a relay, an ASN, Nakamoto and HHI are, with small pictures; linked from the intro.
+- [ ] **Short videos.** 20–40 s vertical clips from the real data ("What if Hetzner goes down?", "Tor this month"), rebuilt from the snapshots so they stay true.
+- [ ] **Monthly report.** Auto-generated "State of the networks" page at month end, archived.
+- [ ] **Provider pages.** One page per major host with its share in Bitcoin and Tor over time.
+- [ ] **Country level.** Nakamoto by jurisdiction (country codes are already in the ASN cache).
+- [ ] **More networks.** Lightning, Ethereum nodes, Nostr relays, Monero, Mastodon instances.
+- [ ] **Embeddable badge + documented open data.**
