@@ -78,6 +78,10 @@ All sources are fetched by the daily pipeline, never by visitors' browsers.
 
 Sibling projects exploring decentralization from different angles: [SatoshisGrid](https://satoshisgrid.com) (Bitcoin network visualization), [NotSoDeFi](https://notsodefi.com) (DeFi decentralization framework) and [Bittensor-Labs](https://bittensor-labs.com) (Bittensor network and subnet dashboard).
 
+## Versions
+
+Current version: **2.0.0** (6 December 2026). See [CHANGELOG.md](CHANGELOG.md) and the [releases](https://github.com/maxim91136/nosinglepoint/releases).
+
 ## License
 
 Code: MIT. Methodology/scores: CC BY 4.0.

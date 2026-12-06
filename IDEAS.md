@@ -1,9 +1,9 @@
 # Ideas
 
 - [x] **Fallback for Bitcoin node data.** Done 2026-11-23: if bitnodes.io is unreachable, the pipeline carries over the last known node data (marked `stale_since`, shown on the site, excluded from the infra averages); mining-pool and Tor data stay live.
-- [x] **Own privacy policy** Done 2026-12-06 (/privacy, /datenschutz; legal details stay in the central Dreier Labs policy). covering the external services this site uses (Bitnodes, Tor Onionoo, Team Cymru, mempool.space, hosting).
+- [x] **Own privacy policy.** Done 2026-12-06 (/privacy, /datenschutz): the external services this site uses, in plain words; legal details stay in the central Dreier Labs policy.
 
-## Roadmap: reasons to come back (Dec 2026)
+## Roadmap: reasons to come back (Dec 2026, shipped as v2.0.0)
 
 - [x] **Plain-language intro (EN/DE) and no-JS note.** Done 2026-12-06.
 - [x] **History.** "Over time" section with every daily snapshot, 7/30-day change. Done 2026-12-06.
@@ -16,3 +16,10 @@
 - [x] **Country level.** Done 2026-12-06 (section "Which countries", trend, events). Nakamoto by jurisdiction (country codes are already in the ASN cache).
 - [~] **More networks.** Lightning added 2026-12-06 (mempool.space ISP ranking). Nostr relays added 2026-12-06 (NIP-66 monitors). Next: Ethereum nodes, Monero, Mastodon.
 - [x] **Embeddable badge.** Done 2026-12-06 (/embed, /badge/*.svg).
+
+## Next
+
+- [ ] Lightning and Nostr in the events ticker and the monthly reports, once they have a few weeks of history.
+- [ ] More networks: Ethereum nodes, Monero, Mastodon instances.
+- [ ] A second short video (e.g. "Nostr: 30% at one company").
+- [ ] Optional bot that posts the feed to Mastodon or Telegram.
