@@ -49,6 +49,7 @@ export default function RelatedProjects() {
           <a href="https://dreierlabs.com/impressum.html">Impressum</a>
           <a href="https://dreierlabs.com/datenschutz.html">Datenschutz</a>
           <a href="https://github.com/maxim91136/nosinglepoint">Source on GitHub</a>
+          <a href="/reports">Monthly reports</a>
           <a href="/feed.xml">Feed</a>
           <a href={`https://github.com/maxim91136/nosinglepoint/releases/tag/v${pkg.version}`}>v{pkg.version}</a>
           {/* Dreier-Labs-360-Siegel: Bild liegt als /dl360.svg auf dieser Seite, täglicher Abgleich per .github/workflows/dl360.yml (Vorgabe Dreier Labs) */}

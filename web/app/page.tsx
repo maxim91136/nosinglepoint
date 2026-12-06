@@ -81,6 +81,9 @@ export default function Home() {
             <Wordmark />
           </a>
           <nav className="topbar-nav" aria-label="Site">
+            <a href="/reports" className="btn btn-quiet topbar-guide">
+              {lang === "en" ? "Reports" : "Berichte"}
+            </a>
             <a href={t.guideHref} className="btn btn-quiet topbar-guide">
               {lang === "en" ? "Guide" : "Einführung"}
             </a>

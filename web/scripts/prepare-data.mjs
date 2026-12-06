@@ -4,6 +4,7 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { detectEvents } from "./events.mjs";
+import { buildReports, monthLabel } from "./reports.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const SNAPSHOTS_DIR = path.join(ROOT, "data", "snapshots");
@@ -109,6 +110,7 @@ const history = readdirSync(SNAPSHOTS_DIR)
       stale: n.stale_since ? true : undefined,
       top: topAsn ? hostName(topAsn) : undefined,
       topShare: sum > 0 ? Math.round((topCount / sum) * 1000) / 10 : undefined,
+      dist: n.asn_distribution,
       };
     };
     return {
@@ -118,7 +120,9 @@ const history = readdirSync(SNAPSHOTS_DIR)
     };
   });
 
-const events = detectEvents(history).slice(0, 60);
+const allEvents = detectEvents(history);
+const events = allEvents.slice(0, 60);
+const reports = buildReports(history, hostName, allEvents, snapshotFile.replace(".json", ""));
 
 const output = {
   generated_at: new Date().toISOString(),
@@ -142,8 +146,8 @@ const output = {
   connections,
   history: history.map(({ date, bitcoin, tor }) => ({
     date,
-    bitcoin: { ...bitcoin, top: undefined, topShare: undefined },
-    tor: { ...tor, top: undefined, topShare: undefined },
+    bitcoin: { ...bitcoin, top: undefined, topShare: undefined, dist: undefined },
+    tor: { ...tor, top: undefined, topShare: undefined, dist: undefined },
   })),
   events,
   rollingAverage: {
@@ -168,6 +172,28 @@ console.log(`Wrote ${nodes.length} nodes from ${snapshotFile} to ${OUT_PATH}`);
 // Atom feed of the same events, so people can follow changes without visiting.
 const SITE = "https://nosinglepoint.com";
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// Monthly reports: open data file for the /reports pages, plus sitemap entries.
+writeFileSync(path.join(OUT_DIR, "reports.json"), JSON.stringify(reports));
+const sitemapUrls = ["/", "/guide", "/guide/de", "/reports", ...reports.map((r) => `/reports/${r.month}`)];
+writeFileSync(
+  path.join(import.meta.dirname, "..", "public", "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls.map((u) => `  <url><loc>https://nosinglepoint.com${u}</loc></url>`).join("\n")}
+</urlset>
+`,
+);
+console.log(`Wrote ${reports.length} monthly reports`);
+
+const reportEntries = reports.slice(0, 12).map(
+  (r) => `  <entry>
+    <id>tag:nosinglepoint.com,${r.to}:report-${r.month}</id>
+    <title>${esc(`State of the networks: ${monthLabel(r.month)}`)}</title>
+    <updated>${r.to}T23:59:00Z</updated>
+    <link href="${SITE}/reports/${r.month}"/>
+    <summary>${esc(r.summary.join(" "))}</summary>
+  </entry>`,
+);
 const feedEntries = events.slice(0, 30).map((e, i) => {
   return `  <entry>
     <id>${esc(`tag:nosinglepoint.com,${e.date}:${e.network}-${e.kind}`)}</id>
@@ -186,7 +212,7 @@ const feed = `<?xml version="1.0" encoding="utf-8"?>
   <link rel="self" href="${SITE}/feed.xml"/>
   <updated>${(events[0]?.date ?? snapshotFile.replace(".json", ""))}T12:00:00Z</updated>
   <author><name>NoSinglePoint</name></author>
-${feedEntries.join("\n")}
+${[...reportEntries, ...feedEntries].join("\n")}
 </feed>
 `;
 writeFileSync(path.join(import.meta.dirname, "..", "public", "feed.xml"), feed);
