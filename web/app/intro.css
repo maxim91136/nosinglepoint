@@ -1,0 +1,55 @@
+/* Intro and no-JS note in the hero. Plain CSS so it also applies without JavaScript. */
+.hero-intro {
+  box-sizing: border-box;
+  /* The hero title is centred with a transform, so it would shrink-wrap; give the box its own width. */
+  width: min(34rem, calc(100vw - 2rem));
+  margin: 0.9rem auto 0;
+  padding: 0.65rem 0.9rem;
+  background: rgba(10, 9, 20, 0.62);
+  border: 1px solid rgba(58, 52, 80, 0.7);
+  border-radius: 0.4rem;
+  pointer-events: auto;
+  text-align: left;
+}
+.hero-intro p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #c9c4dc;
+}
+.hero-intro button {
+  margin-top: 0.45rem;
+  background: none;
+  border: 0;
+  padding: 0.2rem 0;
+  font: inherit;
+  font-size: 0.75rem;
+  color: #8a84a0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.hero-intro button:hover,
+.hero-intro button:focus-visible {
+  color: #e8e6f0;
+}
+.noscript-note {
+  width: min(34rem, calc(100vw - 2rem));
+  margin: 0.9rem auto 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #c9c4dc;
+  pointer-events: auto;
+}
+.noscript-note a {
+  color: #e8e6f0;
+}
+@media (max-width: 640px) {
+  .hero-intro {
+    margin-top: 0.6rem;
+    padding: 0.5rem 0.7rem;
+  }
+  .hero-intro p {
+    font-size: 0.76rem;
+    line-height: 1.42;
+  }
+}

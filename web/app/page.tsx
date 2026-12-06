@@ -5,9 +5,21 @@ import { useEffect, useState } from "react";
 import { COLOR_BITCOIN, COLOR_TOR, COLOR_LINK } from "./colors";
 import type { NetworkData } from "./networkData";
 import ScoreTable from "./ScoreTable";
+import "./intro.css";
 import RelatedProjects from "./RelatedProjects";
 
 const Scene = dynamic(() => import("./Scene"), { ssr: false });
+
+const INTRO = {
+  en: {
+    toggle: "Deutsch",
+    text: "Bitcoin and Tor are built to have no single point of failure. Every day this page checks which hosting providers (ASNs, e.g. Hetzner or Amazon) run their nodes and how few of them would control half of each network, so anyone can see whether “decentralized” holds up.",
+  },
+  de: {
+    toggle: "English",
+    text: "Bitcoin und Tor sollen keinen einzelnen Ausfallpunkt haben. Diese Seite prüft täglich, bei welchen Hostern (ASNs, z. B. Hetzner oder Amazon) die Knoten laufen und wie wenige davon die Hälfte eines Netzes kontrollieren würden. So sieht jeder, ob „dezentral“ wirklich stimmt.",
+  },
+} as const;
 
 const LEGEND_NODES = [
   { color: COLOR_BITCOIN, label: "Bitcoin node cluster" },
@@ -16,6 +28,11 @@ const LEGEND_NODES = [
 
 export default function Home() {
   const [data, setData] = useState<NetworkData | null>(null);
+  const [lang, setLang] = useState<"en" | "de">("en");
+  // The language toggle only works with JavaScript, so it appears after hydration.
+  const [canToggle, setCanToggle] = useState(false);
+  useEffect(() => setCanToggle(true), []);
+  const intro = INTRO[lang];
 
   useEffect(() => {
     fetch("/data/network.json")
@@ -95,6 +112,30 @@ export default function Home() {
           >
             How centralized are the networks we call decentralized?
           </p>
+          <div className="hero-intro" lang={lang}>
+            <p>{intro.text}</p>
+            {canToggle && (
+            <button
+              type="button"
+              onClick={() => setLang(lang === "en" ? "de" : "en")}
+              lang={lang === "en" ? "de" : "en"}
+            >
+              {intro.toggle}
+            </button>
+            )}
+          </div>
+          <noscript>
+            <p className="noscript-note">
+              The 3D map and the daily scores load with JavaScript, which is off or blocked here.
+              The open data is still available as{" "}
+              <a href="/data/network.json">network.json</a>.
+              <br />
+              <span lang="de">
+                Karte und Tageswerte laden per JavaScript; es ist hier aus oder blockiert. Die
+                offenen Daten gibt es als <a href="/data/network.json">network.json</a>.
+              </span>
+            </p>
+          </noscript>
         </div>
 
         <div
