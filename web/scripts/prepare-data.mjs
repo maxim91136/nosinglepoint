@@ -7,6 +7,7 @@ import { detectEvents } from "./events.mjs";
 import { buildReports, monthLabel } from "./reports.mjs";
 import { buildHosts } from "./hosts.mjs";
 import { countrySummary, byCountry, nakamoto as countryNakamoto } from "./countries.mjs";
+import { badgeSvg, cardSvg } from "./badges.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const SNAPSHOTS_DIR = path.join(ROOT, "data", "snapshots");
@@ -244,6 +245,7 @@ const sitemapUrls = [
   ...reports.map((r) => `/reports/${r.month}`),
   "/hosts",
   ...hosts.map((h) => `/hosts/${h.slug}`),
+  "/embed",
 ];
 writeFileSync(
   path.join(import.meta.dirname, "..", "public", "sitemap.xml"),
@@ -287,3 +289,43 @@ ${[...reportEntries, ...feedEntries].join("\n")}
 `;
 writeFileSync(path.join(import.meta.dirname, "..", "public", "feed.xml"), feed);
 console.log(`Wrote ${events.length} events, feed with ${feedEntries.length} entries`);
+
+// Embeddable badges (see /embed): rebuilt with every deploy, so they always show the latest day.
+const BADGE_DIR = path.join(import.meta.dirname, "..", "public", "badge");
+mkdirSync(BADGE_DIR, { recursive: true });
+const badgeDate = new Date(output.snapshot_date + "T00:00:00Z").toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const badgeSets = [
+  { id: "bitcoin", network: "Bitcoin", n: output.bitcoin.nakamoto_infra, color: "#e0913a", unit: "nodes" },
+  { id: "tor", network: "Tor", n: output.tor.nakamoto_infra, color: "#7196e6", unit: "relays" },
+  ...(output.lightning
+    ? [{ id: "lightning", network: "Lightning", n: output.lightning.nakamoto_capacity, color: "#ece9e1", unit: "channel capacity" }]
+    : []),
+];
+for (const b of badgeSets) {
+  const what = b.unit === "channel capacity" ? "of the channel capacity" : `of the ${b.unit}`;
+  writeFileSync(
+    path.join(BADGE_DIR, `${b.id}.svg`),
+    badgeSvg({
+      label: `${b.network} hosting`,
+      value: `${b.n} providers hold half`,
+      color: b.color,
+      title: `${b.network}: ${b.n} hosting providers hold more than half ${what} (NoSinglePoint, ${badgeDate})`,
+    }),
+  );
+  writeFileSync(
+    path.join(BADGE_DIR, `${b.id}-card.svg`),
+    cardSvg({
+      network: `${b.network} hosting`,
+      number: String(b.n),
+      line: `hosting providers hold|more than half ${what}`,
+      date: badgeDate,
+      color: b.color,
+    }),
+  );
+}
+console.log(`Wrote ${badgeSets.length} badges`);

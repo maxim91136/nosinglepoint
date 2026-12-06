@@ -8,3 +8,4 @@ web/next-env.d.ts
 web/public/data/
 web/tsconfig.tsbuildinfo
 web/public/feed.xml
+web/public/badge/

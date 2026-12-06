@@ -15,4 +15,4 @@
 - [x] **Provider pages.** Done 2026-12-06 (/hosts, top 40). One page per major host with its share in Bitcoin and Tor over time.
 - [x] **Country level.** Done 2026-12-06 (section "Which countries", trend, events). Nakamoto by jurisdiction (country codes are already in the ASN cache).
 - [~] **More networks.** Lightning added 2026-12-06 (mempool.space ISP ranking). Next: Nostr relays once a stable relay list API is confirmed (api.nostr.watch/v1 is down), Ethereum nodes, Monero, Mastodon.
-- [ ] **Embeddable badge + documented open data.**
+- [x] **Embeddable badge.** Done 2026-12-06 (/embed, /badge/*.svg).

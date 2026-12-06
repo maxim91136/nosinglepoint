@@ -1,0 +1,74 @@
+/* Embed page. */
+.embed-list {
+  display: grid;
+  gap: var(--s7);
+}
+.embed-item {
+  border-top: 1px solid var(--line);
+  padding-top: var(--s6);
+}
+.embed-item h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 26px;
+  color: var(--text);
+  margin: 0 0 var(--s4);
+}
+.embed-previews {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s6);
+}
+.embed-previews figure {
+  margin: 0;
+}
+.embed-previews img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.embed-previews figcaption {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: var(--s2);
+}
+.embed-codes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s4);
+  margin-top: var(--s5);
+}
+.copybox {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ink-2);
+  min-width: 0;
+}
+.copybox-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--s2) var(--s2) var(--s2) var(--s3);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.copybox-head .btn {
+  height: 30px;
+  font-size: 13px;
+}
+.copybox pre {
+  margin: 0;
+  padding: var(--s3);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-2);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+@media (max-width: 900px) {
+  .embed-codes {
+    grid-template-columns: 1fr;
+  }
+}
