@@ -54,3 +54,11 @@ test("events: Tor relay families only reported at a new 30-day extreme", () => {
   assert.equal(ev.length, 1);
   assert.equal(ev[0].tone, "worse");
 });
+
+test("events: country Nakamoto change is reported", () => {
+  const ev = detectEvents([day("2026-01-01", { nc: 3 }), day("2026-01-02", { nc: 2 })]);
+  assert.equal(ev.length, 1);
+  assert.equal(ev[0].kind, "nakamoto-country");
+  assert.equal(ev[0].tone, "worse");
+  assert.match(ev[0].title, /2 countries now host/);
+});

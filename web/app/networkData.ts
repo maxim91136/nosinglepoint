@@ -46,6 +46,8 @@ export interface HistoryPoint {
   hhi: number;
   /** Node data carried over because the source was unreachable. */
   stale?: boolean;
+  /** Nakamoto coefficient by country (country each provider is registered in). */
+  nc?: number;
 }
 
 export interface HistoryDay {
@@ -63,6 +65,14 @@ export interface NetworkEvent {
   title: string;
 }
 
+export interface CountrySide {
+  nakamoto: number;
+  hhi: number;
+  countries: number;
+  top: { cc: string; count: number; share: number }[];
+  asOf: string;
+}
+
 export interface NetworkData {
   generated_at: string;
   snapshot_date: string;
@@ -74,6 +84,7 @@ export interface NetworkData {
   events?: NetworkEvent[];
   /** Providers with their own page under /hosts/<slug>. */
   hostSlugs?: string[];
+  countries?: { bitcoin: CountrySide; tor: CountrySide };
   rollingAverage: {
     window_days: number;
     bitcoin: RollingAverageStats;

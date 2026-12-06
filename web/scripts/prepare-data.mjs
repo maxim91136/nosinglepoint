@@ -6,6 +6,7 @@ import path from "node:path";
 import { detectEvents } from "./events.mjs";
 import { buildReports, monthLabel } from "./reports.mjs";
 import { buildHosts } from "./hosts.mjs";
+import { countrySummary, byCountry, nakamoto as countryNakamoto } from "./countries.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const SNAPSHOTS_DIR = path.join(ROOT, "data", "snapshots");
@@ -41,6 +42,7 @@ for (const info of Object.values(JSON.parse(readFileSync(ASN_CACHE_PATH, "utf-8"
 }
 
 const positionByAsn = new Map(layout.positions.map((p) => [p.asn, p]));
+const countryOf = (asn) => positionByAsn.get(asn)?.country ?? "??";
 const hostName = (asn) => positionByAsn.get(asn)?.providerName ?? asNameByAsn.get(asn) ?? asn;
 
 const asns = new Set([
@@ -112,6 +114,7 @@ const history = readdirSync(SNAPSHOTS_DIR)
       top: topAsn ? hostName(topAsn) : undefined,
       topShare: sum > 0 ? Math.round((topCount / sum) * 1000) / 10 : undefined,
       dist: n.asn_distribution,
+      nc: countryNakamoto(byCountry(n.asn_distribution, countryOf)),
       };
     };
     return {
@@ -157,6 +160,14 @@ const output = {
   })),
   events,
   hostSlugs: hosts.map((h) => h.slug),
+  // Country level. Bitcoin uses the last day with fresh node data.
+  countries: {
+    bitcoin: {
+      ...countrySummary(([...history].reverse().find((d) => !d.bitcoin.stale) ?? history.at(-1)).bitcoin.dist, countryOf),
+      asOf: ([...history].reverse().find((d) => !d.bitcoin.stale) ?? history.at(-1)).date,
+    },
+    tor: { ...countrySummary(history.at(-1).tor.dist, countryOf), asOf: history.at(-1).date },
+  },
   rollingAverage: {
     window_days: rollingAverages.window_days,
     bitcoin: {

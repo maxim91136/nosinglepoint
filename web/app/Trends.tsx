@@ -9,7 +9,7 @@ import { COLOR_BITCOIN, COLOR_TOR } from "./colors";
 import type { HistoryDay, HistoryPoint, Side } from "./networkData";
 import "./trends.css";
 
-type MetricKey = "count" | "nn" | "ni" | "hhi";
+type MetricKey = "count" | "nn" | "ni" | "hhi" | "nc";
 
 interface Metric {
   key: MetricKey;
@@ -44,6 +44,13 @@ const METRICS: Metric[] = [
     skipStale: false,
   },
   {
+    key: "nc",
+    label: () => "Nakamoto, countries",
+    hint: "Fewest countries holding more than half",
+    better: 1,
+    skipStale: true,
+  },
+  {
     key: "count",
     label: (side) => (side === "bitcoin" ? "Reachable nodes" : "Relays"),
     hint: "How many were counted that day",
@@ -73,7 +80,9 @@ function series(history: HistoryDay[], side: Side, metric: Metric): Point[] {
   for (const day of history) {
     const p: HistoryPoint = day[side];
     if (metric.skipStale && p.stale) continue;
-    out.push({ date: day.date, value: p[metric.key] });
+    const v = p[metric.key];
+    if (v === undefined) continue;
+    out.push({ date: day.date, value: v });
   }
   return out;
 }

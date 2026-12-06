@@ -116,6 +116,16 @@ export function detectEvents(days) {
         });
       }
 
+      if (now.nc !== undefined && prev.nc !== undefined && now.nc !== prev.nc) {
+        events.push({
+          date,
+          network: side,
+          kind: "nakamoto-country",
+          tone: now.nc > prev.nc ? "better" : "worse",
+          title: `${name}: ${now.nc === 1 ? "a single country now hosts" : `${now.nc} countries now host`} more than half of all ${side === "tor" ? "relays" : "nodes"} (was ${prev.nc}).`,
+        });
+      }
+
       const countChange = pctChange(prev.count, now.count);
       if (Math.abs(countChange) >= 10) {
         events.push({
