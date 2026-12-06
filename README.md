@@ -43,6 +43,15 @@ npm run dev
 
 The `prebuild` step joins the latest snapshot + layout + rolling average into `web/public/data/network.json`, which the client fetches once on load. `npm run build` produces the static export Cloudflare Pages deploys (root directory `web`, build command `npm run build`, output directory `out`).
 
+## Tests
+
+```bash
+npm install
+npm test
+```
+
+Runs the unit tests in `tests/` (scoring, hashing, rolling average, provider list, freshness display) via `tsx --test`. The same suite runs in GitHub Actions (`.github/workflows/tests.yml`).
+
 ## Data sources
 
 - Bitcoin nodes: [bitnodes.io API](https://bitnodes.io/api/)
