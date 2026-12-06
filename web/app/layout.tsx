@@ -17,7 +17,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://nosinglepoint.com"),
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: { "application/atom+xml": [{ url: "/feed.xml", title: "NoSinglePoint changes" }] },
+  },
   appleWebApp: { title: "NoSinglePoint" },
   openGraph: {
     type: "website",

@@ -3,7 +3,7 @@ name: Tests
 on:
   push:
     branches: [main]
-    paths: ["src/**", "tests/**", "data/providers.json", "package.json", ".github/workflows/tests.yml"]
+    paths: ["src/**", "tests/**", "web/scripts/**", "data/providers.json", "package.json", ".github/workflows/tests.yml"]
   pull_request:
   workflow_dispatch:
 

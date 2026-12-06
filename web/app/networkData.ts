@@ -54,6 +54,15 @@ export interface HistoryDay {
   tor: HistoryPoint;
 }
 
+/** A notable day-to-day change (see scripts/events.mjs). */
+export interface NetworkEvent {
+  date: string;
+  network: Side;
+  kind: string;
+  tone: "better" | "worse" | "neutral";
+  title: string;
+}
+
 export interface NetworkData {
   generated_at: string;
   snapshot_date: string;
@@ -62,6 +71,7 @@ export interface NetworkData {
   nodes: NetworkNode[];
   connections: Connection[];
   history?: HistoryDay[];
+  events?: NetworkEvent[];
   rollingAverage: {
     window_days: number;
     bitcoin: RollingAverageStats;

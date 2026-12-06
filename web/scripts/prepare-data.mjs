@@ -3,6 +3,7 @@
 // into a single static JSON file the client fetches at runtime.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
+import { detectEvents } from "./events.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const SNAPSHOTS_DIR = path.join(ROOT, "data", "snapshots");
@@ -38,6 +39,7 @@ for (const info of Object.values(JSON.parse(readFileSync(ASN_CACHE_PATH, "utf-8"
 }
 
 const positionByAsn = new Map(layout.positions.map((p) => [p.asn, p]));
+const hostName = (asn) => positionByAsn.get(asn)?.providerName ?? asNameByAsn.get(asn) ?? asn;
 
 const asns = new Set([
   ...Object.keys(snapshot.bitcoin.asn_distribution),
@@ -87,19 +89,36 @@ const history = readdirSync(SNAPSHOTS_DIR)
   .sort()
   .map((f) => {
     const s = JSON.parse(readFileSync(path.join(SNAPSHOTS_DIR, f), "utf-8"));
-    const row = (n, count) => ({
+    const row = (n, count) => {
+      // Largest hosting provider that day, by readable name.
+      let topAsn = null;
+      let topCount = 0;
+      let sum = 0;
+      for (const [asn, c] of Object.entries(n.asn_distribution)) {
+        sum += c;
+        if (c > topCount) {
+          topCount = c;
+          topAsn = asn;
+        }
+      }
+      return {
       count,
       nn: n.nakamoto_network,
       ni: n.nakamoto_infra,
       hhi: Math.round(n.hhi_infra),
       stale: n.stale_since ? true : undefined,
-    });
+      top: topAsn ? hostName(topAsn) : undefined,
+      topShare: sum > 0 ? Math.round((topCount / sum) * 1000) / 10 : undefined,
+      };
+    };
     return {
       date: f.replace(".json", ""),
       bitcoin: row(s.bitcoin, s.bitcoin.node_count),
       tor: row(s.tor, s.tor.relay_count),
     };
   });
+
+const events = detectEvents(history).slice(0, 60);
 
 const output = {
   generated_at: new Date().toISOString(),
@@ -121,7 +140,12 @@ const output = {
   },
   nodes,
   connections,
-  history,
+  history: history.map(({ date, bitcoin, tor }) => ({
+    date,
+    bitcoin: { ...bitcoin, top: undefined, topShare: undefined },
+    tor: { ...tor, top: undefined, topShare: undefined },
+  })),
+  events,
   rollingAverage: {
     window_days: rollingAverages.window_days,
     bitcoin: {
@@ -140,3 +164,30 @@ const output = {
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(OUT_PATH, JSON.stringify(output));
 console.log(`Wrote ${nodes.length} nodes from ${snapshotFile} to ${OUT_PATH}`);
+
+// Atom feed of the same events, so people can follow changes without visiting.
+const SITE = "https://nosinglepoint.com";
+const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const feedEntries = events.slice(0, 30).map((e, i) => {
+  return `  <entry>
+    <id>${esc(`tag:nosinglepoint.com,${e.date}:${e.network}-${e.kind}`)}</id>
+    <title>${esc(e.title)}</title>
+    <updated>${e.date}T12:00:00Z</updated>
+    <link href="${SITE}/#events"/>
+    <summary>${esc(e.title)}</summary>
+  </entry>`;
+});
+const feed = `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>NoSinglePoint: changes in Bitcoin and Tor decentralization</title>
+  <subtitle>Notable day-to-day changes in how concentrated Bitcoin and Tor are, from daily snapshots.</subtitle>
+  <id>${SITE}/</id>
+  <link href="${SITE}/"/>
+  <link rel="self" href="${SITE}/feed.xml"/>
+  <updated>${(events[0]?.date ?? snapshotFile.replace(".json", ""))}T12:00:00Z</updated>
+  <author><name>NoSinglePoint</name></author>
+${feedEntries.join("\n")}
+</feed>
+`;
+writeFileSync(path.join(import.meta.dirname, "..", "public", "feed.xml"), feed);
+console.log(`Wrote ${events.length} events, feed with ${feedEntries.length} entries`);
