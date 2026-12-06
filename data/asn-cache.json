@@ -272703,5 +272703,629 @@
     "asName": "MNET-AS - M-net Telekommunikations GmbH, DE",
     "cc": "DE",
     "resolvedAt": "2026-12-05T12:03:19.017Z"
+  },
+  "65.128.104.210": {
+    "asn": "AS209",
+    "asName": "CENTURYLINK-US-LEGACY-QWEST - CenturyLink Communications, LLC, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "97.181.167.6": {
+    "asn": "AS6167",
+    "asName": "CELLCO-PART - Verizon Business, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "195.123.97.40": {
+    "asn": "AS15943",
+    "asName": "WTNET-AS - wilhelm.tel GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "84.191.172.21": {
+    "asn": "AS3320",
+    "asName": "DTAG - Deutsche Telekom AG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "89.182.59.243": {
+    "asn": "AS13045",
+    "asName": "HTP-AS - htp GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "92.254.9.17": {
+    "asn": "AS50266",
+    "asName": "Odido - Odido Netherlands B.V., NL",
+    "cc": "NL",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "79.231.163.172": {
+    "asn": "AS3320",
+    "asName": "DTAG - Deutsche Telekom AG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "82.6.215.191": {
+    "asn": "AS5089",
+    "asName": "NTL - Virgin Media Limited, GB",
+    "cc": "GB",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "134.101.140.200": {
+    "asn": "AS15943",
+    "asName": "WTNET-AS - wilhelm.tel GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "109.77.54.201": {
+    "asn": "AS15502",
+    "asName": "Vodafone-Ireland-ASN - Vodafone Ireland Limited, IE",
+    "cc": "IE",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "149.202.190.14": {
+    "asn": "AS16276",
+    "asName": "OVH - OVH SAS, FR",
+    "cc": "FR",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "147.12.183.107": {
+    "asn": "AS201838",
+    "asName": "ASN-COMMUNITYFIBRE - Community Fibre Limited, GB",
+    "cc": "GB",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "190.22.59.205": {
+    "asn": "AS7418",
+    "asName": "AS7418 - TELEFONICA CHILE S.A., CL",
+    "cc": "CL",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "195.52.134.135": {
+    "asn": "AS12312",
+    "asName": "ECOTEL - ecotel communication ag, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "84.185.26.185": {
+    "asn": "AS3320",
+    "asName": "DTAG - Deutsche Telekom AG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "89.134.40.138": {
+    "asn": "AS21334",
+    "asName": "ASN-2CONNECT-HU - 2Connect Telecommunications Infrastructure & Network Services Ltd., HU",
+    "cc": "HU",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "108.211.70.14": {
+    "asn": "AS7018",
+    "asName": "ATT-INTERNET4 - AT&T Enterprises, LLC, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "89.163.178.15": {
+    "asn": "AS24961",
+    "asName": "MYLOC-AS - WIIT AG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "81.44.121.168": {
+    "asn": "AS3352",
+    "asName": "Telefonica_de_EspaNa - TELEFONICA DE ESPANA S.A.U., ES",
+    "cc": "ES",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "91.37.214.161": {
+    "asn": "AS3320",
+    "asName": "DTAG - Deutsche Telekom AG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "77.42.93.54": {
+    "asn": "AS24940",
+    "asName": "HETZNER-AS - Hetzner Online GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "68.33.193.240": {
+    "asn": "AS7922",
+    "asName": "COMCAST-7922 - Comcast Cable Communications, LLC, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "87.144.225.120": {
+    "asn": "AS3320",
+    "asName": "DTAG - Deutsche Telekom AG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "36.225.12.55": {
+    "asn": "AS3462",
+    "asName": "HINET - Data Communication Business Group, TW",
+    "cc": "TW",
+    "resolvedAt": "2026-12-06T11:59:49.045Z"
+  },
+  "91.5.99.113": {
+    "asn": "AS3320",
+    "asName": "DTAG - Deutsche Telekom AG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "191.104.122.7": {
+    "asn": "AS3816",
+    "asName": "AS3816 - COLOMBIA TELECOMUNICACIONES S.A. ESP BIC, CO",
+    "cc": "CO",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "87.122.36.60": {
+    "asn": "AS8881",
+    "asName": "VERSATEL - 1&1 Versatel GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "92.117.142.135": {
+    "asn": "AS8881",
+    "asName": "VERSATEL - 1&1 Versatel GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "79.197.50.26": {
+    "asn": "AS3320",
+    "asName": "DTAG - Deutsche Telekom AG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "100.1.157.102": {
+    "asn": "AS701",
+    "asName": "UUNET - Verizon Business, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "62.246.34.155": {
+    "asn": "AS12312",
+    "asName": "ECOTEL - ecotel communication ag, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "79.116.55.234": {
+    "asn": "AS57269",
+    "asName": "DIGI-ES - DIGI SPAIN TELECOM S.A, ES",
+    "cc": "ES",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "93.88.127.74": {
+    "asn": "AS13113",
+    "asName": "ISILINE-AS - ISI Line srl, IT",
+    "cc": "IT",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "213.162.153.71": {
+    "asn": "AS9136",
+    "asName": "WOBCOM - Wobcom GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "154.16.50.4": {
+    "asn": "AS208690",
+    "asName": "JeskeSolutions - JeskeSolutions LTDA, BR",
+    "cc": "ZA",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "141.78.158.32": {
+    "asn": "AS62336",
+    "asName": "PURTEL-AS - PURtel.com GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "146.59.84.116": {
+    "asn": "AS16276",
+    "asName": "OVH - OVH SAS, FR",
+    "cc": "FR",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "95.114.203.34": {
+    "asn": "AS6805",
+    "asName": "TDDE-ASN1 - Telefonica Germany GmbH & Co.OHG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "31.53.68.130": {
+    "asn": "AS2856",
+    "asName": "BT-UK-AS - British Telecommunications Limited, GB",
+    "cc": "GB",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "81.152.97.13": {
+    "asn": "AS2856",
+    "asName": "BT-UK-AS - British Telecommunications Limited, GB",
+    "cc": "GB",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "80.96.113.211": {
+    "asn": "AS200019",
+    "asName": "AlexHost - ALEXHOST S.R.L., MD",
+    "cc": "RO",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "154.38.167.28": {
+    "asn": "AS40021",
+    "asName": "CONTABO-40021 - Contabo Inc., US",
+    "cc": "US",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "90.221.160.15": {
+    "asn": "AS5607",
+    "asName": "BSKYB-BROADBAND-AS - Sky UK Limited, GB",
+    "cc": "GB",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "192.3.146.187": {
+    "asn": "AS36352",
+    "asName": "AS-COLOCROSSING - HostPapa, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "193.226.214.81": {
+    "asn": "AS20845",
+    "asName": "DIGICABLE - 2Connect Telecommunications Infrastructure & Network Services Ltd., HU",
+    "cc": "HU",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "85.94.92.73": {
+    "asn": "AS34362",
+    "asName": "TERRAKOM-AS - Terrakom d.o.o., HR",
+    "cc": "HR",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "195.52.189.125": {
+    "asn": "AS12312",
+    "asName": "ECOTEL - ecotel communication ag, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "77.179.136.75": {
+    "asn": "AS6805",
+    "asName": "TDDE-ASN1 - Telefonica Germany GmbH & Co.OHG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "178.164.209.174": {
+    "asn": "AS20845",
+    "asName": "DIGICABLE - 2Connect Telecommunications Infrastructure & Network Services Ltd., HU",
+    "cc": "HU",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "217.81.94.63": {
+    "asn": "AS3320",
+    "asName": "DTAG - Deutsche Telekom AG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "92.117.23.17": {
+    "asn": "AS8881",
+    "asName": "VERSATEL - 1&1 Versatel GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "2.100.78.106": {
+    "asn": "AS13285",
+    "asName": "OPALTELECOM-AS - Telecomms Remainco Limited, GB",
+    "cc": "GB",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "146.59.84.235": {
+    "asn": "AS16276",
+    "asName": "OVH - OVH SAS, FR",
+    "cc": "FR",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "92.116.232.109": {
+    "asn": "AS8881",
+    "asName": "VERSATEL - 1&1 Versatel GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "109.250.188.218": {
+    "asn": "AS8881",
+    "asName": "VERSATEL - 1&1 Versatel GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "72.62.62.158": {
+    "asn": "AS47583",
+    "asName": "AS-HOSTINGER - Hostinger Operations UAB, LT",
+    "cc": "LT",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "146.59.84.234": {
+    "asn": "AS16276",
+    "asName": "OVH - OVH SAS, FR",
+    "cc": "FR",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "95.81.26.157": {
+    "asn": "AS15943",
+    "asName": "WTNET-AS - wilhelm.tel GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "83.76.43.91": {
+    "asn": "AS3303",
+    "asName": "SWISSCOM - Swisscom (Schweiz) AG, CH",
+    "cc": "CH",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "93.207.45.229": {
+    "asn": "AS3320",
+    "asName": "DTAG - Deutsche Telekom AG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "87.15.81.218": {
+    "asn": "AS3269",
+    "asName": "ASN-IBSNAZ - Telecom Italia S.p.A., IT",
+    "cc": "IT",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "85.117.240.135": {
+    "asn": "AS58212",
+    "asName": "DATAFOREST - dataforest GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "46.142.4.71": {
+    "asn": "AS8881",
+    "asName": "VERSATEL - 1&1 Versatel GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "192.210.214.86": {
+    "asn": "AS36352",
+    "asName": "AS-COLOCROSSING - HostPapa, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "94.27.188.10": {
+    "asn": "AS5483",
+    "asName": "MAGYAR-TELEKOM-MAIN-AS - Magyar Telekom Plc., HU",
+    "cc": "HU",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "91.2.61.242": {
+    "asn": "AS3320",
+    "asName": "DTAG - Deutsche Telekom AG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "194.75.3.238": {
+    "asn": "AS6871",
+    "asName": "Plusnet - British Telecommunications Limited, GB",
+    "cc": "GB",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "195.52.54.194": {
+    "asn": "AS12312",
+    "asName": "ECOTEL - ecotel communication ag, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "2.245.7.69": {
+    "asn": "AS6805",
+    "asName": "TDDE-ASN1 - Telefonica Germany GmbH & Co.OHG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "94.183.167.67": {
+    "asn": "AS219506",
+    "asName": "TURTLEGUARD-CLOUD-AS - Vladislav Doniy, RU",
+    "cc": "AE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "198.47.44.156": {
+    "asn": "AS40029",
+    "asName": "NOVUS-3 - Novus Entertainment Inc., CA",
+    "cc": "CA",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "168.107.40.213": {
+    "asn": "AS31898",
+    "asName": "ORACLE-BMC-31898 - Oracle Corporation, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "93.133.29.99": {
+    "asn": "AS6805",
+    "asName": "TDDE-ASN1 - Telefonica Germany GmbH & Co.OHG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "91.231.182.188": {
+    "asn": "AS214379",
+    "asName": "SPN - South Park Networks LLC, UA",
+    "cc": "UA",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "213.162.143.2": {
+    "asn": "AS9136",
+    "asName": "WOBCOM - Wobcom GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "77.191.184.161": {
+    "asn": "AS6805",
+    "asName": "TDDE-ASN1 - Telefonica Germany GmbH & Co.OHG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "46.77.88.239": {
+    "asn": "AS8374",
+    "asName": "PLUSNET - Polkomtel Sp. z o.o., PL",
+    "cc": "PL",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "46.182.143.15": {
+    "asn": "AS41998",
+    "asName": "NetCom-BW - NetCom BW GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "82.135.68.62": {
+    "asn": "AS8767",
+    "asName": "MNET-AS - M-net Telekommunikations GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "192.196.203.75": {
+    "asn": "AS15943",
+    "asName": "WTNET-AS - wilhelm.tel GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "79.250.226.112": {
+    "asn": "AS3320",
+    "asName": "DTAG - Deutsche Telekom AG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "142.44.187.223": {
+    "asn": "AS16276",
+    "asName": "OVH - OVH SAS, FR",
+    "cc": "CA",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "81.159.231.218": {
+    "asn": "AS2856",
+    "asName": "BT-UK-AS - British Telecommunications Limited, GB",
+    "cc": "GB",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "89.247.27.241": {
+    "asn": "AS8881",
+    "asName": "VERSATEL - 1&1 Versatel GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "92.117.21.156": {
+    "asn": "AS8881",
+    "asName": "VERSATEL - 1&1 Versatel GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "80.145.222.8": {
+    "asn": "AS3320",
+    "asName": "DTAG - Deutsche Telekom AG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "79.112.115.110": {
+    "asn": "AS57269",
+    "asName": "DIGI-ES - DIGI SPAIN TELECOM S.A, ES",
+    "cc": "ES",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "88.133.10.128": {
+    "asn": "AS212443",
+    "asName": "LEONET-AS - Leonet GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "132.226.234.114": {
+    "asn": "AS31898",
+    "asName": "ORACLE-BMC-31898 - Oracle Corporation, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "84.158.2.8": {
+    "asn": "AS3320",
+    "asName": "DTAG - Deutsche Telekom AG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "62.27.246.101": {
+    "asn": "AS12312",
+    "asName": "ECOTEL - ecotel communication ag, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "107.175.92.78": {
+    "asn": "AS36352",
+    "asName": "AS-COLOCROSSING - HostPapa, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "2.241.189.180": {
+    "asn": "AS6805",
+    "asName": "TDDE-ASN1 - Telefonica Germany GmbH & Co.OHG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "129.225.97.70": {
+    "asn": "AS31898",
+    "asName": "ORACLE-BMC-31898 - Oracle Corporation, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "140.238.29.199": {
+    "asn": "AS31898",
+    "asName": "ORACLE-BMC-31898 - Oracle Corporation, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "89.246.48.223": {
+    "asn": "AS8881",
+    "asName": "VERSATEL - 1&1 Versatel GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "177.106.188.120": {
+    "asn": "AS53006",
+    "asName": "AS53006 - ALGAR TELECOM S/A, BR",
+    "cc": "BR",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "89.247.2.197": {
+    "asn": "AS8881",
+    "asName": "VERSATEL - 1&1 Versatel GmbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "174.140.196.24": {
+    "asn": "AS25653",
+    "asName": "FORTRESSITX - FortressITX, US",
+    "cc": "US",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "212.100.59.85": {
+    "asn": "AS198967",
+    "asName": "BITel-Gesellschaft-fuer-Telekommunikation-AS - BITel Gesellschaft fuer Telekommunikation mbH, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "118.102.71.129": {
+    "asn": "AS7545",
+    "asName": "TPG-INTERNET-AP - TPG Telecom Limited, AU",
+    "cc": "AU",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "190.2.146.231": {
+    "asn": "AS49981",
+    "asName": "WorldStream - WorldStream B.V., NL",
+    "cc": "NL",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "51.178.30.200": {
+    "asn": "AS16276",
+    "asName": "OVH - OVH SAS, FR",
+    "cc": "FR",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
+  },
+  "84.148.163.121": {
+    "asn": "AS3320",
+    "asName": "DTAG - Deutsche Telekom AG, DE",
+    "cc": "DE",
+    "resolvedAt": "2026-12-06T11:59:49.046Z"
   }
 }
