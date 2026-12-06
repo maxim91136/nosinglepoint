@@ -6,7 +6,6 @@
 // only, nothing is sent anywhere).
 
 import { useEffect, useState } from "react";
-import { COLOR_BITCOIN, COLOR_TOR } from "./colors";
 import type { NetworkEvent } from "./networkData";
 import "./events.css";
 
@@ -44,44 +43,34 @@ export default function Events({ events }: { events: NetworkEvent[] }) {
   const newCount = lastVisit ? events.filter((e) => e.date > lastVisit).length : 0;
 
   return (
-    <section className="events" id="events" aria-labelledby="events-title">
-      <div className="events-inner">
-        <div className="events-head">
-          <div>
+    <section className="section events" id="events" aria-labelledby="events-title">
+      <div className="wrap section-grid">
+        <div className="rail">
+          <div className="rail-sticky">
             <h2 id="events-title">What changed</h2>
-            <p>
-              Notable shifts found in the daily data, newest first.
-              {newCount > 0 && (
-                <>
-                  {" "}
-                  <strong>
-                    {newCount} new since your last visit.
-                  </strong>
-                </>
-              )}
-            </p>
+            <p>Notable shifts found in the daily data, newest first. Small day-to-day wobbles are left out.</p>
+            {newCount > 0 && <p className="events-newcount">{newCount} new since your last visit</p>}
+            <a className="btn" href="/feed.xml" type="application/atom+xml">
+              Follow the feed (Atom)
+            </a>
           </div>
-          <a className="events-feed" href="/feed.xml" type="application/atom+xml">
-            Follow via feed (Atom)
-          </a>
         </div>
-
+        <div className="stage">
         <ol className="events-list">
           {shown.map((e, i) => {
             const isNew = lastVisit !== null && e.date > lastVisit;
             return (
               <li key={`${e.date}-${e.network}-${e.kind}-${i}`} className={`events-item events-${e.tone}`}>
-                <span
-                  className="events-dot"
-                  style={{ background: e.network === "bitcoin" ? COLOR_BITCOIN : COLOR_TOR }}
-                  aria-hidden="true"
-                />
+                <span className={`events-dot dot-${e.network === "bitcoin" ? "btc" : "tor"}`} aria-hidden="true" />
                 <div>
                   <div className="events-meta">
+                    <span className="events-net">{e.network === "bitcoin" ? "Bitcoin" : "Tor"}</span>
                     <time dateTime={e.date}>{longDate(e.date)}</time>
-                    <span className="events-tone">
-                      <span aria-hidden="true">{TONE_MARK[e.tone]}</span> {TONE_LABEL[e.tone]}
-                    </span>
+                    {e.tone !== "neutral" && (
+                      <span className="events-tone">
+                        <span aria-hidden="true">{TONE_MARK[e.tone]}</span> {TONE_LABEL[e.tone]}
+                      </span>
+                    )}
                     {isNew && <span className="events-new">new</span>}
                   </div>
                   <div className="events-title">{e.title}</div>
@@ -92,10 +81,11 @@ export default function Events({ events }: { events: NetworkEvent[] }) {
         </ol>
 
         {events.length > SHOW && (
-          <button type="button" className="events-more" onClick={() => setAll(!all)} aria-expanded={all}>
+          <button type="button" className="btn events-more" onClick={() => setAll(!all)} aria-expanded={all}>
             {all ? "Show fewer" : `Show all ${events.length}`}
           </button>
         )}
+        </div>
       </div>
     </section>
   );

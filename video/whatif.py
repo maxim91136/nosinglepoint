@@ -5,7 +5,7 @@ so the numbers are always the current ones. 1080x1920, 30 fps, about 32 s.
 
     python3 video/whatif.py [--out whatif.mp4] [--frames DIR]  # --frames: only key frames as PNG
 
-Needs Pillow and ffmpeg. Fonts: Inter (system) and Fraunces 600 normal/italic as TTF,
+Needs Pillow and ffmpeg. Fonts: Public Sans (Regular, Medium, SemiBold, Bold) and Source Serif 4 600 as TTF,
 looked up in $FONT_DIR (default /tmp/fonts).
 """
 
@@ -26,26 +26,24 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "web" / "public" / "data" / "network.json"
 W, H, FPS = 1080, 1920, 30
 
-BG = (5, 5, 12)
-TEXT = (232, 230, 240)
-SOFT = (201, 196, 220)
-MUTED = (138, 132, 160)
-ORANGE = (232, 163, 92)
-CYAN = (77, 216, 240)
-RED = (226, 73, 90)
+BG = (11, 12, 14)
+TEXT = (236, 235, 230)
+SOFT = (195, 197, 201)
+MUTED = (141, 146, 154)
+ORANGE = (224, 145, 58)
+CYAN = (113, 150, 230)
+RED = (224, 106, 92)
 VIOLET = (201, 104, 214)
-TRACK = (28, 25, 48)
+TRACK = (23, 26, 31)
 
 FONT_DIR = Path(os.environ.get("FONT_DIR", "/tmp/fonts"))
-INTER = "/usr/share/fonts/opentype/inter/Inter-{}.otf"
+SANS = str(FONT_DIR / "PublicSans-{}.ttf")
 
 
 def font(kind: str, size: int) -> ImageFont.FreeTypeFont:
     if kind == "serif":
-        return ImageFont.truetype(str(FONT_DIR / "Fraunces-600-normal.ttf"), size)
-    if kind == "serif-italic":
-        return ImageFont.truetype(str(FONT_DIR / "Fraunces-600-italic.ttf"), size)
-    return ImageFont.truetype(INTER.format(kind), size)
+        return ImageFont.truetype(str(FONT_DIR / "SourceSerif4-600.ttf"), size)
+    return ImageFont.truetype(SANS.format(kind), size)
 
 
 # ---------------------------------------------------------------- data
@@ -108,10 +106,9 @@ def background() -> Image.Image:
     img = Image.new("RGB", (W, H), BG)
     glow = Image.new("RGB", (W, H), BG)
     g = ImageDraw.Draw(glow)
-    g.ellipse((-300, 1250, 1380, 2300), fill=(14, 40, 34))
-    g.ellipse((-200, -500, 700, 400), fill=(28, 18, 10))
-    glow = glow.filter(ImageFilter.GaussianBlur(160))
-    return Image.blend(img, glow, 0.9)
+    g.ellipse((-200, 300, 1280, 1700), fill=(20, 22, 26))
+    glow = glow.filter(ImageFilter.GaussianBlur(220))
+    return Image.blend(img, glow, 1.0)
 
 
 BACK = background()
@@ -144,14 +141,25 @@ def para(d, y: float, s: str, f, color, a: float = 1.0, width: int = 900, gap: f
 
 
 def wordmark(d, y: float, a: float, size: int = 64, com: bool = False) -> None:
-    parts = [("No", font("serif", size), TEXT), ("Single", font("serif-italic", size), RED), ("Point", font("serif", size), TEXT)]
-    if com:
-        parts.append((".com", font("serif", int(size * 0.55)), MUTED))
-    total = sum(f.getlength(s) for s, f, _ in parts)
+    """Brand mark (3x3 points, open centre) plus the name in Source Serif."""
+    f = font("serif", size)
+    name = "NoSinglePoint" + (".com" if com else "")
+    mark = size * 0.82
+    gap = size * 0.35
+    total = mark + gap + f.getlength(name)
     x = W / 2 - total / 2
-    for s, f, c in parts:
-        d.text((x, y + size * 0.8), s, font=f, fill=mix(c, a), anchor="ls")
-        x += f.getlength(s)
+    cy = y + size * 0.5
+    step = mark / 3
+    r = step * 0.33
+    for row in range(3):
+        for col in range(3):
+            px = x + step * (col + 0.5)
+            py = cy - mark / 2 + step * (row + 0.5)
+            if row == 1 and col == 1:
+                d.ellipse((px - r * 0.8, py - r * 0.8, px + r * 0.8, py + r * 0.8), outline=mix(MUTED, a), width=max(2, int(size / 30)))
+            else:
+                d.ellipse((px - r, py - r, px + r, py + r), fill=mix(TEXT, a))
+    d.text((x + mark + gap, cy), name, font=f, fill=mix(TEXT, a), anchor="lm")
 
 
 def fmt(n: float) -> str:
@@ -201,8 +209,8 @@ def host_rows(d, y0: float, t: float, D: dict, appear: float, off: float = 0.0) 
         a = ramp(t, appear + i * 0.5, 0.6)
         y = y0 + i * 300
         box = (110, y, W - 110, y + 250)
-        border = RED if off > 0 else (58, 52, 80)
-        d.rounded_rectangle(box, 22, outline=mix(border, a), width=4, fill=mix((14, 12, 26), a))
+        border = RED if off > 0 else (51, 55, 63)
+        d.rounded_rectangle(box, 22, outline=mix(border, a), width=4, fill=mix((17, 19, 23), a))
         d.text((160, y + 40), h["name"], font=font("Bold", 64), fill=mix(TEXT, a))
         if off > 0:
             ln = font("Bold", 64).getlength(h["name"]) * ease(off)
@@ -221,13 +229,13 @@ def scene_hosts(d, t: float, D: dict) -> None:
 def bar(d, y: float, label: str, color, total: float, lost_share: float, k: float, a: float) -> None:
     d.text((110, y), label, font=font("SemiBold", 48), fill=mix(color, a))
     pct = lost_share * k
-    d.text((W - 110, y - 22), f"−{pct:.0f}%" if pct >= 0.5 else "0%", font=font("Bold", 84), fill=mix(TEXT, a), anchor="ra")
+    d.text((W - 110, y - 22), f"−{pct:.0f}%" if pct >= 0.5 else "0%", font=font("serif", 90), fill=mix(TEXT, a), anchor="ra")
     y += 90
     d.rounded_rectangle((110, y, W - 110, y + 46), 23, fill=mix(TRACK, a))
     left = (W - 220) * (1 - pct / 100)
     d.rounded_rectangle((110, y, 110 + left, y + 46), 23, fill=mix(color, a))
     mid = 110 + (W - 220) / 2
-    d.line((mid, y - 12, mid, y + 58), fill=mix(TEXT, a * 0.7), width=4)
+    d.line((mid, y - 12, mid, y + 58), fill=mix(TEXT, a), width=4)
     d.text((mid, y + 70), "half", font=font("Regular", 30), fill=mix(MUTED, a), anchor="ma")
 
 
@@ -249,7 +257,7 @@ def scene_switch(d, t: float, D: dict) -> None:
 
 def scene_meaning(d, t: float, D: dict) -> None:
     para(d, 330, "Two companies. Two “independent” networks hit at the same time.", font("SemiBold", 62), TEXT, ramp(t, 0, 0.6), 880)
-    f_big = font("Bold", 150)
+    f_big = font("serif", 160)
     f_lab = font("Medium", 40)
     for i, (side, name, color, unit) in enumerate((("btc", "Bitcoin", ORANGE, "nodes"), ("tor", "Tor", CYAN, "relays"))):
         a = ramp(t, 0.9 + i * 0.5, 0.6)
@@ -258,11 +266,11 @@ def scene_meaning(d, t: float, D: dict) -> None:
         text_c(d, 1080, "more providers", f_lab, SOFT, a, x=x)
         text_c(d, 1135, f"would take out half", f_lab, SOFT, a, x=x)
         text_c(d, 1190, f"of {name} {unit}", f_lab, SOFT, a, x=x)
-    para(d, 1420, "Different networks. Same companies underneath.", font("SemiBold", 48), RED, ramp(t, 2.4, 0.7), 900)
+    para(d, 1420, "Different networks. Same companies underneath.", font("SemiBold", 48), TEXT, ramp(t, 2.4, 0.7), 900)
 
 
 def scene_cta(d, t: float, D: dict) -> None:
-    wordmark(d, 680, ramp(t, 0, 0.6), 96, com=True)
+    wordmark(d, 680, ramp(t, 0, 0.6), 78, com=True)
     para(d, 1000, "Switch off any provider yourself, see what changed today, and follow the daily data.", font("Regular", 46), SOFT, ramp(t, 0.6, 0.7), 860)
     text_c(d, 1600, f"Data: bitnodes.io, Tor Onionoo, Team Cymru · {nice_date(D['date'])}", font("Regular", 28), MUTED, ramp(t, 1.0, 0.6))
 

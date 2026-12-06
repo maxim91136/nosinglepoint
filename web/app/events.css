@@ -1,122 +1,68 @@
 /* "What changed" ticker. */
-.events {
-  background: #08070f;
-  padding: 0 1.5rem 3.5rem;
-  font-family: system-ui, sans-serif;
-  color: #c9c4dc;
-}
-.events-inner {
-  max-width: 44rem;
-  margin: 0 auto;
-  border-top: 1px solid #262234;
-  padding-top: 2.5rem;
-}
-.events-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 0.6rem 1.5rem;
-}
-.events h2 {
-  font-size: 1.3rem;
-  color: #e8e6f0;
-  margin: 0 0 0.3rem;
-}
-.events-head p {
-  font-size: 0.85rem;
-  color: #8a84a0;
-  margin: 0;
-}
-.events-head p strong {
-  color: #e8e6f0;
+.events-newcount {
+  color: var(--text) !important;
   font-weight: 600;
-}
-.events-feed {
-  font-size: 0.75rem;
-  color: #c9c4dc;
-  border: 1px solid #3a3450;
-  border-radius: 0.4rem;
-  padding: 0.4rem 0.75rem;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.events-feed:hover,
-.events-feed:focus-visible {
-  color: #e8e6f0;
-  border-color: #8a84a0;
 }
 .events-list {
   list-style: none;
-  margin: 1.2rem 0 0;
+  margin: 0;
   padding: 0;
-  border-left: 1px solid #262234;
-  margin-left: 0.3rem;
 }
 .events-item {
   position: relative;
-  display: flex;
-  gap: 0.8rem;
-  padding: 0 0 1rem 1.1rem;
+  padding: var(--s4) 0 var(--s4) var(--s5);
+  border-bottom: 1px solid var(--line);
+}
+.events-item:first-child {
+  padding-top: 0;
 }
 .events-dot {
   position: absolute;
-  left: -0.3rem;
-  top: 0.3rem;
-  width: 0.6rem;
-  height: 0.6rem;
+  left: 0;
+  top: calc(var(--s4) + 6px);
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  box-shadow: 0 0 0 2px #08070f;
+}
+.events-item:first-child .events-dot {
+  top: 6px;
 }
 .events-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.7rem;
-  color: #8a84a0;
+  gap: var(--s2) var(--s3);
+  font-size: 13px;
+  color: var(--muted);
+}
+.events-net {
+  color: var(--text-2);
+  font-weight: 600;
 }
 .events-tone {
   white-space: nowrap;
 }
 .events-better .events-tone {
-  color: #7ad69a;
+  color: var(--good);
 }
 .events-worse .events-tone {
-  color: #f08a8a;
+  color: var(--bad);
 }
 .events-new {
-  font-size: 0.62rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #08070f;
-  background: #e8e6f0;
-  border-radius: 0.2rem;
-  padding: 0.05rem 0.3rem;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--text);
+  border-radius: 3px;
+  padding: 1px 6px;
 }
 .events-title {
-  font-size: 0.85rem;
-  line-height: 1.45;
-  color: #e8e6f0;
-  margin-top: 0.2rem;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  margin-top: var(--s1);
+  max-width: 62ch;
 }
 .events-more {
-  margin-left: 1.4rem;
-  background: none;
-  border: 1px solid #3a3450;
-  border-radius: 0.4rem;
-  padding: 0.4rem 0.75rem;
-  font: inherit;
-  font-size: 0.75rem;
-  color: #c9c4dc;
-  cursor: pointer;
-}
-.events-more:focus-visible {
-  outline: 2px solid #e8e6f0;
-  outline-offset: 2px;
-}
-@media (max-width: 640px) {
-  .events {
-    padding: 0 1rem 3rem;
-  }
+  margin-top: var(--s5);
 }

@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import { Fraunces } from "next/font/google";
+import { Public_Sans, Source_Serif_4 } from "next/font/google";
+import "./globals.css";
 
-const fraunces = Fraunces({
+const serif = Source_Serif_4({
   subsets: ["latin"],
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-wordmark",
+  weight: ["400", "600"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const sans = Public_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
   display: "swap",
 });
 
@@ -34,8 +41,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={fraunces.variable}>
-      <body style={{ margin: 0 }}>
+    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+      <body>
         {children}
         <script src="/frisch.js" defer />
       </body>

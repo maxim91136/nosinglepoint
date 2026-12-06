@@ -1,219 +1,218 @@
 /* "What if a provider goes down?" simulator. */
-.whatif {
-  background: #08070f;
-  padding: 0 1.5rem 3.5rem;
-  font-family: system-ui, sans-serif;
-  color: #c9c4dc;
+.whatif-model {
+  font-size: 14px !important;
+  color: var(--faint) !important;
 }
-.whatif-inner {
-  max-width: 44rem;
-  margin: 0 auto;
-  border-top: 1px solid #262234;
-  padding-top: 2.5rem;
+.whatif-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s5);
 }
-.whatif h2 {
-  font-size: 1.3rem;
-  color: #e8e6f0;
-  margin: 0 0 0.3rem;
+.whatif-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s6);
 }
-.whatif-lead {
-  font-size: 0.85rem;
-  color: #8a84a0;
+.whatif-result {
+  min-width: 0;
+}
+.whatif-result-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.whatif-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.whatif-big {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--text);
+  margin-top: var(--s3);
+  font-variant-numeric: tabular-nums;
+}
+.whatif-big span {
+  display: block;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: var(--s2);
+}
+.whatif-bar {
+  position: relative;
+  height: 10px;
+  background: var(--ink-3);
+  border-radius: 5px;
+  margin: var(--s4) 0 var(--s4);
+}
+.whatif-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+.whatif-bar i {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text);
+}
+.whatif-facts {
   margin: 0;
-  line-height: 1.5;
+  display: grid;
+  gap: var(--s2);
+  border-top: 1px solid var(--line);
+  padding-top: var(--s3);
+}
+.whatif-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  font-size: 14px;
+}
+.whatif-facts dt {
+  color: var(--muted);
+}
+.whatif-facts dd {
+  margin: 0;
+  color: var(--text);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.whatif-facts dd span {
+  color: var(--muted);
+}
+.whatif-facts dd strong {
+  color: var(--bad);
+  font-weight: 600;
+}
+.whatif-note {
+  font-size: 13px;
+  color: var(--faint);
+  margin: var(--s3) 0 0;
+}
+.whatif-pick {
+  font-size: 14px;
+  color: var(--muted);
+  margin: var(--s7) 0 var(--s3);
 }
 .whatif-chips {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
-  gap: 0.5rem;
-  margin-top: 1.2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
 }
 .whatif-chips button {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.6rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: var(--s3);
+  row-gap: 2px;
+  align-items: center;
   text-align: left;
-  background: #0e0c1a;
-  border: 1px solid #262234;
-  border-radius: 0.4rem;
-  padding: 0.55rem 0.7rem;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--s3);
   font: inherit;
-  font-size: 0.78rem;
-  color: #c9c4dc;
+  color: var(--text);
   cursor: pointer;
   min-width: 0;
 }
 .whatif-chips button:hover {
-  border-color: #3a3450;
+  border-color: var(--line-2);
+}
+.whatif-switch {
+  grid-row: 1 / 3;
+  width: 28px;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--good);
+  position: relative;
+}
+.whatif-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 14px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: left 0.15s ease;
 }
 .whatif-chips button[aria-pressed="true"] {
-  border-color: #e2495a;
-  background: rgba(226, 73, 90, 0.1);
-  color: #e8e6f0;
+  background: var(--ink);
+  border-color: var(--line);
+}
+.whatif-chips button[aria-pressed="true"] .whatif-switch {
+  background: var(--line-2);
+}
+.whatif-chips button[aria-pressed="true"] .whatif-switch::after {
+  left: 2px;
+  background: var(--muted);
 }
 .whatif-chips button[aria-pressed="true"] .whatif-chip-name {
+  color: var(--muted);
   text-decoration: line-through;
-  text-decoration-color: #e2495a;
-}
-.whatif-chips button:focus-visible,
-.whatif-actions button:focus-visible {
-  outline: 2px solid #e8e6f0;
-  outline-offset: 2px;
+  text-decoration-color: var(--bad);
 }
 .whatif-chip-name {
+  font-size: 14px;
+  font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   min-width: 0;
 }
 .whatif-chip-counts {
-  font-size: 0.72rem;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.whatif-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.8rem;
+  gap: var(--s3);
+  font-size: 13px;
+  color: var(--muted);
 }
-.whatif-actions button {
-  background: none;
-  border: 1px solid #3a3450;
-  border-radius: 0.4rem;
-  padding: 0.4rem 0.75rem;
-  font: inherit;
-  font-size: 0.75rem;
-  color: #c9c4dc;
-  cursor: pointer;
+.whatif-chip-counts .dot {
+  width: 6px;
+  height: 6px;
+  vertical-align: 1px;
 }
-.whatif-actions button:last-child {
-  margin-left: auto;
-}
-.whatif-actions button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-.whatif-results {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin-top: 1.4rem;
-}
-.whatif-result {
-  border: 1px solid #262234;
-  border-radius: 0.4rem;
-  padding: 0.9rem 1rem;
-  min-width: 0;
-}
-.whatif-result-head {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #e8e6f0;
-}
-.whatif-swatch {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-}
-.whatif-big {
-  font-size: 1.6rem;
-  font-weight: 600;
-  color: #e8e6f0;
-  margin-top: 0.4rem;
-  font-variant-numeric: tabular-nums;
-}
-.whatif-big span {
-  display: block;
-  margin-top: 0.1rem;
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: #8a84a0;
-}
-.whatif-bar {
-  position: relative;
-  height: 8px;
-  background: #1c1930;
-  border-radius: 4px;
-  margin: 0.6rem 0 0.8rem;
-}
-.whatif-bar span {
-  display: block;
-  height: 100%;
-  border-radius: 4px;
-  transition: width 0.25s ease;
-}
-.whatif-bar i {
-  position: absolute;
-  top: -3px;
-  bottom: -3px;
-  width: 2px;
-  margin-left: -1px;
-  background: #e8e6f0;
-  opacity: 0.6;
-}
-.whatif-facts {
-  margin: 0;
-  display: grid;
-  gap: 0.45rem;
-}
-.whatif-facts div {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.75rem;
-  font-size: 0.78rem;
-}
-.whatif-facts dt {
-  color: #8a84a0;
-}
-.whatif-facts dd {
-  margin: 0;
-  color: #e8e6f0;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.whatif-facts dd span {
-  color: #8a84a0;
-}
-.whatif-facts dd strong {
-  color: #f08a8a;
-  font-weight: 600;
-}
-.whatif-note,
-.whatif-legend {
-  font-size: 0.7rem;
-  color: #6f6a86;
-  line-height: 1.45;
-  margin: 0.7rem 0 0;
-}
-.whatif-legend {
-  margin-top: 1rem;
-}
-@media (max-width: 640px) {
-  .whatif {
-    padding: 0 1rem 3rem;
-  }
+@media (max-width: 1100px) {
   .whatif-chips {
-    grid-template-columns: 1fr 1fr;
-    gap: 0.4rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .whatif-chips button {
-    flex-direction: column;
-    gap: 0.15rem;
-    padding: 0.5rem 0.6rem;
-  }
-  .whatif-chip-name {
-    max-width: 100%;
-  }
+}
+@media (max-width: 700px) {
   .whatif-results {
     grid-template-columns: 1fr;
+    gap: var(--s6);
   }
-  .whatif-actions button:last-child {
-    margin-left: 0;
-    flex-basis: 100%;
+  .whatif-big {
+    font-size: 48px;
+  }
+  .whatif-chips {
+    gap: 6px;
+  }
+  .whatif-chips button {
+    padding: 10px;
+    column-gap: 10px;
+  }
+  .whatif-switch {
+    width: 24px;
+    height: 14px;
+  }
+  .whatif-switch::after {
+    width: 10px;
+    height: 10px;
+    left: 12px;
   }
 }

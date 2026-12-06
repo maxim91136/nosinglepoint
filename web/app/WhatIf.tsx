@@ -7,6 +7,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { COLOR_BITCOIN, COLOR_TOR } from "./colors";
+
+/** Shown switched off on first load so the effect is visible at once (Hetzner). */
+const DEFAULT_OFF = "AS24940";
 import type { NetworkData, NetworkNode, Side } from "./networkData";
 import "./whatif.css";
 
@@ -23,6 +26,15 @@ function pct(n: number): string {
 
 export function hostName(n: NetworkNode): string {
   return n.providerName ?? n.asName ?? (n.category !== "Unknown" ? n.category : n.asn);
+}
+
+/** Short display name: legal suffixes and brackets dropped, full name stays in the tooltip. */
+function shortName(n: NetworkNode): string {
+  return hostName(n)
+    .replace(/\s*\(.*?\)/g, "")
+    .replace(/,?\s+(LLC|Inc\.?|GmbH|SAS|SE|AG|B\.V\.|Ltd\.?|Corporation|Communications|Enterprises|Consulting|Encrypted Openness)\b.*$/i, "")
+    .replace(/,$/, "")
+    .trim();
 }
 
 /** Fewest entities whose combined share exceeds half (same rule as the pipeline). */
@@ -178,6 +190,8 @@ export default function WhatIf({ data }: { data: NetworkData }) {
     if (fromHash.size > 0) {
       setOff(fromHash);
       document.getElementById("whatif")?.scrollIntoView();
+    } else if (valid.has(DEFAULT_OFF)) {
+      setOff(new Set([DEFAULT_OFF]));
     }
   }, [valid]);
 
@@ -209,71 +223,78 @@ export default function WhatIf({ data }: { data: NetworkData }) {
   };
 
   return (
-    <section className="whatif" id="whatif" aria-labelledby="whatif-title">
-      <div className="whatif-inner">
-        <h2 id="whatif-title">What if a provider goes down?</h2>
-        <p className="whatif-lead">
-          Switch off hosting providers (an outage, a court order, a policy change) and see what Bitcoin and Tor lose at
-          the same time. These are the {CHOICES} providers that matter most to both networks together.
-        </p>
-
-        <div className="whatif-chips" role="group" aria-label="Hosting providers">
-          {choices.map((n) => {
-            const pressed = off.has(n.asn);
-            return (
-              <button
-                key={n.asn}
-                type="button"
-                aria-pressed={pressed}
-                onClick={() => toggle(n.asn)}
-                title={`${n.asn} · ${n.country}`}
-              >
-                <span className="whatif-chip-name">{hostName(n)}</span>
-                <span className="whatif-chip-counts">
-                  <span style={{ color: COLOR_BITCOIN }}>{fmt(n.bitcoinCount)}</span>
-                  {" · "}
-                  <span style={{ color: COLOR_TOR }}>{fmt(n.torCount)}</span>
-                </span>
+    <section className="section whatif" id="whatif" aria-labelledby="whatif-title">
+      <div className="wrap section-grid">
+        <div className="rail">
+          <div className="rail-sticky">
+            <h2 id="whatif-title">What if a provider goes down?</h2>
+            <p>
+              An outage, a court order or a change of terms can take a whole provider offline. Switch providers off and
+              see what Bitcoin and Tor lose at the same time.
+            </p>
+            <p className="whatif-model">
+              Simple model: everything at a provider goes down with it, nothing moves elsewhere.
+            </p>
+            <div className="whatif-actions">
+              <button type="button" className="btn" onClick={() => update(new Set(choices.slice(0, 3).map((c) => c.asn)))}>
+                Top 3
               </button>
-            );
-          })}
+              <button type="button" className="btn" onClick={() => update(new Set())} disabled={off.size === 0}>
+                Reset
+              </button>
+              <button type="button" className="btn" onClick={share} disabled={off.size === 0}>
+                {copied ? "Link copied" : "Copy link"}
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div className="whatif-actions">
-          <button type="button" onClick={() => update(new Set(choices.slice(0, 3).map((c) => c.asn)))}>
-            Top 3
-          </button>
-          <button type="button" onClick={() => update(new Set(choices.slice(0, 5).map((c) => c.asn)))}>
-            Top 5
-          </button>
-          <button type="button" onClick={() => update(new Set())} disabled={off.size === 0}>
-            Reset
-          </button>
-          <button type="button" onClick={share} disabled={off.size === 0}>
-            {copied ? "Link copied" : "Copy link to this scenario"}
-          </button>
-        </div>
+        <div className="stage">
+          <div className="whatif-results" aria-live="polite">
+            <Result
+              name="Bitcoin"
+              color={COLOR_BITCOIN}
+              unit="nodes with a visible host"
+              o={btc}
+              note={
+                unresolved > 0
+                  ? `${fmt(unresolved)} more Bitcoin nodes are only reachable over Tor, I2P or CJDNS and have no visible host.`
+                  : undefined
+              }
+            />
+            <Result name="Tor" color={COLOR_TOR} unit="relays" o={tor} />
+          </div>
 
-        <div className="whatif-results" aria-live="polite">
-          <Result
-            name="Bitcoin"
-            color={COLOR_BITCOIN}
-            unit="nodes with a visible host"
-            o={btc}
-            note={
-              unresolved > 0
-                ? `Another ${fmt(unresolved)} Bitcoin nodes are only reachable over Tor, I2P or CJDNS and have no visible hosting provider, so they are not counted here.`
-                : undefined
-            }
-          />
-          <Result name="Tor" color={COLOR_TOR} unit="relays" o={tor} />
+          <p className="whatif-pick">
+            {off.size === 0 ? "Pick providers to switch off." : `${off.size} switched off. Click to switch back on.`} The{" "}
+            {CHOICES} providers that matter most to both networks together:
+          </p>
+          <div className="whatif-chips" role="group" aria-label="Hosting providers">
+            {choices.map((n) => {
+              const pressed = off.has(n.asn);
+              return (
+                <button
+                  key={n.asn}
+                  type="button"
+                  aria-pressed={pressed}
+                  onClick={() => toggle(n.asn)}
+                  title={`${hostName(n)} (${n.asn}, ${n.country})`}
+                >
+                  <span className="whatif-switch" aria-hidden="true" />
+                  <span className="whatif-chip-name">{shortName(n)}</span>
+                  <span className="whatif-chip-counts num">
+                    <span>
+                      <span className="dot dot-btc" /> {fmt(n.bitcoinCount)}
+                    </span>
+                    <span>
+                      <span className="dot dot-tor" /> {fmt(n.torCount)}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
-
-        <p className="whatif-legend">
-          Counts on each button: <span style={{ color: COLOR_BITCOIN }}>Bitcoin nodes</span> ·{" "}
-          <span style={{ color: COLOR_TOR }}>Tor relays</span>. The bar mark is the halfway line. A simple model: every
-          node at a provider is assumed to go down with it, nothing moves elsewhere.
-        </p>
       </div>
     </section>
   );

@@ -1,13 +1,13 @@
 /* Beginner guide page. */
 html:has(.guide) {
-  background: #08070f;
+  background: var(--ink);
 }
 .guide {
   max-width: 40rem;
   margin: 0 auto;
   padding: 1.5rem 1.5rem 4rem;
-  font-family: system-ui, sans-serif;
-  color: #c9c4dc;
+  font-family: var(--sans);
+  color: var(--text-2);
   line-height: 1.6;
 }
 .guide-nav {
@@ -16,36 +16,34 @@ html:has(.guide) {
   font-size: 0.8rem;
 }
 .guide a {
-  color: #e8e6f0;
+  color: var(--text);
 }
 .guide-nav a {
-  color: #8a84a0;
+  color: var(--muted);
 }
 .guide header {
   margin: 2.5rem 0 1rem;
 }
 .guide-kicker {
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #e2495a;
+  font-size: 0.85rem;
+  color: var(--btc);
   margin: 0;
 }
 .guide h1 {
-  font-family: var(--font-wordmark), Georgia, serif;
+  font-family: var(--serif);
   font-weight: 600;
   font-size: 2rem;
-  color: #e8e6f0;
+  color: var(--text);
   margin: 0.2rem 0 0.4rem;
   line-height: 1.2;
 }
 .guide-lead {
   font-size: 1rem;
-  color: #8a84a0;
+  color: var(--muted);
   margin: 0;
 }
 .guide section {
-  border-top: 1px solid #262234;
+  border-top: 1px solid var(--line);
   margin-top: 2rem;
   padding-top: 1.5rem;
 }
@@ -54,7 +52,7 @@ html:has(.guide) {
   align-items: center;
   gap: 0.6rem;
   font-size: 1.1rem;
-  color: #e8e6f0;
+  color: var(--text);
   margin: 0 0 0.6rem;
 }
 .guide-num {
@@ -64,9 +62,9 @@ html:has(.guide) {
   width: 1.5rem;
   height: 1.5rem;
   border-radius: 50%;
-  border: 1px solid #3a3450;
+  border: 1px solid var(--line-2);
   font-size: 0.75rem;
-  color: #8a84a0;
+  color: var(--muted);
   flex-shrink: 0;
 }
 .guide p,
@@ -83,19 +81,19 @@ html:has(.guide) {
 .guide-figure {
   margin: 1.2rem 0 0;
   padding: 1rem;
-  border: 1px solid #262234;
+  border: 1px solid var(--line);
   border-radius: 0.4rem;
-  background: #0b0a16;
+  background: var(--ink-2);
 }
 .guide-figure svg {
   display: block;
   width: 100%;
   height: auto;
-  font-family: system-ui, sans-serif;
+  font-family: var(--sans);
 }
 .guide-figure figcaption {
   font-size: 0.78rem;
-  color: #8a84a0;
+  color: var(--muted);
   margin-top: 0.6rem;
   line-height: 1.45;
 }
@@ -110,4 +108,24 @@ html:has(.guide) {
   .guide h1 {
     font-size: 1.6rem;
   }
+}
+.guide-nav {
+  align-items: center;
+  padding-bottom: var(--s4);
+  border-bottom: 1px solid var(--line);
+}
+.guide-home {
+  text-decoration: none;
+}
+.guide-home .wordmark {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.guide-cta .btn {
+  color: var(--text);
 }

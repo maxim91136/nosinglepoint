@@ -7,7 +7,7 @@ import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import { QuadraticBezierCurve3, Vector3, IcosahedronGeometry, CanvasTexture } from "three";
 import type { Object3D, PerspectiveCamera } from "three";
 import { COLOR_BITCOIN, COLOR_TOR, COLOR_LINK } from "./colors";
-import type { NetworkData, NetworkNode, Connection, NetworkStats, Side } from "./networkData";
+import type { NetworkData, NetworkNode, Connection, Side } from "./networkData";
 
 const GROUND_Y = -2.9;
 
@@ -320,31 +320,25 @@ function CrossLayerLinks({
 function ClusterLabel({
   side,
   count,
-  stats,
   radii,
 }: {
   side: Side;
   count: number;
-  stats: NetworkStats;
   radii: ClusterRadii;
 }) {
   const x = side === "bitcoin" ? -CLUSTER_OFFSET : CLUSTER_OFFSET;
   const r = side === "bitcoin" ? radii.bitcoin : radii.tor;
   const color = side === "bitcoin" ? COLOR_BITCOIN : COLOR_TOR;
   const unit = side === "bitcoin" ? "nodes" : "relays";
-  const shadow = "0 0 8px rgba(5,5,12,0.9), 0 0 3px rgba(5,5,12,0.9)";
 
   return (
     <Html position={[x, r + 0.9, 0]} center style={{ pointerEvents: "none" }}>
-      <div style={{ textAlign: "center", fontFamily: "system-ui, sans-serif", whiteSpace: "nowrap" }}>
-        <div style={{ color, fontSize: "14px", fontWeight: 600, letterSpacing: "0.08em", textShadow: shadow }}>
-          {side === "bitcoin" ? "BITCOIN" : "TOR"}
+      <div className="cluster-label">
+        <div className="cluster-name" style={{ color }}>
+          {side === "bitcoin" ? "Bitcoin" : "Tor"}
         </div>
-        <div style={{ color: "#c9c4dc", fontSize: "11px", marginTop: "2px", textShadow: shadow }}>
-          {count.toLocaleString()} {unit}
-        </div>
-        <div style={{ color: "#8a84a0", fontSize: "10px", marginTop: "1px", textShadow: shadow }}>
-          Nakamoto: {stats.nakamoto_network} network · {stats.nakamoto_infra} infra
+        <div className="cluster-count">
+          {count.toLocaleString("en-US")} {unit}
         </div>
       </div>
     </Html>
@@ -393,15 +387,15 @@ function useGroundTexture() {
     const ctx = canvas.getContext("2d")!;
 
     const base = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-    base.addColorStop(0, "#1c4a3e");
-    base.addColorStop(0.5, "#0d251f");
-    base.addColorStop(1, "#030a07");
+    base.addColorStop(0, "#1a1d22");
+    base.addColorStop(0.5, "#111317");
+    base.addColorStop(1, "#0b0c0e");
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, size, size);
 
     // Branching root veins radiating outward, like Eywa's network glimpsed through soil —
     // kept faint so it reads as ground texture, not competing linework.
-    ctx.strokeStyle = "rgba(93, 232, 212, 0.14)";
+    ctx.strokeStyle = "rgba(236, 233, 225, 0.05)";
     ctx.lineCap = "round";
     const veinOrigins = 6;
     for (let v = 0; v < veinOrigins; v++) {
@@ -434,8 +428,8 @@ function useGroundTexture() {
       const y = Math.random() * size;
       const r = 8 + Math.random() * 26;
       const glow = ctx.createRadialGradient(x, y, 0, x, y, r);
-      glow.addColorStop(0, "rgba(93, 232, 212, 0.24)");
-      glow.addColorStop(1, "rgba(93, 232, 212, 0)");
+      glow.addColorStop(0, "rgba(236, 233, 225, 0.035)");
+      glow.addColorStop(1, "rgba(236, 233, 225, 0)");
       ctx.fillStyle = glow;
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
@@ -515,18 +509,18 @@ function SceneContents({
     <>
       <ResponsiveCamera />
       <Sparkles
-        count={isMobile ? 80 : 180}
+        count={isMobile ? 40 : 90}
         scale={[17, 6, 11]}
         size={3}
         speed={0.3}
-        color="#8fefe0"
-        opacity={0.7}
+        color="#ece9e1"
+        opacity={0.3}
       />
       <GroundPlane />
       <NodeCloud entries={entries} onSelect={onSelect} />
       <CrossLayerLinks nodes={data.nodes} connections={data.connections} radii={radii} />
-      <ClusterLabel side="bitcoin" count={data.bitcoin.node_count} stats={data.bitcoin} radii={radii} />
-      <ClusterLabel side="tor" count={data.tor.relay_count} stats={data.tor} radii={radii} />
+      <ClusterLabel side="bitcoin" count={data.bitcoin.node_count} radii={radii} />
+      <ClusterLabel side="tor" count={data.tor.relay_count} radii={radii} />
       {/*
        * On mobile, OrbitControls is only mounted while exploreMode is on.
        * Its connect() sets `domElement.style.touchAction = 'none'` on
@@ -555,7 +549,7 @@ function SceneContents({
       )}
       {highQuality && (
         <EffectComposer>
-          <Bloom intensity={1.2} luminanceThreshold={0.22} luminanceSmoothing={0.4} mipmapBlur />
+          <Bloom intensity={0.55} luminanceThreshold={0.22} luminanceSmoothing={0.4} mipmapBlur />
         </EffectComposer>
       )}
     </>
@@ -587,20 +581,22 @@ function DetailPanel({
         // to top-right, so a floating top-right card would collide with
         // both — instead it becomes a full-width bar below the title.
         ...(isMobile
-          ? { top: "6.5rem", left: "1rem", right: "1rem", width: "auto" }
-          : { top: "1rem", right: "1rem", width: "min(17rem, calc(100vw - 2rem))" }),
-        background: "rgba(20,18,32,0.85)",
-        border: `1px solid ${color}66`,
-        borderRadius: "0.5rem",
+          ? { top: "0.75rem", left: "0.75rem", right: "0.75rem", width: "auto" }
+          : { top: "1rem", left: "1rem", width: "min(18rem, calc(100% - 2rem))" }),
+        background: "rgba(17,19,23,0.97)",
+        border: "1px solid var(--line-2)",
+        borderLeft: `3px solid ${color}`,
+        borderRadius: "6px",
         padding: "0.85rem 1rem",
-        fontFamily: "system-ui, sans-serif",
-        color: "#e8e6f0",
+        fontFamily: "var(--sans)",
+        color: "var(--text)",
+        zIndex: 2,
       }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <div>
           <div style={{ fontSize: "0.95rem", fontWeight: 600 }}>{node.asn}</div>
-          <div style={{ fontSize: "0.78rem", color: "#9a94b0", marginTop: "0.1rem" }}>
+          <div style={{ fontSize: "0.78rem", color: "var(--muted)", marginTop: "0.1rem" }}>
             {node.providerName ?? node.category}
           </div>
         </div>
@@ -610,7 +606,7 @@ function DetailPanel({
           style={{
             background: "none",
             border: "none",
-            color: "#9a94b0",
+            color: "var(--muted)",
             cursor: "pointer",
             fontSize: "1.1rem",
             lineHeight: 1,
@@ -628,12 +624,12 @@ function DetailPanel({
           of {node.side === "bitcoin" ? "Bitcoin" : "Tor"}
         </div>
         {hasOverlap && (
-          <div style={{ color: COLOR_LINK, fontSize: "0.75rem", marginTop: "0.1rem" }}>
+          <div style={{ color: "var(--text-2)", fontSize: "0.75rem", marginTop: "0.1rem" }}>
             Also hosts{" "}
             {node.side === "bitcoin"
               ? `${node.torCount.toLocaleString()} Tor relays`
-              : `${node.bitcoinCount.toLocaleString()} Bitcoin nodes`}{" "}
-            — shared infrastructure
+              : `${node.bitcoinCount.toLocaleString()} Bitcoin nodes`}
+            , shared infrastructure
           </div>
         )}
       </div>
@@ -674,7 +670,7 @@ export default function Scene({ data }: { data: NetworkData | null }) {
         gl={GL_CONFIG}
         onPointerMissed={() => setSelected(null)}
       >
-        <color attach="background" args={["#040805"]} />
+        <color attach="background" args={["#0b0c0e"]} />
         <Suspense fallback={null}>
           {data && (
             <SceneContents
@@ -688,42 +684,18 @@ export default function Scene({ data }: { data: NetworkData | null }) {
         </Suspense>
       </Canvas>
 
-      <button
-        onClick={() => setHighQuality((q) => !q)}
-        style={{
-          position: "absolute",
-          ...(isMobile ? { top: "1rem" } : { bottom: "1rem" }),
-          right: "1rem",
-          background: "rgba(20,18,32,0.7)",
-          color: "#c9c4dc",
-          border: "1px solid #3a3450",
-          borderRadius: "0.4rem",
-          padding: "0.4rem 0.75rem",
-          fontSize: "0.8rem",
-          cursor: "pointer",
-        }}
-      >
-        {highQuality ? "Effects: High" : "Effects: Low"}
+      <button type="button" className="scene-btn scene-effects" onClick={() => setHighQuality((q) => !q)} aria-pressed={highQuality}>
+        {highQuality ? "Glow on" : "Glow off"}
       </button>
 
       {isMobile && (
         <button
+          type="button"
+          className="scene-btn scene-explore"
           onClick={() => setExploreMode((e) => !e)}
-          style={{
-            position: "absolute",
-            bottom: "1rem",
-            right: "1rem",
-            background: exploreMode ? "rgba(201,104,214,0.85)" : "rgba(20,18,32,0.7)",
-            color: exploreMode ? "#1a0f20" : "#c9c4dc",
-            border: `1px solid ${exploreMode ? "#c968d6" : "#3a3450"}`,
-            borderRadius: "0.4rem",
-            padding: "0.5rem 0.9rem",
-            fontSize: "0.8rem",
-            fontWeight: exploreMode ? 600 : 400,
-            cursor: "pointer",
-          }}
+          aria-pressed={exploreMode}
         >
-          {exploreMode ? "✓ Done" : "↔ Explore"}
+          {exploreMode ? "Done" : "Rotate and zoom"}
         </button>
       )}
 
@@ -744,8 +716,9 @@ export default function Scene({ data }: { data: NetworkData | null }) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: "#9a94b0",
-            fontFamily: "system-ui, sans-serif",
+            color: "var(--muted)",
+            fontFamily: "var(--sans)",
+            fontSize: 14,
           }}
         >
           Loading network data…

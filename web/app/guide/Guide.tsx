@@ -2,13 +2,14 @@
 // inline diagrams, so it reads fine without JavaScript and is easy to link.
 
 import "./guide.css";
+import { Wordmark } from "../Logo";
 
 type Lang = "en" | "de";
 
-const ORANGE = "#e8a35c";
-const CYAN = "#4dd8f0";
-const MUTED = "#8a84a0";
-const RED = "#e2495a";
+const ORANGE = "#e0913a";
+const CYAN = "#7196e6";
+const MUTED = "#8d929a";
+const RED = "#e06a5c";
 
 /** Bars sorted by size; the first ones that together pass half are highlighted. */
 function NakamotoDiagram({ lang }: { lang: Lang }) {
@@ -36,14 +37,14 @@ function NakamotoDiagram({ lang }: { lang: Lang }) {
           const x = 10 + i * (barW + gap);
           return (
             <g key={i}>
-              <rect x={x} y={110 - h} width={barW} height={h} rx={4} fill={i < k ? RED : "#3a3450"} />
+              <rect x={x} y={110 - h} width={barW} height={h} rx={4} fill={i < k ? RED : "#33373f"} />
               <text x={x + barW / 2} y={128} textAnchor="middle" fontSize="13" fill={MUTED}>
                 {s}%
               </text>
             </g>
           );
         })}
-        <text x={10} y={146} fontSize="13" fill="#c9c4dc">
+        <text x={10} y={146} fontSize="13" fill="#c3c5c9">
           {lang === "en"
             ? `${shares.slice(0, k).join(" + ")} = ${sum}% > 50%  →  Nakamoto ${k}`
             : `${shares.slice(0, k).join(" + ")} = ${sum} % > 50 %  →  Nakamoto ${k}`}
@@ -77,7 +78,7 @@ function HhiDiagram({ lang }: { lang: Lang }) {
           const y = 14 + ri * 52;
           return (
             <g key={ri}>
-              <text x={10} y={y} fontSize="13" fill="#c9c4dc">
+              <text x={10} y={y} fontSize="13" fill="#c3c5c9">
                 {r.name} · HHI {r.hhi.toLocaleString(lang === "en" ? "en-US" : "de-DE")}
               </text>
               {r.shares.map((s, i) => {
@@ -126,10 +127,10 @@ function SharedHostDiagram({ lang }: { lang: Lang }) {
         <text x={330} y={14} textAnchor="middle" fontSize="13" fill={CYAN}>
           Tor
         </text>
-        <path d="M 112 66 C 150 100, 190 110, 210 116" stroke="#c968d6" strokeWidth="2" fill="none" />
-        <path d="M 308 66 C 270 100, 230 110, 210 116" stroke="#c968d6" strokeWidth="2" fill="none" />
-        <rect x={140} y={112} width={140} height={28} rx={5} fill="#1c1930" stroke="#c968d6" />
-        <text x={210} y={130} textAnchor="middle" fontSize="13" fill="#e8e6f0">
+        <path d="M 112 66 C 150 100, 190 110, 210 116" stroke="#ece9e1" strokeWidth="2" fill="none" />
+        <path d="M 308 66 C 270 100, 230 110, 210 116" stroke="#ece9e1" strokeWidth="2" fill="none" />
+        <rect x={140} y={112} width={140} height={28} rx={5} fill="#171a1f" stroke="#ece9e1" />
+        <text x={210} y={130} textAnchor="middle" fontSize="13" fill="#ecebe6">
           {lang === "en" ? "one hosting provider" : "ein Hoster"}
         </text>
       </svg>
@@ -290,13 +291,15 @@ export default function Guide({ lang }: { lang: Lang }) {
   return (
     <main className="guide" lang={lang}>
       <nav className="guide-nav">
-        <a href="/">{t.back}</a>
+        <a href="/" className="guide-home" aria-label="NoSinglePoint, home">
+          <Wordmark />
+        </a>
         <a href={t.other.href} hrefLang={lang === "en" ? "de" : "en"} lang={lang === "en" ? "de" : "en"}>
           {t.other.label}
         </a>
       </nav>
       <header>
-        <p className="guide-kicker">NoSinglePoint</p>
+        <p className="guide-kicker">{lang === "en" ? "Guide" : "Einführung"}</p>
         <h1>{t.title}</h1>
         <p className="guide-lead">{t.lead}</p>
       </header>
@@ -320,7 +323,7 @@ export default function Guide({ lang }: { lang: Lang }) {
         </section>
       ))}
       <p className="guide-cta">
-        <a href="/">{t.cta} →</a>
+        <a className="btn" href="/">{t.cta}</a>
       </p>
     </main>
   );

@@ -1,7 +1,7 @@
 "use client";
 
-// 30-second explainer video at the top of the page. Without JavaScript the
-// link simply opens the MP4; with it, the video plays in an overlay.
+// 30-second explainer video. Without JavaScript the link opens the MP4;
+// with it, the video plays in an overlay.
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -9,7 +9,7 @@ import { createPortal } from "react-dom";
 const SRC = "/video/explainer.mp4";
 const POSTER = "/video/explainer-poster.jpg";
 
-export default function Explainer({ label }: { label: string }) {
+export default function Explainer({ label, short }: { label: string; short: string }) {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -24,31 +24,32 @@ export default function Explainer({ label }: { label: string }) {
   return (
     <>
       <a
-        className="explainer-open"
+        className="btn explainer-open"
         href={SRC}
+        aria-label={label}
         onClick={(e) => {
           e.preventDefault();
           setOpen(true);
         }}
       >
-        <img src={POSTER} alt="" width={54} height={96} />
-        <span>
-          <span aria-hidden="true">▶ </span>
-          {label}
-        </span>
+        <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true">
+          <path d="M0 0 L10 6 L0 12 Z" fill="currentColor" />
+        </svg>
+        <span className="explainer-long">{label}</span>
+        <span className="explainer-short">{short}</span>
       </a>
       {open &&
         createPortal(
-        <div className="explainer-overlay" role="dialog" aria-modal="true" aria-label={label} onClick={() => setOpen(false)}>
-          <div className="explainer-frame" onClick={(e) => e.stopPropagation()}>
-            <video src={SRC} poster={POSTER} controls autoPlay muted playsInline />
-            <button ref={closeRef} type="button" className="explainer-close" onClick={() => setOpen(false)}>
-              Close ✕
-            </button>
-          </div>
-        </div>,
-        document.body,
-      )}
+          <div className="explainer-overlay" role="dialog" aria-modal="true" aria-label={label} onClick={() => setOpen(false)}>
+            <div className="explainer-frame" onClick={(e) => e.stopPropagation()}>
+              <video src={SRC} poster={POSTER} controls autoPlay muted playsInline />
+              <button ref={closeRef} type="button" className="btn explainer-close" onClick={() => setOpen(false)}>
+                Close
+              </button>
+            </div>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

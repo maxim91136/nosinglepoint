@@ -1,0 +1,217 @@
+/* NoSinglePoint design tokens and base styles.
+   Plain CSS so everything also applies without JavaScript. */
+:root {
+  --ink: #0b0c0e;
+  --ink-2: #111317;
+  --ink-3: #171a1f;
+  --line: #23262c;
+  --line-2: #33373f;
+  --text: #ecebe6;
+  --text-2: #c3c5c9;
+  --muted: #8d929a;
+  --faint: #636871;
+  --btc: #e0913a;
+  --tor: #7196e6;
+  --shared: #ece9e1;
+  --good: #63b58c;
+  --bad: #e06a5c;
+
+  --serif: var(--font-serif), "Source Serif 4", Georgia, serif;
+  --sans: var(--font-sans), "Public Sans", system-ui, sans-serif;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+
+  --wrap: 1200px;
+  --gutter: 32px;
+  --radius: 6px;
+}
+
+html {
+  background: var(--ink);
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 0;
+}
+a {
+  color: var(--text);
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration-color: var(--text);
+}
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Layout: a 12-column wrap; sections use a left rail (title, explanation)
+   and a right stage (the interactive part). */
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.section {
+  border-top: 1px solid var(--line);
+  padding: var(--s9) 0;
+}
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--s6);
+}
+.rail {
+  grid-column: span 4;
+}
+.stage {
+  grid-column: span 8;
+  min-width: 0;
+}
+.rail-sticky {
+  position: sticky;
+  top: 88px;
+}
+.section h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0 0 var(--s3);
+}
+.rail p {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0 0 var(--s3);
+  max-width: 34ch;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  height: 36px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: 500 14px/1 var(--sans);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn:hover {
+  background: var(--ink-3);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btn-quiet {
+  border-color: transparent;
+  color: var(--muted);
+}
+.btn-quiet:hover {
+  color: var(--text);
+  background: transparent;
+}
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.seg button {
+  background: none;
+  border: 0;
+  border-left: 1px solid var(--line-2);
+  color: var(--muted);
+  font: 500 13px/1 var(--sans);
+  padding: 9px 12px;
+  cursor: pointer;
+}
+.seg button:first-child {
+  border-left: 0;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--ink-3);
+  color: var(--text);
+}
+
+/* Small data marks */
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-btc {
+  background: var(--btc);
+}
+.dot-tor {
+  background: var(--tor);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --gutter: 20px;
+  }
+  .section {
+    padding: var(--s8) 0;
+  }
+  .section-grid {
+    display: block;
+  }
+  .rail-sticky {
+    position: static;
+  }
+  .rail {
+    margin-bottom: var(--s5);
+  }
+  .rail p {
+    max-width: none;
+  }
+  .section h2 {
+    font-size: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

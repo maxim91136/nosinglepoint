@@ -109,7 +109,7 @@ function Delta({ now, then, days, better }: { now: number; then: number | null; 
     word = `${sign}${fmt(Math.abs(diff))}`;
     if (better !== 0) tone = Math.sign(diff) === better ? "up" : "down";
   }
-  const arrow = diff > 0 ? "▲" : diff < 0 ? "▼" : "•";
+  const arrow = diff > 0 ? "▲" : diff < 0 ? "▼" : "";
   const meaning = tone === "up" ? ", more spread out" : tone === "down" ? ", more concentrated" : "";
   return (
     <span className={`trend-delta trend-delta-${tone}`} title={`Change over ${days} days${meaning}`}>
@@ -163,7 +163,8 @@ function Sparkline({ points, color, label }: { points: Point[]; color: string; l
         onPointerMove={onMove}
         onPointerLeave={() => setHover(null)}
       >
-        <path d={geom.d} fill="none" stroke={color} strokeWidth={2} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+        <path d={`${geom.d}L${W},${H}L0,${H}Z`} fill={color} opacity={0.05} />
+        <path d={geom.d} fill="none" stroke={color} strokeWidth={1.75} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
         {h !== null && (
           <line x1={geom.x(h)} x2={geom.x(h)} y1={0} y2={H} stroke="#8a84a0" strokeWidth={1} vectorEffect="non-scaling-stroke" />
         )}
@@ -207,30 +208,25 @@ export default function Trends({ history }: { history: HistoryDay[] }) {
   if (history.length < 2) return null;
 
   return (
-    <section className="trends" aria-labelledby="trends-title">
-      <div className="trends-inner">
-        <div className="trends-head">
-          <div>
+    <section className="section trends" id="trends" aria-labelledby="trends-title">
+      <div className="wrap section-grid">
+        <div className="rail">
+          <div className="rail-sticky">
             <h2 id="trends-title">Over time</h2>
             <p>
-              {history.length} daily snapshots since {shortDate(history[0]!.date)}. Green means the network got more
+              {history.length} daily snapshots since {shortDate(history[0]!.date)}. Green means a network got more
               spread out, red more concentrated.
             </p>
-          </div>
-          <div className="trends-range" role="group" aria-label="Time range">
-            {RANGES.map((r) => (
-              <button
-                key={r.label}
-                type="button"
-                aria-pressed={range === r.days}
-                onClick={() => setRange(r.days)}
-              >
-                {r.label}
-              </button>
-            ))}
+            <div className="seg" role="group" aria-label="Time range">
+              {RANGES.map((r) => (
+                <button key={r.label} type="button" aria-pressed={range === r.days} onClick={() => setRange(r.days)}>
+                  {r.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
-
+        <div className="stage">
         {SIDES.map(({ side, name, color }) => (
           <div key={side} className="trends-network">
             <h3>
@@ -248,10 +244,12 @@ export default function Trends({ history }: { history: HistoryDay[] }) {
                     <div className="trend-label" title={m.hint}>
                       {m.label(side)}
                     </div>
-                    <div className="trend-value">{fmt(now)}</div>
+                    <div className="trend-top">
+                    <div className="trend-value num">{fmt(now)}</div>
                     <div className="trend-deltas">
                       <Delta now={now} then={valueDaysAgo(all, 7)} days={7} better={m.better} />
                       <Delta now={now} then={valueDaysAgo(all, 30)} days={30} better={m.better} />
+                    </div>
                     </div>
                     <Sparkline points={pts} color={color} label={`${name}, ${m.label(side)}`} />
                     <div className="trend-hint">{m.hint}</div>
@@ -261,6 +259,7 @@ export default function Trends({ history }: { history: HistoryDay[] }) {
             </div>
           </div>
         ))}
+        </div>
       </div>
     </section>
   );
