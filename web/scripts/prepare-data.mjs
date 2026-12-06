@@ -25,6 +25,18 @@ const snapshot = JSON.parse(readFileSync(path.join(SNAPSHOTS_DIR, snapshotFile),
 const layout = JSON.parse(readFileSync(LAYOUT_PATH, "utf-8"));
 const rollingAverages = JSON.parse(readFileSync(SCORES_PATH, "utf-8"));
 
+// Registered AS names from the IP -> ASN cache, as a readable fallback for
+// ASNs outside the curated provider list ("HETZNER-AS - Hetzner Online GmbH, DE"
+// becomes "Hetzner Online GmbH").
+const ASN_CACHE_PATH = path.join(ROOT, "data", "asn-cache.json");
+const asNameByAsn = new Map();
+for (const info of Object.values(JSON.parse(readFileSync(ASN_CACHE_PATH, "utf-8")))) {
+  if (!info.asName || asNameByAsn.has(info.asn)) continue;
+  const afterDash = info.asName.includes(" - ") ? info.asName.split(" - ").slice(1).join(" - ") : info.asName;
+  const name = afterDash.replace(/,\s*[A-Z]{2}$/, "").trim();
+  if (name) asNameByAsn.set(info.asn, name);
+}
+
 const positionByAsn = new Map(layout.positions.map((p) => [p.asn, p]));
 
 const asns = new Set([
@@ -40,6 +52,7 @@ const nodes = [...asns]
       asn,
       category: position.category,
       providerName: position.providerName,
+      asName: asNameByAsn.get(asn) ?? null,
       country: position.country,
       x: position.x,
       y: position.y,
@@ -93,6 +106,8 @@ const output = {
   snapshot_date: snapshotFile.replace(".json", ""),
   bitcoin: {
     node_count: snapshot.bitcoin.node_count,
+    // Nodes with a public IP that resolved to an ASN (the rest are onion/I2P/CJDNS).
+    resolved_count: Object.values(snapshot.bitcoin.asn_distribution).reduce((a, b) => a + b, 0),
     stale_since: snapshot.bitcoin.stale_since ?? null,
     nakamoto_network: snapshot.bitcoin.nakamoto_network,
     nakamoto_infra: snapshot.bitcoin.nakamoto_infra,

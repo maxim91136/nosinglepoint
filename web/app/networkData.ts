@@ -7,6 +7,8 @@ export interface NetworkNode {
   asn: string;
   category: string;
   providerName: string | null;
+  /** Registered AS name, fallback label when providerName is null. */
+  asName?: string | null;
   country: string;
   x: number;
   y: number;
@@ -55,7 +57,7 @@ export interface HistoryDay {
 export interface NetworkData {
   generated_at: string;
   snapshot_date: string;
-  bitcoin: NetworkStats & { node_count: number; stale_since?: string | null };
+  bitcoin: NetworkStats & { node_count: number; resolved_count?: number; stale_since?: string | null };
   tor: NetworkStats & { relay_count: number };
   nodes: NetworkNode[];
   connections: Connection[];

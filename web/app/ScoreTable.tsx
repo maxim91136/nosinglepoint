@@ -24,6 +24,7 @@ interface TopHost {
 /** Best available label for a host: curated provider name, then category, then the raw ASN — never the bare word "Unknown". */
 function hostLabel(node: NetworkNode): string {
   if (node.providerName) return node.providerName;
+  if (node.asName) return node.asName;
   if (node.category !== "Unknown") return node.category;
   return node.asn;
 }

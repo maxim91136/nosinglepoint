@@ -8,6 +8,7 @@ import ScoreTable from "./ScoreTable";
 import "./intro.css";
 import RelatedProjects from "./RelatedProjects";
 import Trends from "./Trends";
+import WhatIf from "./WhatIf";
 
 const Scene = dynamic(() => import("./Scene"), { ssr: false });
 
@@ -231,6 +232,7 @@ export default function Home() {
       `}</style>
 
       {data && <ScoreTable data={data} />}
+      {data && <WhatIf data={data} />}
       {data?.history && <Trends history={data.history} />}
       <RelatedProjects />
     </main>
