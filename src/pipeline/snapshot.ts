@@ -27,6 +27,35 @@ export interface Snapshot {
   tor: NetworkSnapshot;
   /** Since 2026-12: Lightning nodes per hosting provider (missing on days the source failed). */
   lightning?: LightningSnapshot;
+  /** Since 2026-12: clearnet Nostr relays per hosting provider (missing on days the source failed). */
+  nostr?: NostrSnapshot;
+}
+
+export interface NostrSnapshot {
+  network_name: string;
+  metric_source: string;
+  /** Relays whose host name resolved to a public IP. */
+  relay_count: number;
+  /** Clearnet relays the NIP-66 monitors listed as online. */
+  relays_listed: number;
+  nakamoto_network: null;
+  nakamoto_infra: number;
+  hhi_infra: number;
+  asn_distribution: Record<string, number>;
+}
+
+export function buildNostrSnapshot(input: { listed: number; ips: string[]; monitors: number }, asnByIp: Map<string, AsnInfo>): NostrSnapshot {
+  const dist = asnDistribution(input.ips, asnByIp);
+  return {
+    network_name: "Nostr",
+    metric_source: `NIP-66 monitors (${input.monitors})`,
+    relay_count: Object.values(dist).reduce((a, b) => a + b, 0),
+    relays_listed: input.listed,
+    nakamoto_network: null,
+    nakamoto_infra: nakamotoCoefficient(Object.values(dist)),
+    hhi_infra: Math.round(herfindahlIndex(Object.values(dist))),
+    asn_distribution: dist,
+  };
 }
 
 /** Counts occurrences of each resolved ASN across a list of IPs (duplicates count once per occurrence). */
