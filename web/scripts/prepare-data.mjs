@@ -311,8 +311,8 @@ const feedEntries = events.slice(0, 30).map((e, i) => {
 });
 const feed = `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>NoSinglePoint: changes in Bitcoin and Tor decentralization</title>
-  <subtitle>Notable day-to-day changes in how concentrated Bitcoin and Tor are, from daily snapshots.</subtitle>
+  <title>NoSinglePoint: changes in Bitcoin, Tor, Lightning and Nostr decentralization</title>
+  <subtitle>Notable day-to-day changes in how concentrated Bitcoin and Tor are, plus monthly reports, from daily snapshots.</subtitle>
   <id>${SITE}/</id>
   <link href="${SITE}/"/>
   <link rel="self" href="${SITE}/feed.xml"/>
@@ -339,6 +339,7 @@ const badgeSets = [
   ...(output.lightning
     ? [{ id: "lightning", network: "Lightning", n: output.lightning.nakamoto_capacity, color: "#ece9e1", unit: "channel capacity" }]
     : []),
+  ...(output.nostr ? [{ id: "nostr", network: "Nostr", n: output.nostr.nakamoto_infra, color: "#ece9e1", unit: "relays" }] : []),
 ];
 for (const b of badgeSets) {
   const what = b.unit === "channel capacity" ? "of the channel capacity" : `of the ${b.unit}`;

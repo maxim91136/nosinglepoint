@@ -16,9 +16,9 @@ const sans = Public_Sans({
   display: "swap",
 });
 
-const TITLE = "NoSinglePoint: Bitcoin and Tor decentralization by hosting provider";
+const TITLE = "NoSinglePoint: how centralized Bitcoin, Tor, Lightning and Nostr really are";
 const DESCRIPTION =
-  "Interactive 3D map of how concentrated Bitcoin nodes, mining pools and Tor relays really are across hosting providers (ASNs). Daily snapshots, Nakamoto coefficient and HHI, open data.";
+  "Daily, open data on how few hosting providers and countries run Bitcoin nodes, Tor relays, Lightning and Nostr: Nakamoto coefficient, HHI, an outage simulator, monthly reports and a 3D map.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nosinglepoint.com"),

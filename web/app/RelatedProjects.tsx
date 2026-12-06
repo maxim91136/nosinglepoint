@@ -27,7 +27,7 @@ export default function RelatedProjects() {
         <div className="footer-top">
           <div className="footer-brand">
             <Wordmark />
-            <p>Daily, open data on how concentrated Bitcoin and Tor really are.</p>
+            <p>Daily, open data on how concentrated Bitcoin, Tor, Lightning and Nostr really are.</p>
           </div>
           <div className="footer-series">
             <p className="footer-head">Part of a series on network decentralization</p>

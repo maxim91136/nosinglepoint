@@ -17,6 +17,7 @@ const NETWORKS = [
   { id: "bitcoin", name: "Bitcoin" },
   { id: "tor", name: "Tor" },
   { id: "lightning", name: "Lightning" },
+  { id: "nostr", name: "Nostr" },
 ];
 
 export default function EmbedPage() {

@@ -189,12 +189,24 @@ const T = {
         ],
       },
       {
+        h: "Four networks",
+        list: [
+          "Bitcoin: the nodes that keep the ledger, and the mining pools that add new blocks.",
+          "Tor: the volunteer relays that pass traffic along anonymously.",
+          "Lightning: the payment network on top of Bitcoin, measured by nodes and by channel capacity.",
+          "Nostr: the relays of an open social media protocol. A relay behind a content delivery network counts at that network.",
+        ],
+      },
+      {
         h: "How to read this site",
         list: [
           "Scores: today’s values and the 7-day average.",
+          "Which countries: how few countries host half of each network.",
+          "Lightning and Nostr: the same question for two more networks.",
           "What changed: notable shifts found in the daily data, also as a feed.",
-          "What if: switch off providers and see what both networks lose.",
+          "What if: switch off providers and see what Bitcoin and Tor lose.",
           "Over time: every daily value since August 2026.",
+          "Reports and provider pages: a summary per month and a page per major hosting provider.",
         ],
       },
       {
@@ -208,7 +220,7 @@ const T = {
       {
         h: "Where the data comes from",
         p: [
-          "Bitcoin nodes from bitnodes.io, mining pools from mempool.space, Tor relays from the Tor Project’s Onionoo service, and IP-to-ASN lookups from Team Cymru. Everything is collected once a day and the code and data are open.",
+          "Bitcoin nodes from bitnodes.io, mining pools and Lightning from mempool.space, Tor relays from the Tor Project’s Onionoo service, Nostr relays from public NIP-66 monitors, and IP-to-ASN lookups from Team Cymru. Everything is collected once a day and the code and data are open.",
         ],
       },
     ],
@@ -259,12 +271,24 @@ const T = {
         ],
       },
       {
+        h: "Vier Netze",
+        list: [
+          "Bitcoin: die Knoten, die das Kassenbuch führen, und die Mining-Pools, die neue Blöcke anhängen.",
+          "Tor: die Relays von Freiwilligen, die Datenverkehr anonym weiterreichen.",
+          "Lightning: das Zahlungsnetz auf Bitcoin, gemessen nach Knoten und nach Kanal-Kapazität.",
+          "Nostr: die Relays eines offenen Protokolls für soziale Medien. Ein Relay hinter einem Content-Delivery-Netz zählt bei diesem Netz.",
+        ],
+      },
+      {
         h: "So liest man die Seite",
         list: [
           "Scores: die heutigen Werte und der 7-Tage-Schnitt.",
+          "Which countries: wie wenige Länder die Hälfte jedes Netzes beherbergen.",
+          "Lightning und Nostr: dieselbe Frage für zwei weitere Netze.",
           "What changed: auffällige Änderungen aus den Tagesdaten, auch als Feed.",
-          "What if: Hoster abschalten und sehen, was beide Netze verlieren.",
+          "What if: Hoster abschalten und sehen, was Bitcoin und Tor verlieren.",
           "Over time: jeder Tageswert seit August 2026.",
+          "Berichte und Hoster-Seiten: eine Zusammenfassung pro Monat und eine Seite je großem Hoster.",
         ],
       },
       {
@@ -278,7 +302,7 @@ const T = {
       {
         h: "Woher die Daten kommen",
         p: [
-          "Bitcoin-Knoten von bitnodes.io, Mining-Pools von mempool.space, Tor-Relays vom Onionoo-Dienst des Tor-Projekts und die Zuordnung von IP zu ASN von Team Cymru. Alles wird einmal täglich gesammelt, Code und Daten sind offen.",
+          "Bitcoin-Knoten von bitnodes.io, Mining-Pools und Lightning von mempool.space, Tor-Relays vom Onionoo-Dienst des Tor-Projekts, Nostr-Relays von öffentlichen NIP-66-Monitoren und die Zuordnung von IP zu ASN von Team Cymru. Alles wird einmal täglich gesammelt, Code und Daten sind offen.",
         ],
       },
     ],
