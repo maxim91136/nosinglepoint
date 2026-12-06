@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06T19:54:41.043Z",
-  "asn_count": 2523,
+  "generated_at": "2026-12-06T20:49:35.967Z",
+  "asn_count": 2524,
   "positions": [
     {
       "asn": "AS10010",
@@ -5262,7 +5262,7 @@
       "asn": "AS203662",
       "category": "Unknown",
       "providerName": null,
-      "country": "NL",
+      "country": "AE",
       "x": -0.6957084857243211,
       "y": -0.6841347496533084,
       "z": -0.21897339383581957
@@ -6999,7 +6999,7 @@
       "asn": "AS211673",
       "category": "Unknown",
       "providerName": null,
-      "country": "CZ",
+      "country": "BG",
       "x": -0.9450747155311319,
       "y": 0.04701697402784081,
       "z": -0.32345507604150453
@@ -19875,6 +19875,15 @@
       "z": -0.7071168529119147
     },
     {
+      "asn": "AS58215",
+      "category": "Unknown",
+      "providerName": null,
+      "country": "BG",
+      "x": -0.2555692711936883,
+      "y": 0.6533441294844397,
+      "z": 0.7126189697796057
+    },
+    {
       "asn": "AS58224",
       "category": "Unknown",
       "providerName": null,
@@ -21606,7 +21615,7 @@
       "asn": "AS7979",
       "category": "Unknown",
       "providerName": null,
-      "country": "NL",
+      "country": "LU",
       "x": -0.10372814930027915,
       "y": -0.37580051653096724,
       "z": 0.920876996573265
