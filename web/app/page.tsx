@@ -16,10 +16,12 @@ const Scene = dynamic(() => import("./Scene"), { ssr: false });
 const INTRO = {
   en: {
     toggle: "Deutsch",
+    guide: "New here? The two-minute guide →",
     text: "Bitcoin and Tor are built to have no single point of failure. Every day this page checks which hosting providers (ASNs, e.g. Hetzner or Amazon) run their nodes and how few of them would control half of each network, so anyone can see whether “decentralized” holds up.",
   },
   de: {
     toggle: "English",
+    guide: "Neu hier? Die Zwei-Minuten-Einführung →",
     text: "Bitcoin und Tor sollen keinen einzelnen Ausfallpunkt haben. Diese Seite prüft täglich, bei welchen Hostern (ASNs, z. B. Hetzner oder Amazon) die Knoten laufen und wie wenige davon die Hälfte eines Netzes kontrollieren würden. So sieht jeder, ob „dezentral“ wirklich stimmt.",
   },
 } as const;
@@ -116,7 +118,10 @@ export default function Home() {
             How centralized are the networks we call decentralized?
           </p>
           <div className="hero-intro" lang={lang}>
-            <p>{intro.text}</p>
+            <p>
+              {intro.text}{" "}
+              <a href={lang === "en" ? "/guide" : "/guide/de"}>{intro.guide}</a>
+            </p>
             {canToggle && (
             <button
               type="button"

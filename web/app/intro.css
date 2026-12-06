@@ -17,6 +17,10 @@
   line-height: 1.5;
   color: #c9c4dc;
 }
+.hero-intro a {
+  color: #e8e6f0;
+  white-space: nowrap;
+}
 .hero-intro button {
   margin-top: 0.45rem;
   background: none;
