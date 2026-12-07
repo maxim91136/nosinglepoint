@@ -80,7 +80,7 @@ Sibling projects exploring decentralization from different angles: [SatoshisGrid
 
 ## Versions
 
-Current version: **2.1.0** (7 December 2026). See [CHANGELOG.md](CHANGELOG.md) and the [releases](https://github.com/maxim91136/nosinglepoint/releases).
+Current version: **2.1.0** (7 December 2026). See [CHANGELOG.md](CHANGELOG.md) and the [releases](https://github.com/maxim91136/nosinglepoint/releases). To publish a release after a version bump: `./scripts/release.sh "Short title"`.
 
 ## License
 
