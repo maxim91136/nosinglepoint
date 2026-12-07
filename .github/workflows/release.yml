@@ -1,0 +1,30 @@
+name: Release
+
+# Creates the GitHub release for the version in package.json, once, with that
+# version's CHANGELOG.md section as notes (scripts/release.sh). Cloud sessions
+# cannot create releases themselves, so GitHub does it here.
+
+on:
+  push:
+    branches: [main]
+    paths: ["package.json", "CHANGELOG.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Create release if missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: ./scripts/release.sh
