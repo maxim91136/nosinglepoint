@@ -2,6 +2,14 @@
 
 All notable changes to nosinglepoint.com. Versions follow [semantic versioning](https://semver.org); the version shown in the site footer is the one in `package.json`.
 
+## 2.1.0 – 2026-12-07
+
+- **3D map with all four networks**: Bitcoin, Tor, Lightning and Nostr as four clusters, each sized by its computers with a visible host (Lightning by channel capacity). Roots join the 20 providers that matter most across several networks; buttons show or hide a network; a provider's panel lists all four networks and links to its page.
+- New colours for Lightning (rose) and Nostr (teal), Bitcoin and Tor slightly adjusted; checked for colour-vision deficiency and always paired with names. Applied across the site, badges, video and social image.
+- Fix: on phones the camera now aims at the centre of the scene without rotate mode.
+
+Full changelog: [v2.0.0...v2.1.0](https://github.com/maxim91136/nosinglepoint/compare/v2.0.0...v2.1.0)
+
 ## 2.0.0 – 2026-12-06
 
 A new site: four networks instead of two, a new look, and many new ways to read and reuse the data.

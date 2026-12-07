@@ -16,7 +16,7 @@ Each Nakamoto coefficient comes with a Herfindahl-Hirschman Index (0 = maximally
 
 ## What is on the site
 
-- **Home**: today's scores, countries, Lightning, Nostr, a "what changed" ticker, an outage simulator ("what if a provider goes down?", shareable links) and trend charts for every day since August 2026, plus a 3D map of Bitcoin and Tor by provider. Sections fold on phones.
+- **Home**: today's scores, countries, Lightning, Nostr, a "what changed" ticker, an outage simulator ("what if a provider goes down?", shareable links) and trend charts for every day since August 2026, plus a 3D map of all four networks by provider. Sections fold on phones.
 - **`/guide`, `/guide/de`**: a two-minute beginner guide.
 - **`/reports`**: a monthly "State of the networks" report, built automatically once a month is over.
 - **`/hosts`**: a page for each of the 40 providers that matter most to Bitcoin and Tor together.
@@ -80,7 +80,7 @@ Sibling projects exploring decentralization from different angles: [SatoshisGrid
 
 ## Versions
 
-Current version: **2.0.0** (6 December 2026). See [CHANGELOG.md](CHANGELOG.md) and the [releases](https://github.com/maxim91136/nosinglepoint/releases).
+Current version: **2.1.0** (7 December 2026). See [CHANGELOG.md](CHANGELOG.md) and the [releases](https://github.com/maxim91136/nosinglepoint/releases).
 
 ## License
 
