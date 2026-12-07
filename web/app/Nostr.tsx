@@ -19,7 +19,7 @@ export default function Nostr({ n }: { n: NostrSummary }) {
       title="A fourth network: Nostr"
       summary={`${n.nakamoto_infra} providers run half of the relays${lead ? `, ${lead.name} alone ${lead.share}%` : ""}`}
     >
-      <div className="wrap section-grid">
+      <div className="wrap section-grid" style={{ ["--net" as string]: "var(--nostr)" }}>
         <div className="rail">
           <div className="rail-sticky">
             <h2 id="nostr-title">A fourth network: Nostr</h2>

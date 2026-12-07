@@ -17,7 +17,7 @@ export default function Lightning({ l }: { l: LightningSummary }) {
 
   return (
     <Fold id="lightning" title="A third network: Lightning" summary={`${l.nakamoto_capacity} providers hold half of the money`}>
-      <div className="wrap section-grid">
+      <div className="wrap section-grid" style={{ ["--net" as string]: "var(--ln)" }}>
         <div className="rail">
           <div className="rail-sticky">
             <h2 id="lightning-title">A third network: Lightning</h2>

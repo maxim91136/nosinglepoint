@@ -10,8 +10,10 @@
   --text-2: #c3c5c9;
   --muted: #8d929a;
   --faint: #636871;
-  --btc: #e0913a;
-  --tor: #7196e6;
+  --btc: #d9862f;
+  --tor: #5b8ce6;
+  --ln: #d8729f;
+  --nostr: #2a9a7c;
   --shared: #ece9e1;
   --good: #63b58c;
   --bad: #e06a5c;
@@ -182,6 +184,12 @@ a:hover {
 }
 .dot-tor {
   background: var(--tor);
+}
+.dot-ln {
+  background: var(--ln);
+}
+.dot-nostr {
+  background: var(--nostr);
 }
 
 @media (max-width: 900px) {

@@ -15,6 +15,18 @@ export interface NetworkNode {
   z: number;
   bitcoinCount: number;
   torCount: number;
+  /** Lightning nodes and channel capacity (sats) at this provider; 0 if none or no data. */
+  lightningNodes?: number;
+  lightningCapacity?: number;
+  /** Nostr relays at this provider. */
+  nostrRelays?: number;
+}
+
+/** A provider drawn as a root between clusters: it carries at least two networks. */
+export interface SceneLink {
+  asn: string;
+  networks: number;
+  weight: number;
 }
 
 export interface Connection {
@@ -117,6 +129,8 @@ export interface NetworkData {
   events?: NetworkEvent[];
   /** Providers with their own page under /hosts/<slug>. */
   hostSlugs?: string[];
+  links?: SceneLink[];
+  sceneTotals?: { lightningNodes: number; lightningCapacity: number; nostrRelays: number };
   countries?: { bitcoin: CountrySide; tor: CountrySide };
   lightning?: LightningSummary | null;
   nostr?: NostrSummary | null;

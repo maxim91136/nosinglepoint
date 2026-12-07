@@ -30,9 +30,8 @@ const COPY = {
     snapshot: "Latest daily snapshot",
     btcFact: "hosting providers run more than half of the Bitcoin nodes with a visible host",
     torFact: "hosting providers run more than half of all Tor relays",
-    legendBtc: "Bitcoin nodes by provider",
-    legendTor: "Tor relays by provider",
-    legendLink: "Provider hosting both",
+    legend:
+      "Each dot is a hosting provider, sized by its nodes or relays (Lightning: by channel capacity). Lines join the 20 providers that matter most across several networks. Use the network buttons to show or hide one.",
   },
   de: {
     toggle: "English",
@@ -46,9 +45,8 @@ const COPY = {
     snapshot: "Letzter Tagesstand",
     btcFact: "Hoster betreiben mehr als die Hälfte der Bitcoin-Knoten mit sichtbarem Hoster",
     torFact: "Hoster betreiben mehr als die Hälfte aller Tor-Relays",
-    legendBtc: "Bitcoin-Knoten nach Hoster",
-    legendTor: "Tor-Relays nach Hoster",
-    legendLink: "Hoster, der beide trägt",
+    legend:
+      "Jeder Punkt ist ein Hoster, so groß wie seine Knoten oder Relays (Lightning: nach Kanal-Kapazität). Linien verbinden die 20 wichtigsten Hoster, die mehrere Netze tragen. Mit den Netz-Knöpfen blendet man eines ein oder aus.",
   },
 } as const;
 
@@ -147,20 +145,10 @@ export default function Home() {
               <div className="scene-frame">
                 <Scene data={data} />
               </div>
-              <ul className="scene-legend" lang={lang}>
-                <li>
-                  <span className="dot dot-btc" />
-                  {t.legendBtc}
-                </li>
-                <li>
-                  <span className="dot dot-tor" />
-                  {t.legendTor}
-                </li>
-                <li>
-                  <span className="legend-line" />
-                  {t.legendLink}
-                </li>
-              </ul>
+              <p className="scene-legend" lang={lang}>
+                <span className="legend-line" aria-hidden="true" />
+                {t.legend}
+              </p>
             </div>
           </div>
         </section>

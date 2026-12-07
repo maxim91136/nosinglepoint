@@ -6,8 +6,33 @@ import { Instances, Instance, OrbitControls, Sparkles, Line, Html } from "@react
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import { QuadraticBezierCurve3, Vector3, IcosahedronGeometry, CanvasTexture } from "three";
 import type { Object3D, PerspectiveCamera } from "three";
-import { COLOR_BITCOIN, COLOR_TOR, COLOR_LINK } from "./colors";
-import type { NetworkData, NetworkNode, Connection, Side } from "./networkData";
+import { COLOR_BITCOIN, COLOR_TOR, COLOR_LINK, COLOR_LIGHTNING, COLOR_NOSTR } from "./colors";
+import type { NetworkData, NetworkNode, SceneLink } from "./networkData";
+
+/** The four networks drawn in the scene, laid out as a 2 x 2 square seen from the front. */
+type Net = "bitcoin" | "tor" | "lightning" | "nostr";
+const NETS: Net[] = ["bitcoin", "tor", "lightning", "nostr"];
+
+const NET_META: Record<Net, { name: string; color: string; unit: string; salt: number }> = {
+  bitcoin: { name: "Bitcoin", color: COLOR_BITCOIN, unit: "nodes", salt: 1 },
+  tor: { name: "Tor", color: COLOR_TOR, unit: "relays", salt: 2 },
+  lightning: { name: "Lightning", color: COLOR_LIGHTNING, unit: "nodes", salt: 3 },
+  nostr: { name: "Nostr", color: COLOR_NOSTR, unit: "relays", salt: 4 },
+};
+
+/** What a provider contributes to a network's cluster (Lightning: channel capacity in BTC). */
+function weightIn(n: NetworkNode, net: Net): number {
+  switch (net) {
+    case "bitcoin":
+      return n.bitcoinCount;
+    case "tor":
+      return n.torCount;
+    case "lightning":
+      return (n.lightningCapacity ?? 0) / 1e8;
+    case "nostr":
+      return n.nostrRelays ?? 0;
+  }
+}
 
 const GROUND_Y = -2.9;
 
@@ -34,13 +59,14 @@ function useIsMobile(): boolean {
  * Mutates the active camera imperatively so it doesn't touch the Canvas's
  * own `camera` prop (see the stable-Canvas-props note near Scene below).
  */
-// Half-width (world units) of the content that must stay in frame — both
-// cluster centers plus their radius, with a little breathing room.
-const FRAME_HALF_WIDTH = 4.2 + 3.0 + 0.6; // CLUSTER_OFFSET + BASE_RADIUS + margin
+// Half-width (world units) of the content that must stay in frame — the
+// cluster centres plus the largest radius, with a little breathing room.
+const FRAME_HALF_WIDTH = 4.3 + 2.3 + 0.4; // CLUSTER_X + BASE_RADIUS + margin
 // Constant camera tilt below horizontal, independent of aspect ratio, so
 // portrait and landscape frame the scene from the same angle — only the
-// distance and fov change to fit the width.
-const CAMERA_PITCH_DEG = 21;
+// distance and fov change to fit the width. Steeper than for two clusters,
+// so the front row does not hide the back row.
+const CAMERA_PITCH_DEG = 38;
 
 function ResponsiveCamera() {
   const { camera, size } = useThree();
@@ -60,6 +86,9 @@ function ResponsiveCamera() {
 
     persp.fov = fov;
     persp.position.set(0, elevation, horizontal);
+    // Without OrbitControls (phones, before "Rotate and zoom") nothing else
+    // aims the camera, so point it at the middle of the four clusters.
+    persp.lookAt(0, 0, 0);
     persp.updateProjectionMatrix();
   }, [camera, size.width, size.height]);
 
@@ -67,43 +96,53 @@ function ResponsiveCamera() {
 }
 
 interface SelectedNode {
-  asn: string;
-  side: Side;
-  category: string;
-  providerName: string | null;
-  country: string;
-  bitcoinCount: number;
-  torCount: number;
+  side: Net;
+  node: NetworkNode;
 }
 
 type SelectHandler = (node: SelectedNode | null) => void;
 
-const BASE_RADIUS = 3.0;
-const MIN_RADIUS_RATIO = 0.3;
-const CLUSTER_OFFSET = 4.2;
+const BASE_RADIUS = 2.3;
+const MIN_RADIUS_RATIO = 0.36;
+const CLUSTER_X = 4.3;
+const CLUSTER_Z = 3.6;
 
-interface ClusterRadii {
-  bitcoin: number;
-  tor: number;
+/** Back row: Bitcoin and Tor; front row: Lightning and Nostr (smaller, so they hide less). */
+const CENTER: Record<Net, [number, number]> = {
+  bitcoin: [-CLUSTER_X, -CLUSTER_Z],
+  tor: [CLUSTER_X, -CLUSTER_Z],
+  lightning: [-CLUSTER_X, CLUSTER_Z],
+  nostr: [CLUSTER_X, CLUSTER_Z],
+};
+
+type ClusterRadii = Record<Net, number>;
+
+/** Visible size per network: computers with a known hosting provider. */
+function visibleCount(data: NetworkData, net: Net): number {
+  switch (net) {
+    case "bitcoin":
+      return data.bitcoin.resolved_count ?? data.bitcoin.node_count;
+    case "tor":
+      return data.tor.relay_count;
+    case "lightning":
+      return data.sceneTotals?.lightningNodes ?? 0;
+    case "nostr":
+      return data.sceneTotals?.nostrRelays ?? 0;
+  }
 }
 
-/** Cluster size reflects the real node/relay count — Tor's ~10k relays render smaller than Bitcoin's ~25k nodes, not an arbitrary equal split. */
+/** Cluster area follows the number of computers with a visible host (square root), with a floor so small networks stay legible. */
 function computeRadii(data: NetworkData): ClusterRadii {
-  const maxCount = Math.max(data.bitcoin.node_count, data.tor.relay_count, 1);
-  return {
-    bitcoin: BASE_RADIUS * Math.max(MIN_RADIUS_RATIO, data.bitcoin.node_count / maxCount),
-    tor: BASE_RADIUS * Math.max(MIN_RADIUS_RATIO, data.tor.relay_count / maxCount),
-  };
+  const max = Math.max(...NETS.map((n) => visibleCount(data, n)), 1);
+  const out = {} as ClusterRadii;
+  for (const n of NETS) out[n] = BASE_RADIUS * Math.max(MIN_RADIUS_RATIO, Math.sqrt(visibleCount(data, n) / max));
+  return out;
 }
 
-function clusterPosition(
-  node: { x: number; y: number; z: number },
-  side: Side,
-  radii: ClusterRadii,
-): [number, number, number] {
-  const r = side === "bitcoin" ? radii.bitcoin : radii.tor;
-  const offset = side === "bitcoin" ? -CLUSTER_OFFSET : CLUSTER_OFFSET;
-  return [node.x * r + offset, node.y * r, node.z * r];
+function clusterPosition(node: { x: number; y: number; z: number }, net: Net, radii: ClusterRadii): [number, number, number] {
+  const r = radii[net];
+  const [cx, cz] = CENTER[net];
+  return [node.x * r + cx, node.y * r, node.z * r + cz];
 }
 
 /** `radiusScale` keeps node grain size proportional to its cluster's radius, so a smaller cluster (e.g. Tor) doesn't turn into an overlapping blur of oversized nodes. */
@@ -214,6 +253,7 @@ function NodeCloud({ entries, onSelect }: { entries: ClusterEntry[]; onSelect: S
 }
 
 interface LinkEntry {
+  key: string;
   asn: string;
   points: [number, number, number][];
   width: number;
@@ -250,58 +290,68 @@ function RootPulse({ link }: { link: LinkEntry }) {
 }
 
 /**
- * Cross-layer highlight: a root that dips underground between an ASN's
- * Bitcoin cluster position and its Tor cluster position, for ASNs that
- * host both — surfacing at each end rather than arcing through open air.
- * Thickness/brightness scale with the ASN's combined dominance so the
- * infrastructure that actually matters (e.g. one host running a big slice
- * of both networks) stands out instead of every incidental overlap.
+ * Cross-layer highlight: for each provider that carries two or more of the
+ * networks, roots run from its position in every network it hosts down to a
+ * shared point under the middle of the scene. Thickness and brightness follow
+ * the provider's combined share; a provider in three or four networks gets a
+ * brighter root. Only the top providers are drawn, so it stays readable.
  */
 function CrossLayerLinks({
   nodes,
-  connections,
+  links: sceneLinks,
   radii,
+  visible,
 }: {
   nodes: NetworkNode[];
-  connections: Connection[];
+  links: SceneLink[];
   radii: ClusterRadii;
+  visible: Record<Net, boolean>;
 }) {
   const links = useMemo<LinkEntry[]>(() => {
     const byAsn = new Map(nodes.map((n) => [n.asn, n]));
-    const maxDominance = Math.max(...connections.map((c) => c.dominance), 0.0001);
+    const maxWeight = Math.max(...sceneLinks.map((l) => l.weight), 0.0001);
+    const out: LinkEntry[] = [];
 
-    return connections.flatMap((c): LinkEntry[] => {
-      const node = byAsn.get(c.asn);
-      if (!node) return [];
+    for (const l of sceneLinks) {
+      const node = byAsn.get(l.asn);
+      if (!node) continue;
+      const present = NETS.filter((net) => visible[net] && weightIn(node, net) > 0);
+      if (present.length < 2) continue;
+      const strength = l.weight / maxWeight;
+      const breadth = present.length >= 3 ? 1 : 0.65;
+      // Each provider meets its roots at its own spot under the centre.
+      const hub = new Vector3(
+        Math.cos(phaseFor(l.asn, 11)) * 0.9,
+        GROUND_Y + 0.3,
+        Math.sin(phaseFor(l.asn, 11)) * 0.7,
+      );
+      for (const net of present) {
+        const from = new Vector3(...clusterPosition(node, net, radii));
+        const mid = from.clone().lerp(hub, 0.5);
+        mid.y = GROUND_Y + 0.2 + strength * 0.4;
+        const curve = new QuadraticBezierCurve3(from, mid, hub);
+        out.push({
+          key: `${l.asn}-${net}`,
+          asn: l.asn,
+          points: curve.getPoints(20).map((p) => [p.x, p.y, p.z] as [number, number, number]),
+          width: (0.6 + strength * 3) * breadth,
+          opacity: (0.1 + strength * 0.42) * breadth,
+          speed: 0.05 + (phaseFor(l.asn + net, 9) / (Math.PI * 2)) * 0.09,
+          offset: phaseFor(l.asn + net, 5) / (Math.PI * 2),
+        });
+      }
+    }
+    return out;
+  }, [nodes, sceneLinks, radii, visible]);
 
-      const from = new Vector3(...clusterPosition(node, "bitcoin", radii));
-      const to = new Vector3(...clusterPosition(node, "tor", radii));
-      const strength = c.dominance / maxDominance;
-
-      const mid = from.clone().lerp(to, 0.5);
-      mid.y = GROUND_Y + 0.35 + strength * 0.5;
-
-      const curve = new QuadraticBezierCurve3(from, mid, to);
-      const points = curve.getPoints(28).map((p) => [p.x, p.y, p.z] as [number, number, number]);
-
-      return [
-        {
-          asn: c.asn,
-          points,
-          width: 0.6 + strength * 3.5,
-          opacity: 0.14 + strength * 0.55,
-          speed: 0.05 + (phaseFor(c.asn, 9) / (Math.PI * 2)) * 0.09,
-          offset: phaseFor(c.asn, 5) / (Math.PI * 2),
-        },
-      ];
-    });
-  }, [nodes, connections, radii]);
+  // Travelling beads only on the strongest roots, to keep phones smooth.
+  const pulsed = new Set(sceneLinks.slice(0, 6).map((l) => l.asn));
 
   return (
     <>
       {links.map((link) => (
         <Line
-          key={link.asn}
+          key={link.key}
           points={link.points}
           color={COLOR_LINK}
           lineWidth={link.width}
@@ -310,35 +360,26 @@ function CrossLayerLinks({
           toneMapped={false}
         />
       ))}
-      {links.map((link) => (
-        <RootPulse key={`${link.asn}-pulse`} link={link} />
-      ))}
+      {links
+        .filter((link) => pulsed.has(link.asn))
+        .map((link) => (
+          <RootPulse key={`${link.key}-pulse`} link={link} />
+        ))}
     </>
   );
 }
 
-function ClusterLabel({
-  side,
-  count,
-  radii,
-}: {
-  side: Side;
-  count: number;
-  radii: ClusterRadii;
-}) {
-  const x = side === "bitcoin" ? -CLUSTER_OFFSET : CLUSTER_OFFSET;
-  const r = side === "bitcoin" ? radii.bitcoin : radii.tor;
-  const color = side === "bitcoin" ? COLOR_BITCOIN : COLOR_TOR;
-  const unit = side === "bitcoin" ? "nodes" : "relays";
-
+function ClusterLabel({ net, count, radii }: { net: Net; count: number; radii: ClusterRadii }) {
+  const [cx, cz] = CENTER[net];
+  const meta = NET_META[net];
   return (
-    <Html position={[x, r + 0.9, 0]} center style={{ pointerEvents: "none" }}>
+    <Html position={[cx, radii[net] + 0.7, cz]} center style={{ pointerEvents: "none" }}>
       <div className="cluster-label">
-        <div className="cluster-name" style={{ color }}>
-          {side === "bitcoin" ? "Bitcoin" : "Tor"}
+        <div className="cluster-name" style={{ color: meta.color }}>
+          {meta.name}
         </div>
         <div className="cluster-count">
-          {count.toLocaleString("en-US")} {unit}
+          {count.toLocaleString("en-US")} {meta.unit}
         </div>
       </div>
     </Html>
@@ -444,7 +485,7 @@ function GroundPlane() {
   const texture = useGroundTexture();
   return (
     <mesh position={[0, GROUND_Y, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[42, 24]} />
+      <planeGeometry args={[42, 30]} />
       <meshBasicMaterial map={texture} toneMapped={false} transparent opacity={0.92} />
     </mesh>
   );
@@ -455,72 +496,55 @@ function SceneContents({
   highQuality,
   isMobile,
   exploreMode,
+  visible,
   onSelect,
 }: {
   data: NetworkData;
   highQuality: boolean;
   isMobile: boolean;
   exploreMode: boolean;
+  visible: Record<Net, boolean>;
   onSelect: SelectHandler;
 }) {
-  const radii = useMemo<ClusterRadii>(
-    () => computeRadii(data),
-    [data.bitcoin.node_count, data.tor.relay_count],
-  );
+  const radii = useMemo<ClusterRadii>(() => computeRadii(data), [data]);
 
   const entries = useMemo<ClusterEntry[]>(() => {
     const out: ClusterEntry[] = [];
     for (const n of data.nodes) {
-      const base: SelectedNode = {
-        asn: n.asn,
-        side: "bitcoin",
-        category: n.category,
-        providerName: n.providerName,
-        country: n.country,
-        bitcoinCount: n.bitcoinCount,
-        torCount: n.torCount,
-      };
-
-      if (n.bitcoinCount > 0) {
+      for (const net of NETS) {
+        if (!visible[net]) continue;
+        const w = weightIn(n, net);
+        if (w <= 0) continue;
         out.push({
-          key: `${n.asn}-btc`,
-          position: clusterPosition(n, "bitcoin", radii),
-          color: COLOR_BITCOIN,
-          baseScale: sizeFor(n.bitcoinCount, radii.bitcoin / BASE_RADIUS),
-          phase: phaseFor(n.asn, 1),
-          selection: { ...base, side: "bitcoin" },
-        });
-      }
-      if (n.torCount > 0) {
-        out.push({
-          key: `${n.asn}-tor`,
-          position: clusterPosition(n, "tor", radii),
-          color: COLOR_TOR,
-          baseScale: sizeFor(n.torCount, radii.tor / BASE_RADIUS),
-          phase: phaseFor(n.asn, 2),
-          selection: { ...base, side: "tor" },
+          key: `${n.asn}-${net}`,
+          position: clusterPosition(n, net, radii),
+          color: NET_META[net].color,
+          baseScale: sizeFor(w, radii[net] / BASE_RADIUS),
+          phase: phaseFor(n.asn, NET_META[net].salt),
+          selection: { side: net, node: n },
         });
       }
     }
     return out;
-  }, [data.nodes, radii]);
+  }, [data.nodes, radii, visible]);
 
   return (
     <>
       <ResponsiveCamera />
       <Sparkles
         count={isMobile ? 40 : 90}
-        scale={[17, 6, 11]}
+        scale={[17, 6, 13]}
         size={3}
         speed={0.3}
         color="#ece9e1"
         opacity={0.3}
       />
       <GroundPlane />
-      <NodeCloud entries={entries} onSelect={onSelect} />
-      <CrossLayerLinks nodes={data.nodes} connections={data.connections} radii={radii} />
-      <ClusterLabel side="bitcoin" count={data.bitcoin.node_count} radii={radii} />
-      <ClusterLabel side="tor" count={data.tor.relay_count} radii={radii} />
+      <NodeCloud key={NETS.filter((n) => visible[n]).join()} entries={entries} onSelect={onSelect} />
+      <CrossLayerLinks nodes={data.nodes} links={data.links ?? []} radii={radii} visible={visible} />
+      {NETS.filter((net) => visible[net] && visibleCount(data, net) > 0).map((net) => (
+        <ClusterLabel key={net} net={net} count={net === "bitcoin" ? data.bitcoin.node_count : visibleCount(data, net)} radii={radii} />
+      ))}
       {/*
        * On mobile, OrbitControls is only mounted while exploreMode is on.
        * Its connect() sets `domElement.style.touchAction = 'none'` on
@@ -557,32 +581,41 @@ function SceneContents({
 }
 
 function DetailPanel({
-  node,
+  sel,
   totals,
+  hasPage,
   isMobile,
   onClose,
 }: {
-  node: SelectedNode;
-  totals: { bitcoin: number; tor: number };
+  sel: SelectedNode;
+  totals: Record<Net, number>;
+  hasPage: boolean;
   isMobile: boolean;
   onClose: () => void;
 }) {
-  const color = node.side === "bitcoin" ? COLOR_BITCOIN : COLOR_TOR;
-  const ownCount = node.side === "bitcoin" ? node.bitcoinCount : node.torCount;
-  const ownTotal = node.side === "bitcoin" ? totals.bitcoin : totals.tor;
-  const share = ownTotal > 0 ? (ownCount / ownTotal) * 100 : 0;
-  const hasOverlap = node.bitcoinCount > 0 && node.torCount > 0;
+  const { node, side } = sel;
+  const color = NET_META[side].color;
+  const rows: { net: Net; count: number; label: string }[] = [
+    { net: "bitcoin", count: node.bitcoinCount, label: "Bitcoin nodes" },
+    { net: "tor", count: node.torCount, label: "Tor relays" },
+    { net: "lightning", count: node.lightningNodes ?? 0, label: "Lightning nodes" },
+    { net: "nostr", count: node.nostrRelays ?? 0, label: "Nostr relays" },
+  ];
+  const lnShare = totals.lightning > 0 ? ((node.lightningCapacity ?? 0) / totals.lightning) * 100 : 0;
+  const shareOf = (net: Net, count: number) => {
+    if (net === "lightning") return lnShare;
+    const t = totals[net];
+    return t > 0 ? (count / t) * 100 : 0;
+  };
+  const name = node.providerName ?? node.asName ?? node.category;
 
   return (
     <div
       style={{
         position: "absolute",
-        // On mobile the title sits top-center and the Effects toggle moves
-        // to top-right, so a floating top-right card would collide with
-        // both — instead it becomes a full-width bar below the title.
         ...(isMobile
           ? { top: "0.75rem", left: "0.75rem", right: "0.75rem", width: "auto" }
-          : { top: "1rem", left: "1rem", width: "min(18rem, calc(100% - 2rem))" }),
+          : { top: "1rem", left: "1rem", width: "min(19rem, calc(100% - 2rem))" }),
         background: "rgba(17,19,23,0.97)",
         border: "1px solid var(--line-2)",
         borderLeft: `3px solid ${color}`,
@@ -593,46 +626,41 @@ function DetailPanel({
         zIndex: 2,
       }}
     >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-        <div>
-          <div style={{ fontSize: "0.95rem", fontWeight: 600 }}>{node.asn}</div>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "0.75rem" }}>
+        <div style={{ minWidth: 0 }}>
+          <div style={{ fontSize: "0.95rem", fontWeight: 600 }}>{name}</div>
           <div style={{ fontSize: "0.78rem", color: "var(--muted)", marginTop: "0.1rem" }}>
-            {node.providerName ?? node.category}
+            {node.asn}, {node.country}
           </div>
         </div>
         <button
           onClick={onClose}
           aria-label="Close"
-          style={{
-            background: "none",
-            border: "none",
-            color: "var(--muted)",
-            cursor: "pointer",
-            fontSize: "1.1rem",
-            lineHeight: 1,
-            padding: 0,
-          }}
+          style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: "1.1rem", lineHeight: 1, padding: 0 }}
         >
           ×
         </button>
       </div>
-
-      <div style={{ marginTop: "0.6rem", fontSize: "0.8rem", display: "flex", flexDirection: "column", gap: "0.3rem" }}>
-        <div>Location: {node.country}</div>
-        <div style={{ color }}>
-          {ownCount.toLocaleString()} {node.side === "bitcoin" ? "nodes" : "relays"} · {share.toFixed(2)}%
-          of {node.side === "bitcoin" ? "Bitcoin" : "Tor"}
-        </div>
-        {hasOverlap && (
-          <div style={{ color: "var(--text-2)", fontSize: "0.75rem", marginTop: "0.1rem" }}>
-            Also hosts{" "}
-            {node.side === "bitcoin"
-              ? `${node.torCount.toLocaleString()} Tor relays`
-              : `${node.bitcoinCount.toLocaleString()} Bitcoin nodes`}
-            , shared infrastructure
-          </div>
-        )}
+      <div style={{ marginTop: "0.6rem", fontSize: "0.8rem", display: "grid", gap: "0.25rem" }}>
+        {rows
+          .filter((r) => r.count > 0)
+          .map((r) => (
+            <div key={r.net} style={{ display: "flex", alignItems: "center", gap: "0.45rem", fontWeight: r.net === side ? 600 : 400 }}>
+              <span className="dot" style={{ background: NET_META[r.net].color }} />
+              <span style={{ flex: 1 }}>
+                {r.count.toLocaleString("en-US")} {r.label}
+              </span>
+              <span style={{ color: "var(--muted)", fontVariantNumeric: "tabular-nums" }}>
+                {shareOf(r.net, r.count).toFixed(1)}%{r.net === "lightning" ? " of capacity" : ""}
+              </span>
+            </div>
+          ))}
       </div>
+      {hasPage && (
+        <a href={`/hosts/${node.asn.toLowerCase()}`} style={{ display: "inline-block", marginTop: "0.6rem", fontSize: "0.78rem" }}>
+          Provider page
+        </a>
+      )}
     </div>
   );
 }
@@ -651,6 +679,7 @@ export default function Scene({ data }: { data: NetworkData | null }) {
   const [highQuality, setHighQuality] = useState(true);
   const [selected, setSelected] = useState<SelectedNode | null>(null);
   const [exploreMode, setExploreMode] = useState(false);
+  const [visible, setVisible] = useState<Record<Net, boolean>>({ bitcoin: true, tor: true, lightning: true, nostr: true });
   const autoQualitySet = useRef(false);
 
   // Default effects off on phones/small screens (once), without fighting a
@@ -678,6 +707,7 @@ export default function Scene({ data }: { data: NetworkData | null }) {
               highQuality={highQuality}
               isMobile={isMobile}
               exploreMode={exploreMode}
+              visible={visible}
               onSelect={setSelected}
             />
           )}
@@ -699,10 +729,33 @@ export default function Scene({ data }: { data: NetworkData | null }) {
         </button>
       )}
 
+      {data && (
+        <div className="scene-toggles" role="group" aria-label="Networks shown">
+          {NETS.filter((net) => visibleCount(data, net) > 0).map((net) => (
+            <button
+              key={net}
+              type="button"
+              className="scene-toggle"
+              aria-pressed={visible[net]}
+              onClick={() => setVisible((v) => ({ ...v, [net]: !v[net] }))}
+            >
+              <span className="dot" style={{ background: NET_META[net].color }} />
+              {NET_META[net].name}
+            </button>
+          ))}
+        </div>
+      )}
+
       {selected && data && (
         <DetailPanel
-          node={selected}
-          totals={{ bitcoin: data.bitcoin.node_count, tor: data.tor.relay_count }}
+          sel={selected}
+          totals={{
+            bitcoin: data.bitcoin.resolved_count ?? data.bitcoin.node_count,
+            tor: data.tor.relay_count,
+            lightning: data.sceneTotals?.lightningCapacity ?? 0,
+            nostr: data.sceneTotals?.nostrRelays ?? 0,
+          }}
+          hasPage={data.hostSlugs?.includes(selected.node.asn.toLowerCase()) ?? false}
           isMobile={isMobile}
           onClose={() => setSelected(null)}
         />

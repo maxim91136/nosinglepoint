@@ -46,6 +46,9 @@ function collectKnownAsns(): Set<string> {
     ) as Snapshot;
     for (const asn of Object.keys(snapshot.bitcoin.asn_distribution)) asns.add(asn);
     for (const asn of Object.keys(snapshot.tor.asn_distribution)) asns.add(asn);
+    // Third and fourth network (since December 2026), so their providers get a stable position too.
+    for (const asn of Object.keys(snapshot.lightning?.asn_distribution ?? {})) asns.add(asn);
+    for (const asn of Object.keys(snapshot.nostr?.asn_distribution ?? {})) asns.add(asn);
   }
 
   return asns;

@@ -127,14 +127,17 @@
   background: var(--ink);
 }
 .scene-legend {
-  list-style: none;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--s2) var(--s5);
+  gap: var(--s3);
+  align-items: baseline;
   margin: var(--s3) 0 0;
-  padding: 0;
   font-size: 13px;
+  line-height: 1.5;
   color: var(--muted);
+}
+.scene-legend .legend-line {
+  flex-shrink: 0;
+  transform: translateY(-3px);
 }
 .scene-legend li {
   display: inline-flex;
@@ -329,5 +332,73 @@
   }
   .hero-facts dd {
     font-size: 13px;
+  }
+}
+.scene-toggles {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100% - 120px);
+}
+.scene-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 15px;
+  background: rgba(17, 19, 23, 0.9);
+  color: var(--text);
+  font: 500 12px/1 var(--sans);
+  cursor: pointer;
+}
+.scene-toggle[aria-pressed="false"] {
+  color: var(--faint);
+  border-color: var(--line);
+}
+.scene-toggle[aria-pressed="false"] .dot {
+  opacity: 0.3;
+}
+@media (max-width: 900px) {
+  .scene-explore {
+    left: auto;
+    right: 12px;
+    top: 12px;
+    bottom: auto;
+  }
+}
+@media (max-width: 900px) {
+  .scene-toggles {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    max-width: none;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .scene-toggle {
+    height: 28px;
+    padding: 0 8px;
+    font-size: 11px;
+    gap: 5px;
+  }
+  .scene-effects {
+    right: auto;
+    left: 8px;
+    top: 8px;
+    bottom: auto;
+    height: 28px;
+    font-size: 12px;
+  }
+  .scene-explore {
+    right: 8px;
+    top: 8px;
+    height: 28px;
+    font-size: 12px;
   }
 }

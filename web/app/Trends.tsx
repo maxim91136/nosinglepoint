@@ -5,7 +5,7 @@
 // on one axis), with the change over 7 and 30 days spelled out in words.
 
 import { useMemo, useState, type PointerEvent } from "react";
-import { COLOR_BITCOIN, COLOR_TOR } from "./colors";
+import { COLOR_BITCOIN, COLOR_LIGHTNING, COLOR_NOSTR, COLOR_TOR } from "./colors";
 import type { HistoryDay, HistoryPoint, Side } from "./networkData";
 import Fold from "./Fold";
 import "./trends.css";
@@ -72,8 +72,8 @@ type TrendSide = Side | "lightning" | "nostr";
 const SIDES: { side: TrendSide; name: string; color: string }[] = [
   { side: "bitcoin", name: "Bitcoin", color: COLOR_BITCOIN },
   { side: "tor", name: "Tor", color: COLOR_TOR },
-  { side: "lightning", name: "Lightning", color: "#ece9e1" },
-  { side: "nostr", name: "Nostr", color: "#ece9e1" },
+  { side: "lightning", name: "Lightning", color: COLOR_LIGHTNING },
+  { side: "nostr", name: "Nostr", color: COLOR_NOSTR },
 ];
 
 interface Point {

@@ -46,9 +46,26 @@ const positionByAsn = new Map(layout.positions.map((p) => [p.asn, p]));
 const countryOf = (asn) => positionByAsn.get(asn)?.country ?? "??";
 const hostName = (asn) => positionByAsn.get(asn)?.providerName ?? asNameByAsn.get(asn) ?? asn;
 
+// Lightning and Nostr from the latest snapshot that has them (a source can fail on a day).
+const latestWith = (key) => {
+  for (const f of readdirSync(SNAPSHOTS_DIR).filter((x) => x.endsWith(".json")).sort().reverse()) {
+    const v = JSON.parse(readFileSync(path.join(SNAPSHOTS_DIR, f), "utf-8"))[key];
+    if (v) return v;
+  }
+  return null;
+};
+const lnSnap = latestWith("lightning");
+const nostrSnap = latestWith("nostr");
+const lnNodes = lnSnap?.asn_distribution ?? {};
+const lnCapacity = lnSnap?.capacity_distribution ?? {};
+const nostrRelays = nostrSnap?.asn_distribution ?? {};
+const lnCapacityTotal = Object.values(lnCapacity).reduce((a, b) => a + b, 0);
+
 const asns = new Set([
   ...Object.keys(snapshot.bitcoin.asn_distribution),
   ...Object.keys(snapshot.tor.asn_distribution),
+  ...Object.keys(lnNodes),
+  ...Object.keys(nostrRelays),
 ]);
 
 const nodes = [...asns]
@@ -66,9 +83,31 @@ const nodes = [...asns]
       z: position.z,
       bitcoinCount: snapshot.bitcoin.asn_distribution[asn] ?? 0,
       torCount: snapshot.tor.asn_distribution[asn] ?? 0,
+      lightningNodes: lnNodes[asn] ?? 0,
+      lightningCapacity: lnCapacity[asn] ?? 0,
+      nostrRelays: nostrRelays[asn] ?? 0,
     };
   })
   .filter((n) => n !== null);
+
+// Providers that carry at least two of the four networks, ranked by their
+// summed share (Lightning by channel capacity). The 3D scene draws these as
+// roots between the clusters; a short list keeps it readable.
+const TOP_LINKS = 20;
+const shareSum = (n) =>
+  n.bitcoinCount / snapshot.bitcoin.node_count +
+  n.torCount / snapshot.tor.relay_count +
+  (lnCapacityTotal ? n.lightningCapacity / lnCapacityTotal : 0) +
+  (nostrSnap ? n.nostrRelays / nostrSnap.relay_count : 0);
+const links = nodes
+  .map((n) => ({
+    asn: n.asn,
+    networks: [n.bitcoinCount, n.torCount, n.lightningCapacity, n.nostrRelays].filter((c) => c > 0).length,
+    weight: shareSum(n),
+  }))
+  .filter((l) => l.networks >= 2)
+  .sort((a, b) => b.weight - a.weight)
+  .slice(0, TOP_LINKS);
 
 // Cross-layer highlight: ASNs present in both networks, ranked by combined
 // dominance (their share of Bitcoin nodes plus their share of Tor relays).
@@ -234,6 +273,12 @@ const output = {
   })),
   events,
   hostSlugs: hosts.map((h) => h.slug),
+  links,
+  sceneTotals: {
+    lightningNodes: lnSnap?.node_count ?? 0,
+    lightningCapacity: lnCapacityTotal,
+    nostrRelays: nostrSnap?.relay_count ?? 0,
+  },
   // Country level. Bitcoin uses the last day with fresh node data.
   lightning: lightningSummary(),
   nostr: nostrSummary(),
@@ -334,12 +379,12 @@ const badgeDate = new Date(output.snapshot_date + "T00:00:00Z").toLocaleDateStri
   timeZone: "UTC",
 });
 const badgeSets = [
-  { id: "bitcoin", network: "Bitcoin", n: output.bitcoin.nakamoto_infra, color: "#e0913a", unit: "nodes" },
-  { id: "tor", network: "Tor", n: output.tor.nakamoto_infra, color: "#7196e6", unit: "relays" },
+  { id: "bitcoin", network: "Bitcoin", n: output.bitcoin.nakamoto_infra, color: "#d9862f", unit: "nodes" },
+  { id: "tor", network: "Tor", n: output.tor.nakamoto_infra, color: "#5b8ce6", unit: "relays" },
   ...(output.lightning
-    ? [{ id: "lightning", network: "Lightning", n: output.lightning.nakamoto_capacity, color: "#ece9e1", unit: "channel capacity" }]
+    ? [{ id: "lightning", network: "Lightning", n: output.lightning.nakamoto_capacity, color: "#d8729f", unit: "channel capacity" }]
     : []),
-  ...(output.nostr ? [{ id: "nostr", network: "Nostr", n: output.nostr.nakamoto_infra, color: "#ece9e1", unit: "relays" }] : []),
+  ...(output.nostr ? [{ id: "nostr", network: "Nostr", n: output.nostr.nakamoto_infra, color: "#2a9a7c", unit: "relays" }] : []),
 ];
 for (const b of badgeSets) {
   const what = b.unit === "channel capacity" ? "of the channel capacity" : `of the ${b.unit}`;

@@ -14,7 +14,7 @@
   font-weight: 600;
   font-size: 56px;
   line-height: 1;
-  color: var(--shared);
+  color: var(--net, var(--shared));
 }
 .lt-figures p {
   font-size: 14px;
@@ -67,8 +67,8 @@
   display: block;
   height: 100%;
   border-radius: 3px;
-  background: var(--shared);
-  opacity: 0.8;
+  background: var(--net, var(--shared));
+  opacity: 0.85;
 }
 .lt-also {
   white-space: nowrap;

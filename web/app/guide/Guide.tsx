@@ -6,8 +6,8 @@ import { Wordmark } from "../Logo";
 
 type Lang = "en" | "de";
 
-const ORANGE = "#e0913a";
-const CYAN = "#7196e6";
+const ORANGE = "#d9862f";
+const CYAN = "#5b8ce6";
 const MUTED = "#8d929a";
 const RED = "#e06a5c";
 

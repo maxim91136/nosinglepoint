@@ -104,8 +104,8 @@ function ShareChart({ h, narrow = false }: { h: Host; narrow?: boolean }) {
             </text>
           </g>
         ))}
-        <path d={path("tor")} fill="none" stroke="#7196e6" strokeWidth={2} strokeLinejoin="round" />
-        <path d={path("bitcoin")} fill="none" stroke="#e0913a" strokeWidth={2} strokeLinejoin="round" />
+        <path d={path("tor")} fill="none" stroke="#5b8ce6" strokeWidth={2} strokeLinejoin="round" />
+        <path d={path("bitcoin")} fill="none" stroke="#d9862f" strokeWidth={2} strokeLinejoin="round" />
         {lb && (
           <text x={x(lb.i) + 8} y={yb + 4} fontSize="12" fill="#ecebe6">
             Bitcoin {fmtShare(lb.v)}
