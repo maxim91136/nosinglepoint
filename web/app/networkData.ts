@@ -108,6 +108,7 @@ export interface NetworkEvent {
   kind: string;
   tone: "better" | "worse" | "neutral";
   title: string;
+  titleDe?: string;
 }
 
 export interface CountrySide {

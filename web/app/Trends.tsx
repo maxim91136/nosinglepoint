@@ -8,14 +8,15 @@ import { useMemo, useState, type PointerEvent } from "react";
 import { COLOR_BITCOIN, COLOR_LIGHTNING, COLOR_NOSTR, COLOR_TOR } from "./colors";
 import type { HistoryDay, HistoryPoint, Side } from "./networkData";
 import Fold from "./Fold";
+import { fmtInt, fmtShortDate, useLang, type Lang } from "./lang";
 import "./trends.css";
 
 type MetricKey = "count" | "nn" | "ni" | "hhi" | "nc";
 
 interface Metric {
   key: MetricKey;
-  label: (side: TrendSide) => string;
-  hint: string;
+  label: (side: TrendSide, de: boolean) => string;
+  hint: { en: string; de: string };
   /** +1: higher means more decentralized, -1: lower does, 0: neither. */
   better: 1 | -1 | 0;
   /** Day values that are carried over (stale) say nothing new; skip them. */
@@ -25,46 +26,52 @@ interface Metric {
 const METRICS: Metric[] = [
   {
     key: "ni",
-    label: () => "Nakamoto, hosting",
-    hint: "Fewest hosting providers holding more than half",
+    label: (_side, de) => (de ? "Nakamoto, Hosting" : "Nakamoto, hosting"),
+    hint: { en: "Fewest hosting providers holding more than half", de: "Wie wenige Hoster mehr als die Hälfte halten" },
     better: 1,
     skipStale: true,
   },
   {
     key: "hhi",
-    label: () => "HHI, hosting",
-    hint: "Concentration index, 0 = spread out, 10,000 = one provider",
+    label: (_side, de) => (de ? "HHI, Hosting" : "HHI, hosting"),
+    hint: { en: "Concentration index, 0 = spread out, 10,000 = one provider", de: "Konzentrationsindex, 0 = breit verteilt, 10.000 = ein Hoster" },
     better: -1,
     skipStale: true,
   },
   {
     key: "nn",
-    label: (side) => (side === "bitcoin" ? "Nakamoto, mining pools" : "Nakamoto, relay families"),
-    hint: "Fewest entities holding more than half of the network itself",
+    label: (side, de) =>
+      side === "bitcoin" ? (de ? "Nakamoto, Mining-Pools" : "Nakamoto, mining pools") : de ? "Nakamoto, Relay-Familien" : "Nakamoto, relay families",
+    hint: { en: "Fewest entities holding more than half of the network itself", de: "Wie wenige Akteure mehr als die Hälfte des Netzes selbst halten" },
     better: 1,
     skipStale: false,
   },
   {
     key: "nc",
-    label: (side) => (side === "lightning" ? "Nakamoto, channel capacity" : "Nakamoto, countries"),
-    hint: "Fewest countries holding more than half",
+    label: (side, de) =>
+      side === "lightning" ? (de ? "Nakamoto, Kanal-Kapazität" : "Nakamoto, channel capacity") : de ? "Nakamoto, Länder" : "Nakamoto, countries",
+    hint: { en: "Fewest countries holding more than half", de: "Wie wenige Länder mehr als die Hälfte halten" },
     better: 1,
     skipStale: true,
   },
   {
     key: "count",
-    label: (side) =>
-      side === "bitcoin" ? "Reachable nodes" : side === "tor" || side === "nostr" ? "Relays" : "Nodes with a visible host",
-    hint: "How many were counted that day",
+    label: (side, de) =>
+      side === "bitcoin"
+        ? de ? "Erreichbare Knoten" : "Reachable nodes"
+        : side === "tor" || side === "nostr"
+          ? "Relays"
+          : de ? "Knoten mit sichtbarem Hoster" : "Nodes with a visible host",
+    hint: { en: "How many were counted that day", de: "Wie viele an dem Tag gezählt wurden" },
     better: 0,
     skipStale: true,
   },
 ];
 
 const RANGES = [
-  { days: 30, label: "30 days" },
-  { days: 90, label: "90 days" },
-  { days: 0, label: "All" },
+  { days: 30, en: "30 days", de: "30 Tage" },
+  { days: 90, en: "90 days", de: "90 Tage" },
+  { days: 0, en: "All", de: "Alles" },
 ] as const;
 
 type TrendSide = Side | "lightning" | "nostr";
@@ -95,15 +102,6 @@ function series(history: HistoryDay[], side: TrendSide, metric: Metric): Point[]
   return out;
 }
 
-function fmt(n: number): string {
-  return n.toLocaleString("en-US", { maximumFractionDigits: 0 });
-}
-
-function shortDate(iso: string): string {
-  const d = new Date(iso + "T00:00:00Z");
-  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
-}
-
 /** Value on or before `days` days before the last point, or null if history is too short. */
 function valueDaysAgo(points: Point[], days: number): number | null {
   if (points.length === 0) return null;
@@ -116,21 +114,24 @@ function valueDaysAgo(points: Point[], days: number): number | null {
   return null;
 }
 
-function Delta({ now, then, days, better }: { now: number; then: number | null; days: number; better: Metric["better"] }) {
+function Delta({ now, then, days, better, lang }: { now: number; then: number | null; days: number; better: Metric["better"]; lang: Lang }) {
+  const de = lang === "de";
+  const fmt = (n: number) => fmtInt(n, lang);
   if (then === null) return null;
   const diff = now - then;
   let tone = "flat";
-  let word = "no change";
+  let word = de ? "keine Änderung" : "no change";
   if (diff !== 0) {
     const sign = diff > 0 ? "+" : "−";
     word = `${sign}${fmt(Math.abs(diff))}`;
     if (better !== 0) tone = Math.sign(diff) === better ? "up" : "down";
   }
   const arrow = diff > 0 ? "▲" : diff < 0 ? "▼" : "";
-  const meaning = tone === "up" ? ", more spread out" : tone === "down" ? ", more concentrated" : "";
+  const meaning =
+    tone === "up" ? (de ? ", breiter verteilt" : ", more spread out") : tone === "down" ? (de ? ", stärker gebündelt" : ", more concentrated") : "";
   return (
-    <span className={`trend-delta trend-delta-${tone}`} title={`Change over ${days} days${meaning}`}>
-      <span aria-hidden="true">{arrow}</span> {word} <span className="trend-delta-days">{days}d</span>
+    <span className={`trend-delta trend-delta-${tone}`} title={de ? `Änderung über ${days} Tage${meaning}` : `Change over ${days} days${meaning}`}>
+      <span aria-hidden="true">{arrow}</span> {word} <span className="trend-delta-days">{days}{de ? "T" : "d"}</span>
       <span className="sr-only">{meaning}</span>
     </span>
   );
@@ -140,7 +141,10 @@ const W = 300;
 const H = 64;
 const PAD_Y = 6;
 
-function Sparkline({ points, color, label }: { points: Point[]; color: string; label: string }) {
+function Sparkline({ points, color, label, lang }: { points: Point[]; color: string; label: string; lang: Lang }) {
+  const de = lang === "de";
+  const fmt = (n: number) => fmtInt(n, lang);
+  const shortDate = (iso: string) => fmtShortDate(iso, lang);
   const [hover, setHover] = useState<number | null>(null);
 
   const geom = useMemo(() => {
@@ -157,7 +161,7 @@ function Sparkline({ points, color, label }: { points: Point[]; color: string; l
     return { x, y, d, min: Math.min(...values), max: Math.max(...values) };
   }, [points]);
 
-  if (points.length < 2) return <div className="trend-empty">Not enough history yet</div>;
+  if (points.length < 2) return <div className="trend-empty">{de ? "Noch zu wenig Verlauf" : "Not enough history yet"}</div>;
 
   const onMove = (e: PointerEvent<SVGSVGElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -176,7 +180,7 @@ function Sparkline({ points, color, label }: { points: Point[]; color: string; l
         viewBox={`0 0 ${W} ${H}`}
         preserveAspectRatio="none"
         role="img"
-        aria-label={`${label}: from ${fmt(points[0]!.value)} on ${shortDate(points[0]!.date)} to ${fmt(points[last]!.value)} on ${shortDate(points[last]!.date)}, range ${fmt(geom.min)} to ${fmt(geom.max)}`}
+        aria-label={de ? `${label}: von ${fmt(points[0]!.value)} am ${shortDate(points[0]!.date)} auf ${fmt(points[last]!.value)} am ${shortDate(points[last]!.date)}, Spanne ${fmt(geom.min)} bis ${fmt(geom.max)}` : `${label}: from ${fmt(points[0]!.value)} on ${shortDate(points[0]!.date)} to ${fmt(points[last]!.value)} on ${shortDate(points[last]!.date)}, range ${fmt(geom.min)} to ${fmt(geom.max)}`}
         onPointerMove={onMove}
         onPointerLeave={() => setHover(null)}
       >
@@ -204,7 +208,7 @@ function Sparkline({ points, color, label }: { points: Point[]; color: string; l
       <div className="trend-axis">
         <span>{shortDate(points[0]!.date)}</span>
         <span>
-          range {fmt(geom.min)}–{fmt(geom.max)}
+          {de ? "Spanne" : "range"} {fmt(geom.min)}–{fmt(geom.max)}
         </span>
         <span>{shortDate(points[last]!.date)}</span>
       </div>
@@ -213,6 +217,10 @@ function Sparkline({ points, color, label }: { points: Point[]; color: string; l
 }
 
 export default function Trends({ history }: { history: HistoryDay[] }) {
+  const lang = useLang();
+  const de = lang === "de";
+  const fmt = (n: number) => fmtInt(n, lang);
+  const shortDate = (iso: string) => fmtShortDate(iso, lang);
   const [range, setRange] = useState<number>(90);
   const [net, setNet] = useState<TrendSide>("bitcoin");
 
@@ -229,26 +237,27 @@ export default function Trends({ history }: { history: HistoryDay[] }) {
   );
 
   return (
-    <Fold id="trends" className="trends" title="Over time" summary={`${history.length} days of history`}>
+    <Fold id="trends" className="trends" title={de ? "Verlauf" : "Over time"} summary={de ? `${history.length} Tage Verlauf` : `${history.length} days of history`}>
       <div className="wrap section-grid">
         <div className="rail">
           <div className="rail-sticky">
-            <h2 id="trends-title">Over time</h2>
+            <h2 id="trends-title">{de ? "Verlauf" : "Over time"}</h2>
             <p>
-              {history.length} daily snapshots since {shortDate(history[0]!.date)}. Green means a network got more
-              spread out, red more concentrated.
+              {de
+                ? `${history.length} Tagesstände seit ${shortDate(history[0]!.date).replace(/\.$/, "")}. Grün heißt: ein Netz ist breiter verteilt, rot: stärker gebündelt.`
+                : `${history.length} daily snapshots since ${shortDate(history[0]!.date)}. Green means a network got more spread out, red more concentrated.`}
             </p>
-            <div className="seg trends-net" role="group" aria-label="Network">
+            <div className="seg trends-net" role="group" aria-label={de ? "Netz" : "Network"}>
               {shownSides.map(({ side, name }) => (
                 <button key={side} type="button" aria-pressed={net === side} onClick={() => setNet(side)}>
                   {name}
                 </button>
               ))}
             </div>
-            <div className="seg" role="group" aria-label="Time range">
+            <div className="seg" role="group" aria-label={de ? "Zeitraum" : "Time range"}>
               {RANGES.map((r) => (
-                <button key={r.label} type="button" aria-pressed={range === r.days} onClick={() => setRange(r.days)}>
-                  {r.label}
+                <button key={r.en} type="button" aria-pressed={range === r.days} onClick={() => setRange(r.days)}>
+                  {de ? r.de : r.en}
                 </button>
               ))}
             </div>
@@ -269,18 +278,18 @@ export default function Trends({ history }: { history: HistoryDay[] }) {
                 const now = all[all.length - 1]!.value;
                 return (
                   <div key={m.key} className="trend-card">
-                    <div className="trend-label" title={m.hint}>
-                      {m.label(side)}
+                    <div className="trend-label" title={de ? m.hint.de : m.hint.en}>
+                      {m.label(side, de)}
                     </div>
                     <div className="trend-top">
                     <div className="trend-value num">{fmt(now)}</div>
                     <div className="trend-deltas">
-                      <Delta now={now} then={valueDaysAgo(all, 7)} days={7} better={m.better} />
-                      <Delta now={now} then={valueDaysAgo(all, 30)} days={30} better={m.better} />
+                      <Delta now={now} then={valueDaysAgo(all, 7)} days={7} better={m.better} lang={lang} />
+                      <Delta now={now} then={valueDaysAgo(all, 30)} days={30} better={m.better} lang={lang} />
                     </div>
                     </div>
-                    <Sparkline points={pts} color={color} label={`${name}, ${m.label(side)}`} />
-                    <div className="trend-hint">{m.hint}</div>
+                    <Sparkline points={pts} color={color} label={`${name}, ${m.label(side, de)}`} lang={lang} />
+                    <div className="trend-hint">{de ? m.hint.de : m.hint.en}</div>
                   </div>
                 );
               })}

@@ -3,28 +3,8 @@
 
 import type { NetworkData, NetworkNode, Side } from "./networkData";
 import Fold from "./Fold";
+import { fmtDec, fmtInt, fmtLongDate, useLang, type Lang } from "./lang";
 import "./scores.css";
-
-function fmt(n: number): string {
-  return n.toLocaleString("en-US", { maximumFractionDigits: 0 });
-}
-
-function fmtAvg(n: number): string {
-  return n.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-}
-
-function fmtPct(n: number): string {
-  return `${n.toLocaleString("en-US", { maximumFractionDigits: 1 })}%`;
-}
-
-function longDate(iso: string): string {
-  return new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
 
 /** Readable host name: curated name, registered AS name, category, then the bare ASN. */
 function hostLabel(node: NetworkNode): string {
@@ -71,7 +51,8 @@ interface Metric {
   torAvg: number;
 }
 
-function MetricRow({ m, showAvg }: { m: Metric; showAvg: boolean }) {
+function MetricRow({ m, showAvg, lang }: { m: Metric; showAvg: boolean; lang: Lang }) {
+  const fmt = (n: number) => fmtInt(n, lang);
   return (
     <div className="score-row">
       <div className="score-label">
@@ -91,7 +72,7 @@ function MetricRow({ m, showAvg }: { m: Metric; showAvg: boolean }) {
             {name}
           </span>
           <span className="score-big num">{fmt(v)}</span>
-          {showAvg && <span className="score-avg num">7-day average {fmtAvg(avg)}</span>}
+          {showAvg && <span className="score-avg num">{lang === "de" ? "7-Tage-Schnitt" : "7-day average"} {fmtDec(avg, lang, 1, 1)}</span>}
         </div>
       ))}
     </div>
@@ -99,14 +80,19 @@ function MetricRow({ m, showAvg }: { m: Metric; showAvg: boolean }) {
 }
 
 export default function ScoreTable({ data }: { data: NetworkData }) {
+  const lang = useLang();
+  const de = lang === "de";
+  const fmt = (n: number) => fmtInt(n, lang);
+  const fmtPct = (n: number) => `${fmtDec(n, lang, 1)}${de ? "\u00a0%" : "%"}`;
+  const longDate = (iso: string) => fmtLongDate(iso, lang);
   const showAvg = data.rollingAverage.window_days > 1;
   const ra = data.rollingAverage;
 
   const network: Metric[] = [
     {
-      name: "Nakamoto coefficient, network",
-      what: "Fewest mining pools (Bitcoin) or relay families (Tor) that together hold more than half.",
-      direction: "Higher is more spread out.",
+      name: de ? "Nakamoto-Koeffizient, Netz" : "Nakamoto coefficient, network",
+      what: de ? "Wie wenige Mining-Pools (Bitcoin) oder Relay-Familien (Tor) zusammen mehr als die Hälfte halten." : "Fewest mining pools (Bitcoin) or relay families (Tor) that together hold more than half.",
+      direction: de ? "Höher heißt breiter verteilt." : "Higher is more spread out.",
       btc: data.bitcoin.nakamoto_network,
       btcAvg: ra.bitcoin.avg_nakamoto_network,
       tor: data.tor.nakamoto_network,
@@ -115,18 +101,18 @@ export default function ScoreTable({ data }: { data: NetworkData }) {
   ];
   const hosting: Metric[] = [
     {
-      name: "Nakamoto coefficient, hosting",
-      what: "Fewest hosting providers that together run more than half of the nodes or relays.",
-      direction: "Higher is more spread out.",
+      name: de ? "Nakamoto-Koeffizient, Hosting" : "Nakamoto coefficient, hosting",
+      what: de ? "Wie wenige Hoster zusammen mehr als die Hälfte der Knoten oder Relays betreiben." : "Fewest hosting providers that together run more than half of the nodes or relays.",
+      direction: de ? "Höher heißt breiter verteilt." : "Higher is more spread out.",
       btc: data.bitcoin.nakamoto_infra,
       btcAvg: ra.bitcoin.avg_nakamoto_infra,
       tor: data.tor.nakamoto_infra,
       torAvg: ra.tor.avg_nakamoto_infra,
     },
     {
-      name: "Concentration (HHI), hosting",
-      what: "How concentrated hosting is across all providers, from 0 to 10,000 (one provider).",
-      direction: "Lower is more spread out.",
+      name: de ? "Konzentration (HHI), Hosting" : "Concentration (HHI), hosting",
+      what: de ? "Wie stark sich das Hosting bei einzelnen Hostern bündelt, von 0 bis 10.000 (ein einziger Hoster)." : "How concentrated hosting is across all providers, from 0 to 10,000 (one provider).",
+      direction: de ? "Niedriger heißt breiter verteilt." : "Lower is more spread out.",
       btc: data.bitcoin.hhi_infra,
       btcAvg: ra.bitcoin.avg_hhi_infra,
       tor: data.tor.hhi_infra,
@@ -139,42 +125,44 @@ export default function ScoreTable({ data }: { data: NetworkData }) {
   const shared = data.connections[0] ? data.nodes.find((n) => n.asn === data.connections[0]!.asn) : undefined;
 
   return (
-    <Fold id="scores" title="Today’s scores" summary={`Bitcoin ${data.bitcoin.nakamoto_infra}, Tor ${data.tor.nakamoto_infra}: providers that hold half`}>
+    <Fold id="scores" title={de ? "Die Werte von heute" : "Today’s scores"} summary={de ? `Bitcoin ${data.bitcoin.nakamoto_infra}, Tor ${data.tor.nakamoto_infra}: Hoster für die Hälfte` : `Bitcoin ${data.bitcoin.nakamoto_infra}, Tor ${data.tor.nakamoto_infra}: providers that hold half`}>
       <div className="wrap section-grid">
         <div className="rail">
           <div className="rail-sticky">
-            <h2 id="scores-title">Today’s scores</h2>
+            <h2 id="scores-title">{de ? "Die Werte von heute" : "Today’s scores"}</h2>
             <p>
-              Snapshot of {longDate(data.snapshot_date)}. Two levels: who controls each protocol, and which companies
-              host the computers it runs on.
+              {de
+                ? `Stand vom ${longDate(data.snapshot_date)}. Zwei Ebenen: wer das Protokoll kontrolliert und bei welchen Firmen die Rechner laufen.`
+                : `Snapshot of ${longDate(data.snapshot_date)}. Two levels: who controls each protocol, and which companies host the computers it runs on.`}
             </p>
             {data.bitcoin.stale_since && (
               <p className="score-stale">
-                Bitcoin node data could not be fetched today, so the hosting values are carried over from{" "}
-                {longDate(data.bitcoin.stale_since)}. The mining score is current.
+                {de
+                  ? `Die Bitcoin-Knotendaten ließen sich heute nicht abrufen. Die Hosting-Werte stammen daher vom ${longDate(data.bitcoin.stale_since)}. Der Mining-Wert ist aktuell.`
+                  : `Bitcoin node data could not be fetched today, so the hosting values are carried over from ${longDate(data.bitcoin.stale_since)}. The mining score is current.`}
               </p>
             )}
           </div>
         </div>
 
         <div className="stage">
-          <h3 className="score-group">Who controls the protocol</h3>
+          <h3 className="score-group">{de ? "Wer das Protokoll kontrolliert" : "Who controls the protocol"}</h3>
           {network.map((m) => (
-            <MetricRow key={m.name} m={m} showAvg={showAvg} />
+            <MetricRow key={m.name} m={m} showAvg={showAvg} lang={lang} />
           ))}
-          <h3 className="score-group">Who hosts the computers</h3>
+          <h3 className="score-group">{de ? "Wer die Rechner hostet" : "Who hosts the computers"}</h3>
           {hosting.map((m) => (
-            <MetricRow key={m.name} m={m} showAvg={showAvg} />
+            <MetricRow key={m.name} m={m} showAvg={showAvg} lang={lang} />
           ))}
 
           <details className="score-more">
-            <summary className="btn">More figures: counts, largest hosts, countries</summary>
+            <summary className="btn">{de ? "Weitere Zahlen: Anzahl, größte Hoster, Länder" : "More figures: counts, largest hosts, countries"}</summary>
           <table className="score-facts">
-            <caption className="sr-only">Supporting facts</caption>
+            <caption className="sr-only">{de ? "Weitere Kennzahlen" : "Supporting facts"}</caption>
             <thead>
               <tr>
                 <th scope="col">
-                  <span className="sr-only">Fact</span>
+                  <span className="sr-only">{de ? "Kennzahl" : "Fact"}</span>
                 </th>
                 <th scope="col">
                   <span className="dot dot-btc" /> Bitcoin
@@ -186,17 +174,17 @@ export default function ScoreTable({ data }: { data: NetworkData }) {
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Counted today</th>
+                <th scope="row">{de ? "Heute gezählt" : "Counted today"}</th>
                 <td className="num">
-                  {fmt(data.bitcoin.node_count)} nodes
+                  {fmt(data.bitcoin.node_count)} {de ? "Knoten" : "nodes"}
                   {data.bitcoin.resolved_count !== undefined && (
-                    <span className="fact-sub">{fmt(data.bitcoin.resolved_count)} with a visible host</span>
+                    <span className="fact-sub">{fmt(data.bitcoin.resolved_count)} {de ? "mit sichtbarem Hoster" : "with a visible host"}</span>
                   )}
                 </td>
-                <td className="num">{fmt(data.tor.relay_count)} relays</td>
+                <td className="num">{fmt(data.tor.relay_count)} Relays</td>
               </tr>
               <tr>
-                <th scope="row">Largest host</th>
+                <th scope="row">{de ? "Größter Hoster" : "Largest host"}</th>
                 <td>
                   {btcTop && <HostLink data={data} asn={btcTop.asn} name={btcTop.name} />}
                   <span className="fact-sub num">{btcTop && fmtPct(btcTop.share)}</span>
@@ -207,12 +195,12 @@ export default function ScoreTable({ data }: { data: NetworkData }) {
                 </td>
               </tr>
               <tr>
-                <th scope="row">Hosting providers</th>
+                <th scope="row">{de ? "Hoster" : "Hosting providers"}</th>
                 <td className="num">{fmt(distinct(data.nodes, "bitcoin", "asn"))}</td>
                 <td className="num">{fmt(distinct(data.nodes, "tor", "asn"))}</td>
               </tr>
               <tr>
-                <th scope="row">Countries</th>
+                <th scope="row">{de ? "Länder" : "Countries"}</th>
                 <td className="num">{fmt(distinct(data.nodes, "bitcoin", "country"))}</td>
                 <td className="num">{fmt(distinct(data.nodes, "tor", "country"))}</td>
               </tr>
@@ -224,17 +212,20 @@ export default function ScoreTable({ data }: { data: NetworkData }) {
             <p className="score-shared">
               <span className="legend-line" aria-hidden="true" />
               <span>
-                The provider that matters most to both networks together is <strong><HostLink data={data} asn={shared.asn} name={hostLabel(shared)} /></strong>, with{" "}
-                {fmt(shared.bitcoinCount)} Bitcoin nodes and {fmt(shared.torCount)} Tor relays.
+                {de ? "Der Hoster, der beiden Netzen zusammen am wichtigsten ist, ist " : "The provider that matters most to both networks together is "}
+                <strong><HostLink data={data} asn={shared.asn} name={hostLabel(shared)} /></strong>
+                {de
+                  ? ` mit ${fmt(shared.bitcoinCount)} Bitcoin-Knoten und ${fmt(shared.torCount)} Tor-Relays.`
+                  : `, with ${fmt(shared.bitcoinCount)} Bitcoin nodes and ${fmt(shared.torCount)} Tor relays.`}
               </span>
             </p>
           )}
 
           <p className="score-sources">
-            Sources: <a href="https://bitnodes.io">bitnodes.io</a> (Bitcoin nodes),{" "}
-            <a href="https://mempool.space">mempool.space</a> (mining pools),{" "}
-            <a href="https://metrics.torproject.org">Tor Project Onionoo</a> (relays),{" "}
-            <a href="https://www.team-cymru.com/ip-asn-mapping">Team Cymru</a> (IP to ASN).
+            {de ? "Quellen" : "Sources"}: <a href="https://bitnodes.io">bitnodes.io</a> ({de ? "Bitcoin-Knoten" : "Bitcoin nodes"}),{" "}
+            <a href="https://mempool.space">mempool.space</a> ({de ? "Mining-Pools" : "mining pools"}),{" "}
+            <a href="https://metrics.torproject.org">Tor Project Onionoo</a> (Relays),{" "}
+            <a href="https://www.team-cymru.com/ip-asn-mapping">Team Cymru</a> ({de ? "IP zu ASN" : "IP to ASN"}).
           </p>
         </div>
       </div>

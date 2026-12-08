@@ -12,18 +12,12 @@ import { COLOR_BITCOIN, COLOR_TOR } from "./colors";
 const DEFAULT_OFF = "AS24940";
 import type { NetworkData, NetworkNode, Side } from "./networkData";
 import Fold from "./Fold";
+import { fmtDec, fmtInt, useLang, type Lang } from "./lang";
 import "./whatif.css";
 
 const CHOICES = 12;
 const HASH_KEY = "whatif=";
 
-function fmt(n: number): string {
-  return n.toLocaleString("en-US", { maximumFractionDigits: 0 });
-}
-
-function pct(n: number): string {
-  return `${n.toLocaleString("en-US", { maximumFractionDigits: n < 10 ? 1 : 0 })}%`;
-}
 
 export function hostName(n: NetworkNode): string {
   return n.providerName ?? n.asName ?? (n.category !== "Unknown" ? n.category : n.asn);
@@ -115,7 +109,9 @@ function Result({
   unit,
   o,
   note,
+  lang,
 }: {
+  lang: Lang;
   name: string;
   color: string;
   unit: string;
@@ -123,6 +119,9 @@ function Result({
   note?: string;
 }) {
   const nothing = o.lost === 0;
+  const de = lang === "de";
+  const fmt = (n: number) => fmtInt(n, lang);
+  const pct = (n: number) => `${fmtDec(n, lang, n < 10 ? 1 : 0)}${de ? "\u00a0%" : "%"}`;
   return (
     <div className="whatif-result">
       <div className="whatif-result-head">
@@ -132,37 +131,39 @@ function Result({
       <div className="whatif-big">
         {nothing ? "0%" : `−${pct(o.lostShare)}`}
         <span>
-          of {unit} {nothing ? "lost" : `gone (${fmt(o.lost)} of ${fmt(o.total)})`}
+          {de
+            ? `der ${unit} ${nothing ? "verloren" : `weg (${fmt(o.lost)} von ${fmt(o.total)})`}`
+            : `of ${unit} ${nothing ? "lost" : `gone (${fmt(o.lost)} of ${fmt(o.total)})`}`}
         </span>
       </div>
       <div
         className="whatif-bar"
         role="img"
-        aria-label={`${pct(100 - o.lostShare)} of ${unit} left`}
+        aria-label={de ? `${pct(100 - o.lostShare)} der ${unit} übrig` : `${pct(100 - o.lostShare)} of ${unit} left`}
       >
         <span style={{ width: `${100 - o.lostShare}%`, background: color }} />
         <i style={{ left: "50%" }} aria-hidden="true" />
       </div>
       <dl className="whatif-facts">
         <div>
-          <dt>Providers to take out half</dt>
+          <dt>{de ? "Hoster, um die Hälfte auszuschalten" : "Providers to take out half"}</dt>
           <dd>
             {nothing ? (
               fmt(o.moreToHalf)
             ) : o.lostShare > 50 ? (
-              <strong>already more than half</strong>
+              <strong>{de ? "schon mehr als die Hälfte" : "already more than half"}</strong>
             ) : (
               <>
-                {fmt(o.moreToHalf)} more <span>(was {fmt(o.nakamotoBefore)})</span>
+                {fmt(o.moreToHalf)} {de ? "weitere" : "more"} <span>({de ? "vorher" : "was"} {fmt(o.nakamotoBefore)})</span>
               </>
             )}
           </dd>
         </div>
         <div>
-          <dt>Concentration (HHI) of the rest</dt>
+          <dt>{de ? "Konzentration (HHI) des Rests" : "Concentration (HHI) of the rest"}</dt>
           <dd>
             {fmt(o.hhiAfter)}
-            {!nothing && <span> (was {fmt(o.hhiBefore)})</span>}
+            {!nothing && <span> ({de ? "vorher" : "was"} {fmt(o.hhiBefore)})</span>}
           </dd>
         </div>
       </dl>
@@ -172,6 +173,10 @@ function Result({
 }
 
 export default function WhatIf({ data }: { data: NetworkData }) {
+  const lang = useLang();
+  const de = lang === "de";
+  const fmt = (n: number) => fmtInt(n, lang);
+  const pct = (n: number) => `${fmtDec(n, lang, n < 10 ? 1 : 0)}${de ? "\u00a0%" : "%"}`;
   // A shared link may name a provider outside the top list (e.g. from a provider page): add it as an extra button.
   const [extra, setExtra] = useState<string[]>([]);
   const choices = useMemo(() => {
@@ -237,30 +242,31 @@ export default function WhatIf({ data }: { data: NetworkData }) {
   };
 
   return (
-    <Fold id="whatif" className="whatif" title="What if a provider goes down?" summary={off.size > 0 ? `${off.size} off: Bitcoin −${pct(btc.lostShare)}, Tor −${pct(tor.lostShare)}` : "Switch providers off"}>
+    <Fold id="whatif" className="whatif" title={de ? "Was, wenn ein Hoster ausfällt?" : "What if a provider goes down?"} summary={off.size > 0 ? (de ? `${off.size} aus: Bitcoin −${pct(btc.lostShare)}, Tor −${pct(tor.lostShare)}` : `${off.size} off: Bitcoin −${pct(btc.lostShare)}, Tor −${pct(tor.lostShare)}`) : de ? "Hoster ausschalten" : "Switch providers off"}>
       <div className="wrap section-grid">
         <div className="rail">
           <div className="rail-sticky">
-            <h2 id="whatif-title">What if a provider goes down?</h2>
+            <h2 id="whatif-title">{de ? "Was, wenn ein Hoster ausfällt?" : "What if a provider goes down?"}</h2>
             <p>
-              An outage, a court order or a change of terms can take a whole provider offline. Switch providers off and
-              see what Bitcoin and Tor lose at the same time.
+              {de
+                ? "Ein Ausfall, ein Gerichtsbeschluss oder geänderte Nutzungsbedingungen können einen ganzen Hoster vom Netz nehmen. Schalte Hoster aus und sieh, was Bitcoin und Tor gleichzeitig verlieren."
+                : "An outage, a court order or a change of terms can take a whole provider offline. Switch providers off and see what Bitcoin and Tor lose at the same time."}
             </p>
             <p className="whatif-model">
-              Simple model: everything at a provider goes down with it, nothing moves elsewhere.
+              {de ? "Einfaches Modell: Alles bei einem Hoster fällt mit ihm aus, nichts zieht anderswohin um." : "Simple model: everything at a provider goes down with it, nothing moves elsewhere."}
             </p>
             <p>
-              <a href="/hosts">Profiles of the 40 most important providers</a>
+              <a href="/hosts">{de ? "Profile der 40 wichtigsten Hoster" : "Profiles of the 40 most important providers"}</a>
             </p>
             <div className="whatif-actions">
               <button type="button" className="btn" onClick={() => update(new Set(choices.slice(0, 3).map((c) => c.asn)))}>
-                Top 3
+                {de ? "Top 3" : "Top 3"}
               </button>
               <button type="button" className="btn" onClick={() => update(new Set())} disabled={off.size === 0}>
-                Reset
+                {de ? "Zurücksetzen" : "Reset"}
               </button>
               <button type="button" className="btn" onClick={share} disabled={off.size === 0}>
-                {copied ? "Link copied" : "Copy link"}
+                {copied ? (de ? "Link kopiert" : "Link copied") : de ? "Link kopieren" : "Copy link"}
               </button>
             </div>
           </div>
@@ -271,22 +277,26 @@ export default function WhatIf({ data }: { data: NetworkData }) {
             <Result
               name="Bitcoin"
               color={COLOR_BITCOIN}
-              unit="nodes with a visible host"
+              lang={lang}
+              unit={de ? "Knoten mit sichtbarem Hoster" : "nodes with a visible host"}
               o={btc}
               note={
                 unresolved > 0
-                  ? `${fmt(unresolved)} more Bitcoin nodes are only reachable over Tor, I2P or CJDNS and have no visible host.`
+                  ? de
+                    ? `${fmt(unresolved)} weitere Bitcoin-Knoten sind nur über Tor, I2P oder CJDNS erreichbar und haben keinen sichtbaren Hoster.`
+                    : `${fmt(unresolved)} more Bitcoin nodes are only reachable over Tor, I2P or CJDNS and have no visible host.`
                   : undefined
               }
             />
-            <Result name="Tor" color={COLOR_TOR} unit="relays" o={tor} />
+            <Result name="Tor" color={COLOR_TOR} unit="Relays" o={tor} lang={lang} />
           </div>
 
           <p className="whatif-pick">
-            {off.size === 0 ? "Pick providers to switch off." : `${off.size} switched off. Click to switch back on.`} The{" "}
-            {CHOICES} providers that matter most to both networks together:
+            {de
+              ? `${off.size === 0 ? "Wähle Hoster zum Ausschalten." : `${off.size} ausgeschaltet. Zum Wiedereinschalten anklicken.`} Die ${CHOICES} Hoster, die beiden Netzen zusammen am wichtigsten sind:`
+              : `${off.size === 0 ? "Pick providers to switch off." : `${off.size} switched off. Click to switch back on.`} The ${CHOICES} providers that matter most to both networks together:`}
           </p>
-          <div className="whatif-chips" role="group" aria-label="Hosting providers">
+          <div className="whatif-chips" role="group" aria-label={de ? "Hoster" : "Hosting providers"}>
             {(allChips ? choices : choices.filter((n, i) => i < 6 || off.has(n.asn))).map((n) => {
               const pressed = off.has(n.asn);
               return (
@@ -313,7 +323,7 @@ export default function WhatIf({ data }: { data: NetworkData }) {
           </div>
           {!allChips && (
             <button type="button" className="btn whatif-more" onClick={() => setAllChips(true)}>
-              Show all {choices.length} providers
+              {de ? `Alle ${choices.length} Hoster zeigen` : `Show all ${choices.length} providers`}
             </button>
           )}
         </div>

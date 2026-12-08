@@ -9,7 +9,7 @@ import { createPortal } from "react-dom";
 const SRC = "/video/explainer.mp4";
 const POSTER = "/video/explainer-poster.jpg";
 
-export default function Explainer({ label, short }: { label: string; short: string }) {
+export default function Explainer({ label, short, close }: { label: string; short: string; close: string }) {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -44,7 +44,7 @@ export default function Explainer({ label, short }: { label: string; short: stri
             <div className="explainer-frame" onClick={(e) => e.stopPropagation()}>
               <video src={SRC} poster={POSTER} controls autoPlay muted playsInline />
               <button ref={closeRef} type="button" className="btn explainer-close" onClick={() => setOpen(false)}>
-                Close
+                {close}
               </button>
             </div>
           </div>,

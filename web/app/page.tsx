@@ -13,6 +13,7 @@ import Countries from "./Countries";
 import Lightning from "./Lightning";
 import Nostr from "./Nostr";
 import { Wordmark } from "./Logo";
+import { LangContext, fmtLongDate, type Lang } from "./lang";
 import "./home.css";
 
 const Scene = dynamic(() => import("./Scene"), { ssr: false });
@@ -26,6 +27,7 @@ const COPY = {
     guide: "Read the two-minute guide",
     guideHref: "/guide",
     video: "Watch the 30-second intro",
+    close: "Close",
     videoShort: "30 s intro",
     snapshot: "Latest daily snapshot",
     btcFact: "hosting providers run more than half of the Bitcoin nodes with a visible host",
@@ -41,41 +43,40 @@ const COPY = {
     guide: "Zur Zwei-Minuten-Einführung",
     guideHref: "/guide/de",
     video: "Die Idee in 30 Sekunden (englisch)",
+    close: "Schließen",
     videoShort: "30-s-Video",
     snapshot: "Letzter Tagesstand",
-    btcFact: "Hoster betreiben mehr als die Hälfte der Bitcoin-Knoten mit sichtbarem Hoster",
+    btcFact: "Hoster betreiben mehr als die Hälfte der Bitcoin-Knoten, deren Hoster sich erkennen lässt",
     torFact: "Hoster betreiben mehr als die Hälfte aller Tor-Relays",
     legend:
       "Jeder Punkt ist ein Hoster, so groß wie seine Knoten oder Relays (Lightning: nach Kanal-Kapazität). Linien verbinden die 20 wichtigsten Hoster, die mehrere Netze tragen. Mit den Netz-Knöpfen blendet man eines ein oder aus.",
   },
 } as const;
 
-function longDate(iso: string, lang: "en" | "de"): string {
-  return new Date(iso + "T00:00:00Z").toLocaleDateString(lang === "en" ? "en-GB" : "de-DE", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
-
 export default function Home() {
   const [data, setData] = useState<NetworkData | null>(null);
-  const [lang, setLang] = useState<"en" | "de">("en");
+  const [lang, setLang] = useState<Lang>("en");
   // The language toggle only works with JavaScript, so it appears after hydration.
   const [canToggle, setCanToggle] = useState(false);
   const t = COPY[lang];
 
   useEffect(() => {
     setCanToggle(true);
+    // German browsers start in German. The choice is not stored anywhere.
+    if (navigator.language?.toLowerCase().startsWith("de")) setLang("de");
     fetch("/data/network.json")
       .then((r) => r.json())
       .then(setData)
       .catch(() => setData(null));
   }, []);
 
+  // Keep <html lang> in step so screen readers and hyphenation follow the toggle.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   return (
-    <>
+    <LangContext.Provider value={lang}>
       <header className="topbar">
         <div className="wrap topbar-inner">
           <a href="/" className="topbar-home" aria-label="NoSinglePoint, home">
@@ -88,7 +89,7 @@ export default function Home() {
             <a href={t.guideHref} className="btn btn-quiet topbar-guide">
               {lang === "en" ? "Guide" : "Einführung"}
             </a>
-            <Explainer label={t.video} short={t.videoShort} />
+            <Explainer label={t.video} short={t.videoShort} close={t.close} />
             {canToggle && (
               <button type="button" className="btn btn-quiet" lang={t.toggleLang} onClick={() => setLang(lang === "en" ? "de" : "en")}>
                 {lang === "en" ? "DE" : "EN"}
@@ -106,7 +107,7 @@ export default function Home() {
               <p className="hero-status">
                 <span className="live-dot" aria-hidden="true" />
                 {t.snapshot}
-                {data ? `: ${longDate(data.snapshot_date, lang)}` : ""}
+                {data ? `: ${fmtLongDate(data.snapshot_date, lang)}` : ""}
               </p>
               <h1>{t.headline}</h1>
               <p className="hero-text">{t.text}</p>
@@ -162,6 +163,6 @@ export default function Home() {
         {data?.history && <Trends history={data.history} />}
       </main>
       <RelatedProjects />
-    </>
+    </LangContext.Provider>
   );
 }

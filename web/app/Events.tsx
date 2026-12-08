@@ -7,24 +7,22 @@
 import { useEffect, useState } from "react";
 import type { NetworkEvent } from "./networkData";
 import Fold from "./Fold";
+import { fmtShortDate, useLang } from "./lang";
 import "./events.css";
 
 const SHOW = 6;
 const NEW_DAYS = 7;
 
-function longDate(iso: string): string {
-  return new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
-
-const TONE_LABEL = { better: "more spread out", worse: "more concentrated", neutral: "note" } as const;
+const TONE_LABEL = {
+  en: { better: "more spread out", worse: "more concentrated", neutral: "note" },
+  de: { better: "breiter verteilt", worse: "stärker gebündelt", neutral: "Hinweis" },
+} as const;
 const TONE_MARK = { better: "▲", worse: "▼", neutral: "•" } as const;
 
 export default function Events({ events, today }: { events: NetworkEvent[]; today: string }) {
+  const lang = useLang();
+  const de = lang === "de";
+  const longDate = (iso: string) => fmtShortDate(iso, lang, true);
   const [all, setAll] = useState(false);
   const [show, setShow] = useState(SHOW);
   useEffect(() => {
@@ -38,19 +36,19 @@ export default function Events({ events, today }: { events: NetworkEvent[]; toda
   const newCount = events.filter((e) => e.date > since).length;
 
   return (
-    <Fold id="events" className="events" title="What changed" summary={newCount > 0 ? `${newCount} in the last ${NEW_DAYS} days` : `${events.length} changes, latest ${longDate(events[0]!.date)}`}>
+    <Fold id="events" className="events" title={de ? "Was sich geändert hat" : "What changed"} summary={de ? (newCount > 0 ? `${newCount} in den letzten ${NEW_DAYS} Tagen` : `${events.length} Änderungen, zuletzt ${longDate(events[0]!.date)}`) : newCount > 0 ? `${newCount} in the last ${NEW_DAYS} days` : `${events.length} changes, latest ${longDate(events[0]!.date)}`}>
       <div className="wrap section-grid">
         <div className="rail">
           <div className="rail-sticky">
-            <h2 id="events-title">What changed</h2>
-            <p>Notable shifts found in the daily data, newest first. Small day-to-day wobbles are left out.</p>
+            <h2 id="events-title">{de ? "Was sich geändert hat" : "What changed"}</h2>
+            <p>{de ? "Auffällige Verschiebungen in den Tagesdaten, die neuesten zuerst. Kleine Tagesschwankungen bleiben draußen." : "Notable shifts found in the daily data, newest first. Small day-to-day wobbles are left out."}</p>
             {newCount > 0 && (
               <p className="events-newcount">
-                {newCount} in the last {NEW_DAYS} days
+                {de ? `${newCount} in den letzten ${NEW_DAYS} Tagen` : `${newCount} in the last ${NEW_DAYS} days`}
               </p>
             )}
             <a className="btn" href="/feed.xml" type="application/atom+xml">
-              Follow the feed (Atom)
+              {de ? "Dem Feed folgen (Atom)" : "Follow the feed (Atom)"}
             </a>
           </div>
         </div>
@@ -67,12 +65,12 @@ export default function Events({ events, today }: { events: NetworkEvent[]; toda
                     <time dateTime={e.date}>{longDate(e.date)}</time>
                     {e.tone !== "neutral" && (
                       <span className="events-tone">
-                        <span aria-hidden="true">{TONE_MARK[e.tone]}</span> {TONE_LABEL[e.tone]}
+                        <span aria-hidden="true">{TONE_MARK[e.tone]}</span> {TONE_LABEL[lang][e.tone]}
                       </span>
                     )}
-                    {isNew && <span className="events-new">new</span>}
+                    {isNew && <span className="events-new">{de ? "neu" : "new"}</span>}
                   </div>
-                  <div className="events-title">{e.title}</div>
+                  <div className="events-title">{de ? (e.titleDe ?? e.title) : e.title}</div>
                 </div>
               </li>
             );
@@ -81,7 +79,7 @@ export default function Events({ events, today }: { events: NetworkEvent[]; toda
 
         {events.length > show && (
           <button type="button" className="btn events-more" onClick={() => setAll(!all)} aria-expanded={all}>
-            {all ? "Show fewer" : `Show all ${events.length}`}
+            {all ? (de ? "Weniger zeigen" : "Show fewer") : de ? `Alle ${events.length} zeigen` : `Show all ${events.length}`}
           </button>
         )}
         </div>

@@ -2,6 +2,14 @@
 
 All notable changes to nosinglepoint.com. Versions follow [semantic versioning](https://semver.org); the version shown in the site footer is the one in `package.json`.
 
+## 2.1.1 – 2026-12-08
+
+- **Fix: the DE/EN switch now covers the whole page.** Until now only the top of the page changed language; every section below stayed English. Scores, countries, Lightning, Nostr, what changed (with German event titles), the outage simulator, trends, the 3D map labels and the footer now follow the switch, with German number and date formats. German browsers open the page in German; the choice is not stored anywhere.
+- Fix: the header is fully opaque, so text no longer shows faintly through it while scrolling.
+- New social preview image with all four networks (`video/og.py`).
+
+Full changelog: [v2.1.0...v2.1.1](https://github.com/maxim91136/nosinglepoint/compare/v2.1.0...v2.1.1)
+
 ## 2.1.0 – 2026-12-07
 
 - **3D map with all four networks**: Bitcoin, Tor, Lightning and Nostr as four clusters, each sized by its computers with a visible host (Lightning by channel capacity). Roots join the 20 providers that matter most across several networks; buttons show or hide a network; a provider's panel lists all four networks and links to its page.

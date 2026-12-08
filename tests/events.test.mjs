@@ -62,3 +62,14 @@ test("events: country Nakamoto change is reported", () => {
   assert.equal(ev[0].tone, "worse");
   assert.match(ev[0].title, /2 countries now host/);
 });
+
+test("events: every event carries a German title", () => {
+  const events = detectEvents([
+    day("2026-01-01"),
+    day("2026-01-02", { nn: 2, ni: 40, count: 30000, top: "OVH" }),
+    day("2026-01-03", { stale: true }),
+  ]);
+  assert.ok(events.length >= 3);
+  for (const e of events) assert.ok(e.titleDe && e.titleDe !== e.title, e.kind);
+  assert.match(events.find((e) => e.kind === "nakamoto-network" && e.tone === "worse").titleDe, /Nur noch 2 Pools/);
+});

@@ -3,7 +3,7 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(11, 12, 14, 0.96);
+  background: #0b0c0e;
   border-bottom: 1px solid var(--line);
 }
 .topbar-inner {

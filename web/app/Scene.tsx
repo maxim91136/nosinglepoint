@@ -8,6 +8,7 @@ import { QuadraticBezierCurve3, Vector3, IcosahedronGeometry, CanvasTexture } fr
 import type { Object3D, PerspectiveCamera } from "three";
 import { COLOR_BITCOIN, COLOR_TOR, COLOR_LINK, COLOR_LIGHTNING, COLOR_NOSTR } from "./colors";
 import type { NetworkData, NetworkNode, SceneLink } from "./networkData";
+import { fmtInt, fmtDec, useLang, type Lang } from "./lang";
 
 /** The four networks drawn in the scene, laid out as a 2 x 2 square seen from the front. */
 type Net = "bitcoin" | "tor" | "lightning" | "nostr";
@@ -369,7 +370,9 @@ function CrossLayerLinks({
   );
 }
 
-function ClusterLabel({ net, count, radii }: { net: Net; count: number; radii: ClusterRadii }) {
+const UNIT_DE: Record<Net, string> = { bitcoin: "Knoten", tor: "Relays", lightning: "Knoten", nostr: "Relays" };
+
+function ClusterLabel({ net, count, radii, lang }: { net: Net; count: number; radii: ClusterRadii; lang: Lang }) {
   const [cx, cz] = CENTER[net];
   const meta = NET_META[net];
   return (
@@ -379,7 +382,7 @@ function ClusterLabel({ net, count, radii }: { net: Net; count: number; radii: C
           {meta.name}
         </div>
         <div className="cluster-count">
-          {count.toLocaleString("en-US")} {meta.unit}
+          {fmtInt(count, lang)} {lang === "de" ? UNIT_DE[net] : meta.unit}
         </div>
       </div>
     </Html>
@@ -492,6 +495,7 @@ function GroundPlane() {
 }
 
 function SceneContents({
+  lang,
   data,
   highQuality,
   isMobile,
@@ -499,6 +503,7 @@ function SceneContents({
   visible,
   onSelect,
 }: {
+  lang: Lang;
   data: NetworkData;
   highQuality: boolean;
   isMobile: boolean;
@@ -543,7 +548,7 @@ function SceneContents({
       <NodeCloud key={NETS.filter((n) => visible[n]).join()} entries={entries} onSelect={onSelect} />
       <CrossLayerLinks nodes={data.nodes} links={data.links ?? []} radii={radii} visible={visible} />
       {NETS.filter((net) => visible[net] && visibleCount(data, net) > 0).map((net) => (
-        <ClusterLabel key={net} net={net} count={net === "bitcoin" ? data.bitcoin.node_count : visibleCount(data, net)} radii={radii} />
+        <ClusterLabel key={net} net={net} count={net === "bitcoin" ? data.bitcoin.node_count : visibleCount(data, net)} radii={radii} lang={lang} />
       ))}
       {/*
        * On mobile, OrbitControls is only mounted while exploreMode is on.
@@ -586,7 +591,9 @@ function DetailPanel({
   hasPage,
   isMobile,
   onClose,
+  lang,
 }: {
+  lang: Lang;
   sel: SelectedNode;
   totals: Record<Net, number>;
   hasPage: boolean;
@@ -596,10 +603,10 @@ function DetailPanel({
   const { node, side } = sel;
   const color = NET_META[side].color;
   const rows: { net: Net; count: number; label: string }[] = [
-    { net: "bitcoin", count: node.bitcoinCount, label: "Bitcoin nodes" },
-    { net: "tor", count: node.torCount, label: "Tor relays" },
-    { net: "lightning", count: node.lightningNodes ?? 0, label: "Lightning nodes" },
-    { net: "nostr", count: node.nostrRelays ?? 0, label: "Nostr relays" },
+    { net: "bitcoin", count: node.bitcoinCount, label: lang === "de" ? "Bitcoin-Knoten" : "Bitcoin nodes" },
+    { net: "tor", count: node.torCount, label: lang === "de" ? "Tor-Relays" : "Tor relays" },
+    { net: "lightning", count: node.lightningNodes ?? 0, label: lang === "de" ? "Lightning-Knoten" : "Lightning nodes" },
+    { net: "nostr", count: node.nostrRelays ?? 0, label: lang === "de" ? "Nostr-Relays" : "Nostr relays" },
   ];
   const lnShare = totals.lightning > 0 ? ((node.lightningCapacity ?? 0) / totals.lightning) * 100 : 0;
   const shareOf = (net: Net, count: number) => {
@@ -635,7 +642,7 @@ function DetailPanel({
         </div>
         <button
           onClick={onClose}
-          aria-label="Close"
+          aria-label={lang === "de" ? "Schließen" : "Close"}
           style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: "1.1rem", lineHeight: 1, padding: 0 }}
         >
           ×
@@ -648,17 +655,17 @@ function DetailPanel({
             <div key={r.net} style={{ display: "flex", alignItems: "center", gap: "0.45rem", fontWeight: r.net === side ? 600 : 400 }}>
               <span className="dot" style={{ background: NET_META[r.net].color }} />
               <span style={{ flex: 1 }}>
-                {r.count.toLocaleString("en-US")} {r.label}
+                {fmtInt(r.count, lang)} {r.label}
               </span>
               <span style={{ color: "var(--muted)", fontVariantNumeric: "tabular-nums" }}>
-                {shareOf(r.net, r.count).toFixed(1)}%{r.net === "lightning" ? " of capacity" : ""}
+                {fmtDec(shareOf(r.net, r.count), lang, 1, 1)}{lang === "de" ? "\u00a0%" : "%"}{r.net === "lightning" ? (lang === "de" ? " der Kapazität" : " of capacity") : ""}
               </span>
             </div>
           ))}
       </div>
       {hasPage && (
         <a href={`/hosts/${node.asn.toLowerCase()}`} style={{ display: "inline-block", marginTop: "0.6rem", fontSize: "0.78rem" }}>
-          Provider page
+          {lang === "de" ? "Seite des Hosters" : "Provider page"}
         </a>
       )}
     </div>
@@ -675,6 +682,8 @@ const DPR_HIGH: [number, number] = [1, 2];
 const DPR_LOW = 1;
 
 export default function Scene({ data }: { data: NetworkData | null }) {
+  const lang = useLang();
+  const de = lang === "de";
   const isMobile = useIsMobile();
   const [highQuality, setHighQuality] = useState(true);
   const [selected, setSelected] = useState<SelectedNode | null>(null);
@@ -703,6 +712,7 @@ export default function Scene({ data }: { data: NetworkData | null }) {
         <Suspense fallback={null}>
           {data && (
             <SceneContents
+              lang={lang}
               data={data}
               highQuality={highQuality}
               isMobile={isMobile}
@@ -715,7 +725,7 @@ export default function Scene({ data }: { data: NetworkData | null }) {
       </Canvas>
 
       <button type="button" className="scene-btn scene-effects" onClick={() => setHighQuality((q) => !q)} aria-pressed={highQuality}>
-        {highQuality ? "Glow on" : "Glow off"}
+        {highQuality ? (de ? "Glühen an" : "Glow on") : de ? "Glühen aus" : "Glow off"}
       </button>
 
       {isMobile && (
@@ -725,12 +735,12 @@ export default function Scene({ data }: { data: NetworkData | null }) {
           onClick={() => setExploreMode((e) => !e)}
           aria-pressed={exploreMode}
         >
-          {exploreMode ? "Done" : "Rotate and zoom"}
+          {exploreMode ? (de ? "Fertig" : "Done") : de ? "Drehen und zoomen" : "Rotate and zoom"}
         </button>
       )}
 
       {data && (
-        <div className="scene-toggles" role="group" aria-label="Networks shown">
+        <div className="scene-toggles" role="group" aria-label={de ? "Angezeigte Netze" : "Networks shown"}>
           {NETS.filter((net) => visibleCount(data, net) > 0).map((net) => (
             <button
               key={net}
@@ -748,6 +758,7 @@ export default function Scene({ data }: { data: NetworkData | null }) {
 
       {selected && data && (
         <DetailPanel
+          lang={lang}
           sel={selected}
           totals={{
             bitcoin: data.bitcoin.resolved_count ?? data.bitcoin.node_count,
@@ -774,7 +785,7 @@ export default function Scene({ data }: { data: NetworkData | null }) {
             fontSize: 14,
           }}
         >
-          Loading network data…
+          {de ? "Netzdaten werden geladen …" : "Loading network data…"}
         </div>
       )}
     </div>
