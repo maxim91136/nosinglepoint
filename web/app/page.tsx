@@ -39,7 +39,7 @@ const COPY = {
     toggle: "English",
     toggleLang: "en",
     headline: "Wie zentral sind die Netze, die wir dezentral nennen?",
-    text: "Bitcoin, Tor, Lightning und Nostr sollen keinen einzelnen Ausfallpunkt haben. Diese Seite prüft täglich, bei welchen Hostern (ASNs, also den Netzen von Firmen wie Hetzner oder Amazon) ihre Rechner laufen und wie wenige dieser Firmen die Hälfte eines Netzes kontrollieren würden.",
+    text: "Bitcoin, Tor, Lightning und Nostr sollen keinen einzelnen Ausfallpunkt haben. Diese Seite prüft täglich, bei welchen Hosting-Anbietern (ASNs, also den Netzen von Firmen wie Hetzner oder Amazon) ihre Rechner laufen und wie wenige dieser Firmen die Hälfte eines Netzes kontrollieren würden.",
     guide: "Zur Zwei-Minuten-Einführung",
     guideHref: "/guide/de",
     video: "Die Idee in 30 Sekunden (englisch)",

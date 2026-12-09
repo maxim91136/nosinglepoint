@@ -287,7 +287,7 @@ const T = {
           "Lightning und Nostr: dieselbe Frage für zwei weitere Netze.",
           "What changed: auffällige Änderungen aus den Tagesdaten, auch als Feed.",
           "What if: Hoster abschalten und sehen, was Bitcoin und Tor verlieren.",
-          "Over time: jeder Tageswert seit August 2026.",
+          "Verlauf: jeder Tageswert seit August 2026.",
           "Berichte und Hoster-Seiten: eine Zusammenfassung pro Monat und eine Seite je großem Hoster.",
         ],
       },
