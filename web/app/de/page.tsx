@@ -1,0 +1,18 @@
+import type { Metadata } from "next";
+import Home from "../Home";
+
+const TITLE = "NoSinglePoint.com: wie zentral Bitcoin, Tor, Lightning und Nostr wirklich sind";
+const DESCRIPTION =
+  "Tägliche, offene Daten dazu, wie wenige Hosting-Anbieter und Länder die Bitcoin-Knoten, Tor-Relays, Lightning- und Nostr-Server betreiben: Nakamoto-Koeffizient, HHI, ein Ausfall-Simulator, Monatsberichte und eine 3D-Karte.";
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/de", languages: { en: "/", de: "/de" } },
+  openGraph: { type: "website", url: "https://nosinglepoint.com/de", siteName: "NoSinglePoint.com", title: TITLE, description: DESCRIPTION, locale: "de_DE" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+};
+
+export default function PageDe() {
+  return <Home initialLang="de" />;
+}

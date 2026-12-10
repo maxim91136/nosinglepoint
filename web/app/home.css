@@ -260,7 +260,23 @@
     display: inline;
   }
   .wordmark {
-    font-size: 18px;
+    font-size: 15px;
+    gap: 6px;
+  }
+  .topbar-nav {
+    gap: 4px;
+  }
+  .topbar-nav .btn {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .wordmark svg {
+    width: 22px;
+    height: 22px;
+  }
+  .lang-switch a {
+    padding: 7px 8px;
+    font-size: 13px;
   }
 }
 
@@ -418,4 +434,26 @@
     height: 28px;
     font-size: 12px;
   }
+}
+
+/* Language switch: two visible links, EN | DE. The address decides the language. */
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.lang-switch a {
+  padding: 7px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+  text-decoration: none;
+}
+.lang-switch a.on {
+  background: var(--text);
+  color: var(--ink);
+}
+.lang-switch a:hover:not(.on) {
+  color: var(--text);
 }
