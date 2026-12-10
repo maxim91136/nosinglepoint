@@ -16,7 +16,7 @@ const sans = Public_Sans({
   display: "swap",
 });
 
-const TITLE = "NoSinglePoint: how centralized Bitcoin, Tor, Lightning and Nostr really are";
+const TITLE = "NoSinglePoint.com: how centralized Bitcoin, Tor, Lightning and Nostr really are";
 const DESCRIPTION =
   "Daily, open data on how few hosting providers and countries run Bitcoin nodes, Tor relays, Lightning and Nostr: Nakamoto coefficient, HHI, an outage simulator, monthly reports and a 3D map.";
 
@@ -26,13 +26,13 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: {
     canonical: "/",
-    types: { "application/atom+xml": [{ url: "/feed.xml", title: "NoSinglePoint changes" }] },
+    types: { "application/atom+xml": [{ url: "/feed.xml", title: "NoSinglePoint.com changes" }] },
   },
-  appleWebApp: { title: "NoSinglePoint" },
+  appleWebApp: { title: "NoSinglePoint.com" },
   openGraph: {
     type: "website",
     url: "https://nosinglepoint.com",
-    siteName: "NoSinglePoint",
+    siteName: "NoSinglePoint.com",
     title: TITLE,
     description: DESCRIPTION,
   },

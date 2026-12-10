@@ -54,7 +54,7 @@ export default function EmbedPage() {
                 <CopyBox label="Markdown (badge)" code={`[![${n.name} hosting](${badge})](${SITE})`} />
                 <CopyBox
                   label="HTML (card)"
-                  code={`<a href="${SITE}"><img src="${card}" width="340" height="120" alt="${n.name}: hosting providers that hold half, from NoSinglePoint"></a>`}
+                  code={`<a href="${SITE}"><img src="${card}" width="340" height="120" alt="${n.name}: hosting providers that hold half, from NoSinglePoint.com"></a>`}
                 />
               </div>
             </section>

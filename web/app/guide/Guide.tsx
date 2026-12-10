@@ -148,7 +148,7 @@ const T = {
     back: "← Back to the map",
     other: { href: "/guide/de", label: "Deutsch" },
     title: "A two-minute guide",
-    lead: "What NoSinglePoint measures, in plain words, and how to read it.",
+    lead: "What NoSinglePoint.com measures, in plain words, and how to read it.",
     sections: [
       {
         h: "Nodes and relays",
@@ -230,7 +230,7 @@ const T = {
     back: "← Zurück zur Karte",
     other: { href: "/guide", label: "English" },
     title: "Die Zwei-Minuten-Einführung",
-    lead: "Was NoSinglePoint misst, in einfachen Worten, und wie man es liest.",
+    lead: "Was NoSinglePoint.com misst, in einfachen Worten, und wie man es liest.",
     sections: [
       {
         h: "Knoten und Relays",
@@ -315,7 +315,7 @@ export default function Guide({ lang }: { lang: Lang }) {
   return (
     <main className="guide" lang={lang}>
       <nav className="guide-nav">
-        <a href="/" className="guide-home" aria-label="NoSinglePoint, home">
+        <a href="/" className="guide-home" aria-label="NoSinglePoint.com, home">
           <Wordmark />
         </a>
         <a href={t.other.href} hrefLang={lang === "en" ? "de" : "en"} lang={lang === "en" ? "de" : "en"}>

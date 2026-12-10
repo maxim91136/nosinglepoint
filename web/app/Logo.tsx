@@ -18,7 +18,7 @@ export function Wordmark() {
   return (
     <span className="wordmark">
       <Mark size={20} />
-      <span>NoSinglePoint</span>
+      <span>NoSinglePoint.com</span>
     </span>
   );
 }
