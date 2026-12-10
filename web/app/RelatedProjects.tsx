@@ -62,7 +62,7 @@ export default function RelatedProjects() {
           <a href="/share">{de ? "Bilder teilen" : "Share cards"}</a>
           <a href="/feed.xml">Feed</a>
           <a href="https://github.com/maxim91136/nosinglepoint/blob/main/CHANGELOG.md">v{pkg.version}</a>
-          {/* Dreier-Labs-360-Siegel: Bild liegt als /dl360.svg auf dieser Seite, täglicher Abgleich per .github/workflows/dl360.yml (Vorgabe Dreier Labs) */}
+          {/* Prüfsiegel: Bild liegt als /dl360.svg auf dieser Seite, täglicher Abgleich per .github/workflows/dl360.yml */}
           <a
             id="dl360-marke"
             className="footer-seal"
