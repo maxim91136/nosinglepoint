@@ -158,7 +158,7 @@ export default function Home() {
         {data && <Countries data={data} />}
         {data?.lightning && <Lightning l={data.lightning} />}
         {data?.nostr && <Nostr n={data.nostr} />}
-        {data?.events && <Events events={data.events} today={data.snapshot_date} />}
+        {data?.events && <Events events={data.events} today={data.snapshot_date} news={data.news} />}
         {data && <WhatIf data={data} />}
         {data?.history && <Trends history={data.history} />}
       </main>

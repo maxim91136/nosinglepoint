@@ -1,0 +1,26 @@
+# NoSinglePoint
+
+> Daily, open data on how centralized Bitcoin, Tor, Lightning and Nostr are: how few hosting providers (ASNs) and countries it would take to control more than half of each network. Nakamoto coefficient and Herfindahl-Hirschman Index (HHI) per network, an outage simulator, monthly reports and a page for each of the 40 providers that matter most. No tracking, no cookies. Methodology and scores: CC BY 4.0, code: MIT.
+
+Numbers on the site come from daily snapshots and carry their date. Bitcoin node data comes from bitnodes.io, mining pools and Lightning providers from mempool.space, Tor relays from the Tor network status, Nostr relays from public NIP-66 monitors. A Nakamoto coefficient is a count, not a verdict: a lower number means fewer parties would have to be controlled.
+
+## Pages
+
+- [Home](https://nosinglepoint.com/): today's scores, countries, Lightning, Nostr, what changed, outage simulator, trends, 3D map
+- [Beginner guide, English](https://nosinglepoint.com/guide): what a node, a relay, an ASN, Nakamoto and HHI are
+- [Einsteigerhilfe, Deutsch](https://nosinglepoint.com/guide/de)
+- [Monthly reports](https://nosinglepoint.com/reports): "State of the networks", one per finished month
+- [Providers](https://nosinglepoint.com/hosts): a page per major host with its share in Bitcoin and Tor over time
+- [Embeds and badges](https://nosinglepoint.com/embed): daily-updated SVG badges
+- [Privacy](https://nosinglepoint.com/privacy)
+
+## Open data
+
+- [network.json](https://nosinglepoint.com/data/network.json): latest scores, countries, Lightning, Nostr, history, events
+- [reports.json](https://nosinglepoint.com/data/reports.json): all monthly reports
+- [hosts.json](https://nosinglepoint.com/data/hosts.json): all provider profiles with share series
+- [Atom feed](https://nosinglepoint.com/feed.xml): notable changes, monthly reports and site news
+
+## Source
+
+- [GitHub repository](https://github.com/maxim91136/nosinglepoint): pipeline, site, methodology (README.md)

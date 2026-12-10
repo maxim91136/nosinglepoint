@@ -1,0 +1,42 @@
+[
+  {
+    "date": "2026-12-08",
+    "title": "The whole page now follows the DE/EN switch",
+    "titleDe": "Die ganze Seite folgt jetzt dem DE/EN-Schalter",
+    "link": "/",
+    "text": "Scores, countries, Lightning, Nostr, the outage simulator, trends and the footer switch language together.",
+    "textDe": "Werte, Länder, Lightning, Nostr, Ausfall-Simulator, Verlauf und Fußzeile wechseln gemeinsam die Sprache."
+  },
+  {
+    "date": "2026-12-07",
+    "title": "3D map with all four networks",
+    "titleDe": "3D-Karte mit allen vier Netzwerken",
+    "link": "/",
+    "text": "Bitcoin, Tor, Lightning and Nostr as four clusters, sized by computers with a visible host.",
+    "textDe": "Bitcoin, Tor, Lightning und Nostr als vier Gruppen, nach Rechnern mit sichtbarem Anbieter bemessen."
+  },
+  {
+    "date": "2026-12-06",
+    "title": "Outage simulator, provider pages and monthly reports",
+    "titleDe": "Ausfall-Simulator, Anbieterseiten und Monatsberichte",
+    "link": "/hosts",
+    "text": "Switch off a provider and see what Bitcoin and Tor lose; a page for each of the 40 biggest providers; a report when a month is over.",
+    "textDe": "Einen Anbieter abschalten und sehen, was Bitcoin und Tor verlieren; eine Seite für jeden der 40 größten Anbieter; ein Bericht nach jedem Monat."
+  },
+  {
+    "date": "2026-12-06",
+    "title": "Lightning and Nostr added",
+    "titleDe": "Lightning und Nostr kommen dazu",
+    "link": "/",
+    "text": "Nakamoto coefficient, HHI and the largest providers for two more networks.",
+    "textDe": "Nakamoto-Koeffizient, HHI und größte Anbieter für zwei weitere Netzwerke."
+  },
+  {
+    "date": "2026-12-06",
+    "title": "Embeddable badges",
+    "titleDe": "Einbettbare Abzeichen",
+    "link": "/embed",
+    "text": "Daily-updated SVG badges for each network, free to embed.",
+    "textDe": "Täglich aktualisierte SVG-Abzeichen für jedes Netzwerk, frei einbettbar."
+  }
+]

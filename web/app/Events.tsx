@@ -5,7 +5,7 @@
 // the last 7 days are marked "new". Nothing is stored in the visitor's browser.
 
 import { useEffect, useState } from "react";
-import type { NetworkEvent } from "./networkData";
+import type { NetworkEvent, SiteNews } from "./networkData";
 import Fold from "./Fold";
 import { fmtShortDate, useLang } from "./lang";
 import "./events.css";
@@ -19,7 +19,7 @@ const TONE_LABEL = {
 } as const;
 const TONE_MARK = { better: "▲", worse: "▼", neutral: "•" } as const;
 
-export default function Events({ events, today }: { events: NetworkEvent[]; today: string }) {
+export default function Events({ events, today, news }: { events: NetworkEvent[]; today: string; news?: SiteNews[] }) {
   const lang = useLang();
   const de = lang === "de";
   const longDate = (iso: string) => fmtShortDate(iso, lang, true);
@@ -81,6 +81,23 @@ export default function Events({ events, today }: { events: NetworkEvent[]; toda
           <button type="button" className="btn events-more" onClick={() => setAll(!all)} aria-expanded={all}>
             {all ? (de ? "Weniger zeigen" : "Show fewer") : de ? `Alle ${events.length} zeigen` : `Show all ${events.length}`}
           </button>
+        )}
+        {news && news.length > 0 && (
+          <div className="news">
+            <h3 id="news-title">{de ? "Was ist neu auf der Seite" : "What's new on the site"}</h3>
+            <ul className="news-list">
+              {news.slice(0, 5).map((n, i) => (
+                <li key={`${n.date}-${i}`}>
+                  <time dateTime={n.date}>{longDate(n.date)}</time>
+                  <a href={n.link}>{de ? n.titleDe : n.title}</a>
+                  <span>{de ? n.textDe : n.text}</span>
+                </li>
+              ))}
+            </ul>
+            <a className="news-feed" href="/feed.xml" type="application/atom+xml">
+              {de ? "Alles als Feed (Atom)" : "All of it as a feed (Atom)"}
+            </a>
+          </div>
         )}
         </div>
       </div>

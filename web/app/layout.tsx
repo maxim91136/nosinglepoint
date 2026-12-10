@@ -39,10 +39,44 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
+// Structured data for search engines and AI assistants: the site and its open datasets.
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://nosinglepoint.com/#site",
+      url: "https://nosinglepoint.com/",
+      name: "NoSinglePoint",
+      description: DESCRIPTION,
+      inLanguage: ["en", "de"],
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://nosinglepoint.com/#data",
+      name: "NoSinglePoint: hosting and country concentration of Bitcoin, Tor, Lightning and Nostr",
+      description:
+        "Daily snapshots of how many hosting providers (ASNs) and countries run more than half of the Bitcoin nodes, Tor relays, Lightning nodes and Nostr relays, with Nakamoto coefficient and HHI.",
+      url: "https://nosinglepoint.com/",
+      isPartOf: { "@id": "https://nosinglepoint.com/#site" },
+      license: "https://creativecommons.org/licenses/by/4.0/",
+      isAccessibleForFree: true,
+      temporalCoverage: "2026-08/..",
+      measurementTechnique: "Nakamoto coefficient and Herfindahl-Hirschman Index per network, computed from public node and relay lists resolved to ASNs",
+      distribution: [
+        { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://nosinglepoint.com/data/network.json" },
+        { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://nosinglepoint.com/data/reports.json" },
+        { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://nosinglepoint.com/data/hosts.json" },
+      ],
+    },
+  ],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
         {children}
         <script src="/frisch.js" defer />
       </body>

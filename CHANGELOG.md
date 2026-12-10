@@ -2,6 +2,12 @@
 
 All notable changes to nosinglepoint.com. Versions follow [semantic versioning](https://semver.org); the version shown in the site footer is the one in `package.json`.
 
+## Unreleased
+
+- `llms.txt` and schema.org JSON-LD (WebSite, Dataset with the open JSON files and CC BY 4.0) for search engines and AI assistants.
+- "What's new on the site": the last five entries of `data/neu.json` on the home page, and the same entries in `/feed.xml`.
+- Preview cards (Open Graph and Twitter) with name and Bitcoin/Tor share for each provider page. Simulator links keep the general card: a static page cannot show a different image per link.
+
 ## 2.1.1 – 2026-12-08
 
 - **Fix: the DE/EN switch now covers the whole page.** Until now only the top of the page changed language; every section below stayed English. Scores, countries, Lightning, Nostr, what changed (with German event titles), the outage simulator, trends, the 3D map labels and the footer now follow the switch, with German number and date formats. German browsers open the page in German; the choice is not stored anywhere.
