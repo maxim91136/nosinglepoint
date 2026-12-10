@@ -9,7 +9,7 @@ export function ReportShell({ children }: { children: React.ReactNode }) {
     <>
       <header className="topbar">
         <div className="wrap topbar-inner">
-          <a href="/" className="topbar-home" aria-label="NoSinglePoint, home">
+          <a href="/" className="topbar-home" aria-label="NoSinglePoint.com, home">
             <Wordmark />
           </a>
           <nav className="topbar-nav" aria-label="Site">
