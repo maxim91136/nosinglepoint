@@ -328,6 +328,7 @@ const sitemapUrls = [
   "/hosts",
   ...hosts.map((h) => `/hosts/${h.slug}`),
   "/embed",
+  "/share",
   "/privacy",
   "/datenschutz",
 ];

@@ -4,6 +4,8 @@ All notable changes to nosinglepoint.com. Versions follow [semantic versioning](
 
 ## Unreleased
 
+- **Share cards** (`/share`, `/share/card/<network>.png`): one image per network with one number (providers that host more than half), the data date and, where a snapshot exists, the value about 7 days earlier with its real date. Built from `network.json` with every daily update; a line without data behind it is left out.
+
 - `llms.txt` and schema.org JSON-LD (WebSite, Dataset with the open JSON files and CC BY 4.0) for search engines and AI assistants.
 - "What's new on the site": the last five entries of `data/neu.json` on the home page, and the same entries in `/feed.xml`.
 - Preview cards (Open Graph and Twitter) with name and Bitcoin/Tor share for each provider page. Simulator links keep the general card: a static page cannot show a different image per link.

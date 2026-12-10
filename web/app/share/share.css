@@ -1,0 +1,15 @@
+/* Share cards page. */
+.share-fig {
+  margin: 0 0 var(--s4);
+}
+.share-fig img {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  border: 1px solid var(--line);
+}
+.share-caption {
+  max-width: 720px;
+  color: var(--text-2);
+}
