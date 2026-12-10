@@ -76,6 +76,21 @@
   margin: 0 0 var(--s5);
   text-wrap: balance;
 }
+.hero-ask {
+  font-size: 19px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 var(--s3);
+  max-width: 46ch;
+}
+.hero-why {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-2);
+  margin: 0 0 var(--s3);
+  max-width: 46ch;
+}
 .hero-text {
   font-size: 18px;
   line-height: 1.6;
@@ -200,11 +215,13 @@
   }
   .hero-status { order: 1; }
   .hero h1 { order: 2; }
-  .hero-text { order: 3; }
-  .hero-links { order: 4; }
-  .hero-visual { order: 5; }
-  .hero-facts { order: 6; margin-top: var(--s6) !important; }
-  .hero-copy noscript { order: 7; }
+  .hero-ask { order: 3; }
+  .hero-text { order: 4; }
+  .hero-why { order: 5; }
+  .hero-links { order: 6; }
+  .hero-visual { order: 7; }
+  .hero-facts { order: 8; margin-top: var(--s6) !important; }
+  .hero-copy noscript { order: 9; }
   .hero h1 {
     font-size: 34px;
   }
