@@ -24,6 +24,8 @@ const COPY = {
     toggleLang: "de",
     headline: "How centralized are the networks we call decentralized?",
     text: "Bitcoin, Tor, Lightning and Nostr are built to have no single point of failure. Every day this page checks which hosting providers (ASNs, the networks of companies like Hetzner or Amazon) run their computers, and how few of those companies would control half of each network.",
+    ask: "How many hosting providers would have to fail before half of a network is gone? Measured daily.",
+    why: "For anyone who relies on cloud and hosting providers: concentration risk in numbers instead of opinion.",
     guide: "Read the two-minute guide",
     guideHref: "/guide",
     video: "Watch the 30-second intro",
@@ -40,6 +42,8 @@ const COPY = {
     toggleLang: "en",
     headline: "Wie zentral sind die Netze, die wir dezentral nennen?",
     text: "Bitcoin, Tor, Lightning und Nostr sollen keinen einzelnen Ausfallpunkt haben. Diese Seite prüft täglich, bei welchen Hosting-Anbietern (ASNs, also den Netzen von Firmen wie Hetzner oder Amazon) ihre Rechner laufen und wie wenige dieser Firmen die Hälfte eines Netzes kontrollieren würden.",
+    ask: "Wie viele Hosting-Anbieter müssten ausfallen, bis die Hälfte eines Netzes weg ist? Täglich nachgemessen.",
+    why: "Für alle, die auf Cloud- und Hosting-Anbieter bauen: Konzentrationsrisiko in Zahlen statt Meinung.",
     guide: "Zur Zwei-Minuten-Einführung",
     guideHref: "/guide/de",
     video: "Die Idee in 30 Sekunden (englisch)",
@@ -110,7 +114,9 @@ export default function Home() {
                 {data ? `: ${fmtLongDate(data.snapshot_date, lang)}` : ""}
               </p>
               <h1>{t.headline}</h1>
+              <p className="hero-ask">{t.ask}</p>
               <p className="hero-text">{t.text}</p>
+              <p className="hero-why">{t.why}</p>
               <p className="hero-links">
                 <a href={t.guideHref}>{t.guide}</a>
               </p>
