@@ -323,6 +323,7 @@ const sitemapUrls = [
   "/",
   "/guide",
   "/guide/de",
+  "/de",
   "/reports",
   ...reports.map((r) => `/reports/${r.month}`),
   "/hosts",
