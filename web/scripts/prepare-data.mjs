@@ -170,6 +170,10 @@ const history = readdirSync(SNAPSHOTS_DIR)
 
 const allEvents = detectEvents(history);
 const events = allEvents.slice(0, 60);
+// Hand-written product news (data/neu.json): date, title, link, one sentence. Feeds the site block and the Atom feed.
+const news = JSON.parse(readFileSync(path.join(import.meta.dirname, "..", "..", "data", "neu.json"), "utf-8"))
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 20);
 const reports = buildReports(history, hostName, allEvents, snapshotFile.replace(".json", ""));
 const hosts = buildHosts(history, (asn) => ({
   name: hostName(asn),
@@ -272,6 +276,7 @@ const output = {
     tor: { ...tor, top: undefined, topShare: undefined, dist: undefined },
   })),
   events,
+  news,
   hostSlugs: hosts.map((h) => h.slug),
   links,
   sceneTotals: {
@@ -345,6 +350,15 @@ const reportEntries = reports.slice(0, 12).map(
     <summary>${esc(r.summary.join(" "))}</summary>
   </entry>`,
 );
+const newsEntries = news.map(
+  (n, i) => `  <entry>
+    <id>${esc(`tag:nosinglepoint.com,${n.date}:news-${i}`)}</id>
+    <title>${esc(n.title)}</title>
+    <updated>${n.date}T12:00:00Z</updated>
+    <link href="${SITE}${n.link}"/>
+    <summary>${esc(n.text)}</summary>
+  </entry>`,
+);
 const feedEntries = events.slice(0, 30).map((e, i) => {
   return `  <entry>
     <id>${esc(`tag:nosinglepoint.com,${e.date}:${e.network}-${e.kind}`)}</id>
@@ -363,7 +377,7 @@ const feed = `<?xml version="1.0" encoding="utf-8"?>
   <link rel="self" href="${SITE}/feed.xml"/>
   <updated>${(events[0]?.date ?? snapshotFile.replace(".json", ""))}T12:00:00Z</updated>
   <author><name>NoSinglePoint</name></author>
-${[...reportEntries, ...feedEntries].join("\n")}
+${[...newsEntries, ...reportEntries, ...feedEntries].join("\n")}
 </feed>
 `;
 writeFileSync(path.join(import.meta.dirname, "..", "public", "feed.xml"), feed);

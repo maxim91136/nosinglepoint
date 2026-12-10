@@ -101,6 +101,16 @@ export interface LightningSummary {
   }[];
 }
 
+/** Hand-written product news from data/neu.json. */
+export interface SiteNews {
+  date: string;
+  title: string;
+  titleDe: string;
+  link: string;
+  text: string;
+  textDe: string;
+}
+
 /** A notable day-to-day change (see scripts/events.mjs). */
 export interface NetworkEvent {
   date: string;
@@ -128,6 +138,7 @@ export interface NetworkData {
   connections: Connection[];
   history?: HistoryDay[];
   events?: NetworkEvent[];
+  news?: SiteNews[];
   /** Providers with their own page under /hosts/<slug>. */
   hostSlugs?: string[];
   links?: SceneLink[];

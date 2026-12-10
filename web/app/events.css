@@ -66,3 +66,39 @@
 .events-more {
   margin-top: var(--s5);
 }
+
+/* Site news: the last five hand-written entries from data/neu.json. */
+.news {
+  margin-top: var(--s6);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line);
+}
+.news h3 {
+  margin: 0 0 var(--s3);
+  font-size: 18px;
+}
+.news-list {
+  list-style: none;
+  margin: 0 0 var(--s3);
+  padding: 0;
+}
+.news-list li {
+  display: grid;
+  gap: 2px;
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.news-list time {
+  color: var(--muted);
+  font-size: 13px;
+}
+.news-list a {
+  font-weight: 600;
+}
+.news-list span {
+  color: var(--text-2);
+}
+.news-feed {
+  font-size: 14px;
+}
