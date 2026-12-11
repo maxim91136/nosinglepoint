@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Privacy from "../privacy/Privacy";
+import Privacy from "../../(en)/privacy/Privacy";
 
 export const metadata: Metadata = {
   title: "Datenschutz bei NoSinglePoint",

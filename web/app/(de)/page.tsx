@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { loadHero } from "../heroData";
 import Home from "../Home";
 
 const TITLE = "NoSinglePoint.com: wie zentral Bitcoin, Tor, Lightning und Nostr wirklich sind";
@@ -8,11 +9,11 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/de", languages: { en: "/", de: "/de" } },
-  openGraph: { type: "website", url: "https://nosinglepoint.com/de", siteName: "NoSinglePoint.com", title: TITLE, description: DESCRIPTION, locale: "de_DE" },
+  alternates: { canonical: "/", languages: { de: "/", en: "/en", "x-default": "/" } },
+  openGraph: { type: "website", url: "https://nosinglepoint.com/", siteName: "NoSinglePoint.com", title: TITLE, description: DESCRIPTION, locale: "de_DE" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
-export default function PageDe() {
-  return <Home initialLang="de" />;
+export default function Page() {
+  return <Home initialLang="de" hero={loadHero()} />;
 }

@@ -221,7 +221,8 @@
   .hero-links { order: 6; }
   .hero-visual { order: 7; }
   .hero-facts { order: 8; margin-top: var(--s6) !important; }
-  .hero-copy noscript { order: 9; }
+  .hero-levels { order: 9; }
+  .hero-copy noscript { order: 10; }
   .hero h1 {
     font-size: 34px;
   }
@@ -457,3 +458,11 @@
 .lang-switch a:hover:not(.on) {
   color: var(--text);
 }
+
+/* Language switch: a visible divider so "EN | DE" never reads as one word. */
+.lang-switch { align-items: stretch; }
+.lang-switch .lang-sep { display: inline-flex; align-items: center; color: var(--text-2); opacity: 0.6; font-size: 13px; }
+.lang-switch a { padding-left: 10px; padding-right: 10px; }
+
+/* Why the two levels differ, right under the headline numbers. */
+.hero-levels { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-2); max-width: 60ch; }

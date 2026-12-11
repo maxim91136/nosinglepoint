@@ -17,7 +17,7 @@ Each Nakamoto coefficient comes with a Herfindahl-Hirschman Index (0 = maximally
 ## What is on the site
 
 - **Home**: today's scores, countries, Lightning, Nostr, a "what changed" ticker, an outage simulator ("what if a provider goes down?", shareable links) and trend charts for every day since August 2026, plus a 3D map of all four networks by provider. Sections fold on phones.
-- **`/guide`, `/guide/de`**: a two-minute beginner guide.
+- **`/guide` (German), `/guide/en`**: a two-minute beginner guide.
 - **`/reports`**: a monthly "State of the networks" report, built automatically once a month is over.
 - **`/hosts`**: a page for each of the 40 providers that matter most to Bitcoin and Tor together.
 - **`/embed`**: daily-updated SVG badges and cards to embed elsewhere (`/badge/<network>.svg`).

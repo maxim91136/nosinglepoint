@@ -6,10 +6,13 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-const SRC = "/video/explainer.mp4";
-const POSTER = "/video/explainer-poster.jpg";
+const VIDEO = {
+  en: { src: "/video/explainer.mp4", poster: "/video/explainer-poster.jpg" },
+  de: { src: "/video/explainer-de.mp4", poster: "/video/explainer-de-poster.jpg" },
+} as const;
 
-export default function Explainer({ label, short, close }: { label: string; short: string; close: string }) {
+export default function Explainer({ label, short, close, lang }: { label: string; short: string; close: string; lang: "en" | "de" }) {
+  const { src: SRC, poster: POSTER } = VIDEO[lang];
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
 

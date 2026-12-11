@@ -4,6 +4,10 @@ All notable changes to nosinglepoint.com. Versions follow [semantic versioning](
 
 ## Unreleased
 
+- **German is the default.** `/` is now the German home page, English moved to `/en`. No cookies, no automatic redirect by browser language. The old `/de` redirects to `/` (301, `web/public/_redirects`). Canonical, hreflang (`de`, `en`, `x-default` = `/`), sitemap, `llms.txt` and feed links follow. The beginner guide follows: `/guide` is German, `/guide/en` English, `/guide/de` redirects. Each language has its own root layout (route groups `(de)` and `(en)`), so `<html lang>` is correct in the served HTML.
+- **German 30-second video** (`explainer-de.mp4`), built with `python3 video/whatif.py --lang de`; the player picks the video by page language.
+- The two headline numbers and the data date are in the HTML at build time (no JavaScript needed); a short line explains why the protocol level and the hosting level differ; the EN | DE switch has a visible divider; the no-JavaScript note appears once, in the page language.
+
 - **Share cards** (`/share`, `/share/card/<network>.png`): one image per network with one number (providers that host more than half), the data date and, where a snapshot exists, the value about 7 days earlier with its real date. Built from `network.json` with every daily update; a line without data behind it is left out.
 
 - `llms.txt` and schema.org JSON-LD (WebSite, Dataset with the open JSON files and CC BY 4.0) for search engines and AI assistants.

@@ -321,9 +321,9 @@ writeFileSync(path.join(OUT_DIR, "reports.json"), JSON.stringify(reports));
 writeFileSync(path.join(OUT_DIR, "hosts.json"), JSON.stringify(hosts));
 const sitemapUrls = [
   "/",
+  "/en",
   "/guide",
-  "/guide/de",
-  "/de",
+  "/guide/en",
   "/reports",
   ...reports.map((r) => `/reports/${r.month}`),
   "/hosts",
@@ -357,7 +357,7 @@ const newsEntries = news.map(
     <id>${esc(`tag:nosinglepoint.com,${n.date}:news-${i}`)}</id>
     <title>${esc(n.title)}</title>
     <updated>${n.date}T12:00:00Z</updated>
-    <link href="${SITE}${n.link}"/>
+    <link href="${SITE}${n.link === "/" ? "/en" : n.link}"/>
     <summary>${esc(n.text)}</summary>
   </entry>`,
 );
@@ -366,7 +366,7 @@ const feedEntries = events.slice(0, 30).map((e, i) => {
     <id>${esc(`tag:nosinglepoint.com,${e.date}:${e.network}-${e.kind}`)}</id>
     <title>${esc(e.title)}</title>
     <updated>${e.date}T12:00:00Z</updated>
-    <link href="${SITE}/#events"/>
+    <link href="${SITE}/en#events"/>
     <summary>${esc(e.title)}</summary>
   </entry>`;
 });
