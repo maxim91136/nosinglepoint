@@ -34,8 +34,8 @@ export const siteMetadata: Metadata = {
     siteName: "NoSinglePoint.com",
     title: TITLE,
     description: DESCRIPTION,
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "NoSinglePoint.com" }],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 // Person node as in the Dreier Labs standard (no Organization). Inline, so validators need no lookup.
