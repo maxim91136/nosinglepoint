@@ -315,7 +315,7 @@ export default function Guide({ lang }: { lang: Lang }) {
   return (
     <main className="guide" lang={lang}>
       <nav className="guide-nav">
-        <a href="/" className="guide-home" aria-label="NoSinglePoint.com, home">
+        <a href={lang === "en" ? "/en" : "/"} className="guide-home" aria-label="NoSinglePoint.com, home">
           <Wordmark />
         </a>
         <a href={t.other.href} hrefLang={lang === "en" ? "de" : "en"} lang={lang === "en" ? "de" : "en"}>
@@ -347,7 +347,7 @@ export default function Guide({ lang }: { lang: Lang }) {
         </section>
       ))}
       <p className="guide-cta">
-        <a className="btn" href="/">{t.cta}</a>
+        <a className="btn" href={lang === "en" ? "/en" : "/"}>{t.cta}</a>
       </p>
     </main>
   );

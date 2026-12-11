@@ -198,7 +198,7 @@ export default async function HostPage({ params }: Props) {
               </>
             )}
           </p>
-          <a className="btn" href={`/#whatif=${h.asn}`}>
+          <a className="btn" href={`/en#whatif=${h.asn}`}>
             Try it in the simulator
           </a>
         </div>

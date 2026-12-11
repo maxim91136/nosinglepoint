@@ -51,7 +51,7 @@ const COPY = {
     why: "Für alle, die auf Cloud- und Hosting-Anbieter bauen: Konzentrationsrisiko in Zahlen statt Meinung.",
     guide: "Zur Zwei-Minuten-Einführung",
     guideHref: "/guide/de",
-    video: "Die Idee in 30 Sekunden (englisch)",
+    video: "Die Idee in 30 Sekunden",
     close: "Schließen",
     videoShort: "30-s-Video",
     snapshot: "Letzter Tagesstand",
@@ -66,9 +66,9 @@ const COPY = {
   },
 } as const;
 
-export default function Home({ initialLang = "en", hero = null }: { initialLang?: Lang; hero?: HeroData | null }) {
+export default function Home({ initialLang = "de", hero = null }: { initialLang?: Lang; hero?: HeroData | null }) {
   const [data, setData] = useState<NetworkData | null>(null);
-  // The address decides the language: "/" is English, "/de" is German. Nothing is stored and nothing redirects.
+  // The address decides the language: "/" is German, "/en" is English. Nothing is stored and nothing redirects.
   const lang: Lang = initialLang;
   const t = COPY[lang];
   // Built-in numbers from the build step; the fetched file takes over once it arrives.
@@ -94,7 +94,7 @@ export default function Home({ initialLang = "en", hero = null }: { initialLang?
     <LangContext.Provider value={lang}>
       <header className="topbar">
         <div className="wrap topbar-inner">
-          <a href={lang === "en" ? "/" : "/de"} className="topbar-home" aria-label="NoSinglePoint.com, home">
+          <a href={lang === "en" ? "/en" : "/"} className="topbar-home" aria-label="NoSinglePoint.com, home">
             <Wordmark />
           </a>
           <nav className="topbar-nav" aria-label="Site">
@@ -104,11 +104,11 @@ export default function Home({ initialLang = "en", hero = null }: { initialLang?
             <a href={t.guideHref} className="btn btn-quiet topbar-guide">
               {lang === "en" ? "Guide" : "Einführung"}
             </a>
-            <Explainer label={t.video} short={t.videoShort} close={t.close} />
+            <Explainer label={t.video} short={t.videoShort} close={t.close} lang={lang} />
             <div className="lang-switch" role="group" aria-label={lang === "en" ? "Language" : "Sprache"}>
-              <a href="/" hrefLang="en" lang="en" aria-label="English" aria-current={lang === "en" ? "true" : undefined} className={lang === "en" ? "on" : undefined}>EN</a>
+              <a href="/en" hrefLang="en" lang="en" aria-label="English" aria-current={lang === "en" ? "true" : undefined} className={lang === "en" ? "on" : undefined}>EN</a>
               <span className="lang-sep" aria-hidden="true">|</span>
-              <a href="/de" hrefLang="de" lang="de" aria-label="Deutsch" aria-current={lang === "de" ? "true" : undefined} className={lang === "de" ? "on" : undefined}>DE</a>
+              <a href="/" hrefLang="de" lang="de" aria-label="Deutsch" aria-current={lang === "de" ? "true" : undefined} className={lang === "de" ? "on" : undefined}>DE</a>
             </div>
           </nav>
         </div>

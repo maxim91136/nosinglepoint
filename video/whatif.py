@@ -3,7 +3,7 @@
 Built from web/public/data/network.json (run `npm run prebuild` in web/ first),
 so the numbers are always the current ones. 1080x1920, 30 fps, about 32 s.
 
-    python3 video/whatif.py [--out whatif.mp4] [--frames DIR]  # --frames: only key frames as PNG
+    python3 video/whatif.py [--lang en|de] [--out whatif.mp4] [--frames DIR]  # --frames: only key frames as PNG
 
 Needs Pillow and ffmpeg. Fonts: Public Sans (Regular, Medium, SemiBold, Bold) and Source Serif 4 600 as TTF,
 looked up in $FONT_DIR (default /tmp/fonts).
@@ -35,6 +35,54 @@ CYAN = (91, 140, 230)
 RED = (224, 106, 92)
 VIOLET = (201, 104, 214)
 TRACK = (23, 26, 31)
+
+LANG = "en"  # set from --lang
+
+TXT = {
+    "en": {
+        "intro": ["What if two", "hosting companies", "went down?"],
+        "intro_sub": "{a} and {b}. Real data, {date}.",
+        "net_head": "Bitcoin and Tor are built to have no single point of failure.",
+        "nodes": "{n} nodes*", "relays": "{n} relays",
+        "net_foot": "* Bitcoin nodes with a visible hosting provider",
+        "hosts_head": "But many of their computers rent servers from the same companies.",
+        "btc_nodes": "{n} Bitcoin nodes", "tor_relays": "{n} Tor relays",
+        "switch_head": "Switch both off.",
+        "half": "half",
+        "gone": "{b} Bitcoin nodes and {t} Tor relays gone at once.",
+        "meaning_head": "Two companies. Two “independent” networks hit at the same time.",
+        "more": ["more providers", "would take out half", "of {name} {unit}"],
+        "units": {"btc": "nodes", "tor": "relays"},
+        "same": "Different networks. Same companies underneath.",
+        "cta": "Switch off any provider yourself, see what changed today, and follow the daily data.",
+        "data": "Data: bitnodes.io, Tor Onionoo, Team Cymru · {date}",
+        "thousands": ",", "pct": "−{p:.0f}%",
+    },
+    "de": {
+        "intro": ["Was, wenn zwei", "Hosting-Firmen", "ausfallen?"],
+        "intro_sub": "{a} und {b}. Echte Daten, {date}.",
+        "net_head": "Bitcoin und Tor sind gebaut, damit es keinen einzelnen Ausfallpunkt gibt.",
+        "nodes": "{n} Knoten*", "relays": "{n} Relays",
+        "net_foot": "* Bitcoin-Knoten mit erkennbarem Hoster",
+        "hosts_head": "Doch viele ihrer Rechner mieten Server bei denselben Firmen.",
+        "btc_nodes": "{n} Bitcoin-Knoten", "tor_relays": "{n} Tor-Relays",
+        "switch_head": "Beide ausschalten.",
+        "half": "Hälfte",
+        "gone": "{b} Bitcoin-Knoten und {t} Tor-Relays auf einen Schlag weg.",
+        "meaning_head": "Zwei Firmen. Zwei „unabhängige“ Netze, gleichzeitig getroffen.",
+        "more": ["weitere Hoster", "löschen die Hälfte", "der {name}-{unit}"],
+        "units": {"btc": "Knoten", "tor": "Relays"},
+        "same": "Verschiedene Netze. Darunter dieselben Firmen.",
+        "cta": "Schalte selbst Hoster aus, sieh, was sich heute geändert hat, und folge den Tagesdaten.",
+        "data": "Daten: bitnodes.io, Tor Onionoo, Team Cymru · {date}",
+        "thousands": ".", "pct": "−{p:.0f} %",
+    },
+}
+
+
+def T() -> dict:
+    return TXT[LANG]
+
 
 FONT_DIR = Path(os.environ.get("FONT_DIR", "/tmp/fonts"))
 SANS = str(FONT_DIR / "PublicSans-{}.ttf")
@@ -163,7 +211,7 @@ def wordmark(d, y: float, a: float, size: int = 64, com: bool = False) -> None:
 
 
 def fmt(n: float) -> str:
-    return f"{round(n):,}"
+    return f"{round(n):,}".replace(",", T()["thousands"])
 
 
 random.seed(7)
@@ -186,21 +234,21 @@ def scene_intro(d, t: float, D: dict) -> None:
     wordmark(d, 360, a)
     f = font("Bold", 92)
     y = 700
-    for i, line in enumerate(["What if two", "hosting companies", "went down?"]):
+    for i, line in enumerate(T()["intro"]):
         text_c(d, y + i * 118, line, f, TEXT, ramp(t, 0.5 + i * 0.25, 0.7))
-    text_c(d, 1180, f"{D['hosts'][0]['name']} and {D['hosts'][1]['name']}. Real data, {nice_date(D['date'])}.", font("Regular", 40), MUTED, ramp(t, 1.6, 0.8))
+    text_c(d, 1180, T()["intro_sub"].format(a=D["hosts"][0]["name"], b=D["hosts"][1]["name"], date=nice_date(D["date"])), font("Regular", 40), MUTED, ramp(t, 1.6, 0.8))
 
 
 def scene_networks(d, t: float, D: dict) -> None:
     a = ramp(t, 0.0, 0.6)
-    para(d, 330, "Bitcoin and Tor are built to have no single point of failure.", font("SemiBold", 64), TEXT, a, 880)
+    para(d, 330, T()["net_head"], font("SemiBold", 64), TEXT, a, 880)
     cluster(d, 330, 1080, 260, ORANGE, ramp(t, 0.6, 1.0))
     cluster(d, 760, 1130, 190, CYAN, ramp(t, 0.9, 1.0))
     text_c(d, 1400, "Bitcoin", font("SemiBold", 46), ORANGE, ramp(t, 1.2, 0.6), x=330)
     text_c(d, 1400, "Tor", font("SemiBold", 46), CYAN, ramp(t, 1.4, 0.6), x=760)
-    text_c(d, 1470, f"{fmt(D['btc']['total'])} nodes*", font("Regular", 36), SOFT, ramp(t, 1.4, 0.6), x=330)
-    text_c(d, 1470, f"{fmt(D['tor']['total'])} relays", font("Regular", 36), SOFT, ramp(t, 1.6, 0.6), x=760)
-    text_c(d, 1700, "* Bitcoin nodes with a visible hosting provider", font("Regular", 30), MUTED, ramp(t, 2.0, 0.6))
+    text_c(d, 1470, T()["nodes"].format(n=fmt(D["btc"]["total"])), font("Regular", 36), SOFT, ramp(t, 1.4, 0.6), x=330)
+    text_c(d, 1470, T()["relays"].format(n=fmt(D["tor"]["total"])), font("Regular", 36), SOFT, ramp(t, 1.6, 0.6), x=760)
+    text_c(d, 1700, T()["net_foot"], font("Regular", 30), MUTED, ramp(t, 2.0, 0.6))
 
 
 def host_rows(d, y0: float, t: float, D: dict, appear: float, off: float = 0.0) -> None:
@@ -217,30 +265,30 @@ def host_rows(d, y0: float, t: float, D: dict, appear: float, off: float = 0.0) 
             d.line((156, y + 78, 160 + ln, y + 78), fill=mix(RED, a), width=7)
         d.text((W - 160, y + 52), h["country"], font=font("Medium", 40), fill=mix(MUTED, a), anchor="ra")
         k = ramp(t, appear + i * 0.5 + 0.3, 1.2)
-        d.text((160, y + 150), f"{fmt(h['btc'] * k)} Bitcoin nodes", font=font("Medium", 42), fill=mix(ORANGE, a))
-        d.text((W - 160, y + 150), f"{fmt(h['tor'] * k)} Tor relays", font=font("Medium", 42), fill=mix(CYAN, a), anchor="ra")
+        d.text((160, y + 150), T()["btc_nodes"].format(n=fmt(h["btc"] * k)), font=font("Medium", 42), fill=mix(ORANGE, a))
+        d.text((W - 160, y + 150), T()["tor_relays"].format(n=fmt(h["tor"] * k)), font=font("Medium", 42), fill=mix(CYAN, a), anchor="ra")
 
 
 def scene_hosts(d, t: float, D: dict) -> None:
-    para(d, 300, "But many of their computers rent servers from the same companies.", font("SemiBold", 60), TEXT, ramp(t, 0, 0.6), 880)
+    para(d, 300, T()["hosts_head"], font("SemiBold", 60), TEXT, ramp(t, 0, 0.6), 880)
     host_rows(d, 720, t, D, 0.8)
 
 
 def bar(d, y: float, label: str, color, total: float, lost_share: float, k: float, a: float) -> None:
     d.text((110, y), label, font=font("SemiBold", 48), fill=mix(color, a))
     pct = lost_share * k
-    d.text((W - 110, y - 22), f"−{pct:.0f}%" if pct >= 0.5 else "0%", font=font("serif", 90), fill=mix(TEXT, a), anchor="ra")
+    d.text((W - 110, y - 22), T()["pct"].format(p=pct) if pct >= 0.5 else "0%", font=font("serif", 90), fill=mix(TEXT, a), anchor="ra")
     y += 90
     d.rounded_rectangle((110, y, W - 110, y + 46), 23, fill=mix(TRACK, a))
     left = (W - 220) * (1 - pct / 100)
     d.rounded_rectangle((110, y, 110 + left, y + 46), 23, fill=mix(color, a))
     mid = 110 + (W - 220) / 2
     d.line((mid, y - 12, mid, y + 58), fill=mix(TEXT, a), width=4)
-    d.text((mid, y + 70), "half", font=font("Regular", 30), fill=mix(MUTED, a), anchor="ma")
+    d.text((mid, y + 70), T()["half"], font=font("Regular", 30), fill=mix(MUTED, a), anchor="ma")
 
 
 def scene_switch(d, t: float, D: dict) -> None:
-    para(d, 250, "Switch both off.", font("Bold", 72), TEXT, ramp(t, 0, 0.5), 880)
+    para(d, 250, T()["switch_head"], font("Bold", 72), TEXT, ramp(t, 0, 0.5), 880)
     host_rows(d, 430, t, D, -5, off=ramp(t, 0.4, 0.8))
     k = ramp(t, 1.4, 2.2)
     bar(d, 1100, "Bitcoin", ORANGE, D["btc"]["total"], D["btc"]["share"], k, ramp(t, 1.0, 0.5))
@@ -248,7 +296,7 @@ def scene_switch(d, t: float, D: dict) -> None:
     text_c(
         d,
         1660,
-        f"{fmt(D['btc']['lost'] * k)} Bitcoin nodes and {fmt(D['tor']['lost'] * k)} Tor relays gone at once.",
+        T()["gone"].format(b=fmt(D["btc"]["lost"] * k), t=fmt(D["tor"]["lost"] * k)),
         font("Regular", 36),
         SOFT,
         ramp(t, 2.6, 0.6),
@@ -256,27 +304,32 @@ def scene_switch(d, t: float, D: dict) -> None:
 
 
 def scene_meaning(d, t: float, D: dict) -> None:
-    para(d, 330, "Two companies. Two “independent” networks hit at the same time.", font("SemiBold", 62), TEXT, ramp(t, 0, 0.6), 880)
+    para(d, 330, T()["meaning_head"], font("SemiBold", 62), TEXT, ramp(t, 0, 0.6), 880)
     f_big = font("serif", 160)
     f_lab = font("Medium", 40)
-    for i, (side, name, color, unit) in enumerate((("btc", "Bitcoin", ORANGE, "nodes"), ("tor", "Tor", CYAN, "relays"))):
+    for i, (side, name, color, unit) in enumerate((("btc", "Bitcoin", ORANGE, T()["units"]["btc"]), ("tor", "Tor", CYAN, T()["units"]["tor"]))):
         a = ramp(t, 0.9 + i * 0.5, 0.6)
         x = 300 if i == 0 else 780
         text_c(d, 900, str(D[side]["more"]), f_big, color, a, x=x)
-        text_c(d, 1080, "more providers", f_lab, SOFT, a, x=x)
-        text_c(d, 1135, f"would take out half", f_lab, SOFT, a, x=x)
-        text_c(d, 1190, f"of {name} {unit}", f_lab, SOFT, a, x=x)
-    para(d, 1420, "Different networks. Same companies underneath.", font("SemiBold", 48), TEXT, ramp(t, 2.4, 0.7), 900)
+        m = T()["more"]
+        text_c(d, 1080, m[0], f_lab, SOFT, a, x=x)
+        text_c(d, 1135, m[1], f_lab, SOFT, a, x=x)
+        text_c(d, 1190, m[2].format(name=name, unit=unit), f_lab, SOFT, a, x=x)
+    para(d, 1420, T()["same"], font("SemiBold", 48), TEXT, ramp(t, 2.4, 0.7), 900)
 
 
 def scene_cta(d, t: float, D: dict) -> None:
     wordmark(d, 680, ramp(t, 0, 0.6), 78, com=True)
-    para(d, 1000, "Switch off any provider yourself, see what changed today, and follow the daily data.", font("Regular", 46), SOFT, ramp(t, 0.6, 0.7), 860)
-    text_c(d, 1600, f"Data: bitnodes.io, Tor Onionoo, Team Cymru · {nice_date(D['date'])}", font("Regular", 28), MUTED, ramp(t, 1.0, 0.6))
+    para(d, 1000, T()["cta"], font("Regular", 46), SOFT, ramp(t, 0.6, 0.7), 860)
+    text_c(d, 1600, T()["data"].format(date=nice_date(D["date"])), font("Regular", 28), MUTED, ramp(t, 1.0, 0.6))
 
 
 def nice_date(iso: str) -> str:
-    return date.fromisoformat(iso).strftime("%b %-d, %Y")
+    d = date.fromisoformat(iso)
+    if LANG == "de":
+        months = ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."]
+        return f"{d.day}. {months[d.month - 1]} {d.year}"
+    return d.strftime("%b %-d, %Y")
 
 
 SCENES = [
@@ -330,9 +383,12 @@ def render(out: Path, D: dict) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--lang", choices=["en", "de"], default="en")
     ap.add_argument("--out", default="whatif.mp4")
     ap.add_argument("--frames", help="write key frames as PNG to this folder and stop")
     args = ap.parse_args()
+    global LANG
+    LANG = args.lang
     D = load()
     if args.frames:
         Path(args.frames).mkdir(parents=True, exist_ok=True)

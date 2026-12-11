@@ -9,11 +9,11 @@ export function ReportShell({ children }: { children: React.ReactNode }) {
     <>
       <header className="topbar">
         <div className="wrap topbar-inner">
-          <a href="/" className="topbar-home" aria-label="NoSinglePoint.com, home">
+          <a href="/en" className="topbar-home" aria-label="NoSinglePoint.com, home">
             <Wordmark />
           </a>
           <nav className="topbar-nav" aria-label="Site">
-            <a href="/" className="btn btn-quiet topbar-guide">
+            <a href="/en" className="btn btn-quiet topbar-guide">
               Live data
             </a>
             <a href="/reports" className="btn btn-quiet">

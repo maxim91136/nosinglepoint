@@ -215,7 +215,7 @@ export default async function ReportPage({ params }: Props) {
             Next: {newer.label}
           </a>
         ) : (
-          <a className="btn" href="/">
+          <a className="btn" href="/en">
             Today’s live data
           </a>
         )}

@@ -89,7 +89,7 @@ export default function Events({ events, today, news }: { events: NetworkEvent[]
               {news.slice(0, 5).map((n, i) => (
                 <li key={`${n.date}-${i}`}>
                   <time dateTime={n.date}>{longDate(n.date)}</time>
-                  <a href={n.link}>{de ? n.titleDe : n.title}</a>
+                  <a href={!de && n.link === "/" ? "/en" : n.link}>{de ? n.titleDe : n.title}</a>
                   <span>{de ? n.textDe : n.text}</span>
                 </li>
               ))}

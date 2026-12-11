@@ -6,7 +6,8 @@ Numbers on the site come from daily snapshots and carry their date. Bitcoin node
 
 ## Pages
 
-- [Home](https://nosinglepoint.com/): today's scores, countries, Lightning, Nostr, what changed, outage simulator, trends, 3D map
+- [Home, German (default)](https://nosinglepoint.com/): today's scores, countries, Lightning, Nostr, what changed, outage simulator, trends, 3D map
+- [Home, English](https://nosinglepoint.com/en): the same in English
 - [Beginner guide, English](https://nosinglepoint.com/guide): what a node, a relay, an ASN, Nakamoto and HHI are
 - [Einsteigerhilfe, Deutsch](https://nosinglepoint.com/guide/de)
 - [Monthly reports](https://nosinglepoint.com/reports): "State of the networks", one per finished month
