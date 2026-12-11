@@ -11,6 +11,3 @@
 /hosts/*/opengraph-image
   Content-Type: image/png
   Cache-Control: public, max-age=3600
-/hosts/*/twitter-image
-  Content-Type: image/png
-  Cache-Control: public, max-age=3600

@@ -1,6 +1,6 @@
 """Social preview image (1200x630) with all four networks.
 
-Writes web/app/opengraph-image.png and web/app/twitter-image.png from the latest
+Writes web/app/opengraph-image.png from the latest
 snapshot and data/layout/asn-positions.json. Needs Pillow; fonts in $FONT_DIR (default /tmp/fonts).
 
     python3 video/og.py
@@ -64,6 +64,5 @@ d2.text((72, 420), "Bitcoin, Tor, Lightning and Nostr, measured", font=sub, fill
 d2.text((72, 454), "daily by the hosting providers that run them.", font=sub, fill=MUTED)
 d2.text((72, 560), "nosinglepoint.com  ·  A project by Dreier Labs", font=font("PublicSans-Medium.ttf", 20), fill=MUTED)
 
-for name in ("opengraph-image.png", "twitter-image.png"):
-    big.save(ROOT / "web/app" / name, optimize=True)
+big.save(ROOT / "web/app" / "opengraph-image.png", optimize=True)
 big.save("/tmp/og-preview.png")
