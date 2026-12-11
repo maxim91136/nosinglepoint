@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { loadHero } from "./heroData";
 import Home from "./Home";
 
 export const metadata: Metadata = {
@@ -6,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <Home initialLang="en" />;
+  return <Home initialLang="en" hero={loadHero()} />;
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { loadHero } from "../heroData";
 import Home from "../Home";
 
 const TITLE = "NoSinglePoint.com: wie zentral Bitcoin, Tor, Lightning und Nostr wirklich sind";
@@ -14,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function PageDe() {
-  return <Home initialLang="de" />;
+  return <Home initialLang="de" hero={loadHero()} />;
 }
