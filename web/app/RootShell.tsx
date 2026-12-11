@@ -38,6 +38,9 @@ export const siteMetadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
+// Person node as in the Dreier Labs standard (no Organization). Inline, so validators need no lookup.
+const STEVE = { "@type": "Person", "@id": "https://dreierlabs.com/#steve", name: "Steve Dreier", url: "https://dreierlabs.com/" };
+
 // Structured data for search engines and AI assistants: the site and its open datasets.
 const JSON_LD = {
   "@context": "https://schema.org",
@@ -49,6 +52,7 @@ const JSON_LD = {
       name: "NoSinglePoint",
       description: DESCRIPTION,
       inLanguage: ["en", "de"],
+      publisher: STEVE,
     },
     {
       "@type": "Dataset",
@@ -57,7 +61,7 @@ const JSON_LD = {
       description:
         "Daily snapshots of how many hosting providers (ASNs) and countries run more than half of the Bitcoin nodes, Tor relays, Lightning nodes and Nostr relays, with Nakamoto coefficient and HHI.",
       url: "https://nosinglepoint.com/",
-      isPartOf: { "@id": "https://nosinglepoint.com/#site" },
+      creator: STEVE,
       license: "https://creativecommons.org/licenses/by/4.0/",
       isAccessibleForFree: true,
       temporalCoverage: "2026-08/..",
