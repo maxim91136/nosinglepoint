@@ -1,7 +1,7 @@
 // Header and footer for the report pages (server-rendered, no JavaScript needed).
-import { Wordmark } from "../Logo";
-import RelatedProjects from "../RelatedProjects";
-import "../home.css";
+import { Wordmark } from "../../Logo";
+import RelatedProjects from "../../RelatedProjects";
+import "../../home.css";
 import "./reports.css";
 
 export function ReportShell({ children }: { children: React.ReactNode }) {
@@ -22,7 +22,7 @@ export function ReportShell({ children }: { children: React.ReactNode }) {
             <a href="/hosts" className="btn btn-quiet topbar-guide">
               Providers
             </a>
-            <a href="/guide" className="btn btn-quiet topbar-guide">
+            <a href="/guide/en" className="btn btn-quiet topbar-guide">
               Guide
             </a>
           </nav>

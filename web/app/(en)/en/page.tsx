@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { loadHero } from "../heroData";
-import Home from "../Home";
+import { loadHero } from "../../heroData";
+import Home from "../../Home";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/en", languages: { de: "/", en: "/en", "x-default": "/" } },

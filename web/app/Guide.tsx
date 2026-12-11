@@ -2,7 +2,7 @@
 // inline diagrams, so it reads fine without JavaScript and is easy to link.
 
 import "./guide.css";
-import { Wordmark } from "../Logo";
+import { Wordmark } from "./Logo";
 
 type Lang = "en" | "de";
 
@@ -146,7 +146,7 @@ function SharedHostDiagram({ lang }: { lang: Lang }) {
 const T = {
   en: {
     back: "← Back to the map",
-    other: { href: "/guide/de", label: "Deutsch" },
+    other: { href: "/guide", label: "Deutsch" },
     title: "A two-minute guide",
     lead: "What NoSinglePoint.com measures, in plain words, and how to read it.",
     sections: [
@@ -228,7 +228,7 @@ const T = {
   },
   de: {
     back: "← Zurück zur Karte",
-    other: { href: "/guide", label: "English" },
+    other: { href: "/guide/en", label: "English" },
     title: "Die Zwei-Minuten-Einführung",
     lead: "Was NoSinglePoint.com misst, in einfachen Worten, und wie man es liest.",
     sections: [

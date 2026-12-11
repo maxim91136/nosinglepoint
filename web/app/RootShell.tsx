@@ -20,12 +20,11 @@ const TITLE = "NoSinglePoint.com: how centralized Bitcoin, Tor, Lightning and No
 const DESCRIPTION =
   "Daily, open data on how few hosting providers and countries run Bitcoin nodes, Tor relays, Lightning and Nostr: Nakamoto coefficient, HHI, an outage simulator, monthly reports and a 3D map.";
 
-export const metadata: Metadata = {
+export const siteMetadata: Metadata = {
   metadataBase: new URL("https://nosinglepoint.com"),
   title: TITLE,
   description: DESCRIPTION,
   alternates: {
-    canonical: "/",
     types: { "application/atom+xml": [{ url: "/feed.xml", title: "NoSinglePoint.com changes" }] },
   },
   appleWebApp: { title: "NoSinglePoint.com" },
@@ -72,9 +71,9 @@ const JSON_LD = {
   ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export function RootShell({ lang, children }: { lang: "de" | "en"; children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang={lang} className={`${serif.variable} ${sans.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
         {children}
