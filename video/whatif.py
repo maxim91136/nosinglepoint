@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 import random
 import subprocess
@@ -84,7 +83,7 @@ def T() -> dict:
     return TXT[LANG]
 
 
-FONT_DIR = Path(os.environ.get("FONT_DIR", "/tmp/fonts"))
+FONT_DIR = Path(os.environ.get("FONT_DIR", "/tmp/fonts"))  # nosec B108  -- font folder, only read; set FONT_DIR to change it
 SANS = str(FONT_DIR / "PublicSans-{}.ttf")
 
 

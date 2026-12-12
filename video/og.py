@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-FONT_DIR = Path(os.environ.get("FONT_DIR", "/tmp/fonts"))
+FONT_DIR = Path(os.environ.get("FONT_DIR", "/tmp/fonts"))  # nosec B108  -- font folder, only read; set FONT_DIR to change it
 W, H = 1200, 630
 BG, TEXT, MUTED = (11, 12, 14), (236, 233, 225), (141, 146, 154)
 NETS = [  # key, colour, label, cluster centre
@@ -35,7 +35,7 @@ def dot(x, y, r, col, a):
     d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=col + (a,))
 
 rnd = random.Random(7)
-for key, col, label, (cx, cy) in NETS:
+for key, col, _label, (cx, cy) in NETS:
     dist = snap[key].get("asn_distribution", {})
     total = sum(dist.values()) or 1
     radius = 30 + 42 * math.sqrt(min(1, total / 9000))
@@ -49,7 +49,7 @@ for key, col, label, (cx, cy) in NETS:
 
 big = img.resize((W, H), Image.LANCZOS)
 d2 = ImageDraw.Draw(big)
-for key, col, label, (cx, cy) in NETS:
+for _key, col, label, (cx, cy) in NETS:
     f = font("PublicSans-SemiBold.ttf", 17)
     tw = d2.textlength(label, font=f)
     d2.ellipse([cx - tw / 2 - 14, cy + 86, cx - tw / 2 - 6, cy + 94], fill=col)
@@ -65,4 +65,4 @@ d2.text((72, 454), "daily by the hosting providers that run them.", font=sub, fi
 d2.text((72, 560), "nosinglepoint.com  ·  A project by Dreier Labs", font=font("PublicSans-Medium.ttf", 20), fill=MUTED)
 
 big.save(ROOT / "web/app" / "opengraph-image.png", optimize=True)
-big.save("/tmp/og-preview.png")
+big.save("/tmp/og-preview.png")  # nosec B108  -- preview copy for a look, nothing reads it back
