@@ -223,3 +223,19 @@ a:hover {
     animation: none !important;
   }
 }
+
+/* Umzugshinweis (bis zur Weiterleitung am 15.12.2026) */
+.move-notice {
+  margin: 0;
+  padding: 10px var(--gutter);
+  background: #2b1c30;
+  border-bottom: 1px solid #f2b544;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+}
+.move-notice a {
+  color: #f2b544;
+  font-weight: 600;
+}

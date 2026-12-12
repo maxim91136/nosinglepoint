@@ -80,6 +80,20 @@ export function RootShell({ lang, children }: { lang: "de" | "en"; children: Rea
     <html lang={lang} className={`${serif.variable} ${sans.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
+        {/* Umzug zum 15.12.2026: gleiche Daten und Seiten im Bereich „Netze“ von NotSoDeFi. */}
+        <p className="move-notice" role="note" lang={lang}>
+          {lang === "de" ? (
+            <>
+              <strong>Umzug:</strong> NoSinglePoint zieht am 15. Dezember 2026 zu NotSoDeFi um. Alle Daten und Seiten gibt es schon
+              jetzt unter <a href="https://notsodefi.com/de/networks">notsodefi.com/de/networks</a>.
+            </>
+          ) : (
+            <>
+              <strong>Moving:</strong> NoSinglePoint moves to NotSoDeFi on 15 December 2026. All data and pages are already at{" "}
+              <a href="https://notsodefi.com/networks">notsodefi.com/networks</a>.
+            </>
+          )}
+        </p>
         {children}
         <script src="/frisch.js" defer />
       </body>
