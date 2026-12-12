@@ -1,8 +1,7 @@
 name: Daily data pipeline
 
+# Seit dem Umzug (15.12.2026) misst NotSoDeFi täglich (.github/workflows/networks.yml dort). Hier nur noch von Hand.
 on:
-  schedule:
-    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:
