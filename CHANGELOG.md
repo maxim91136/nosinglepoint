@@ -4,6 +4,8 @@ All notable changes to nosinglepoint.com. Versions follow [semantic versioning](
 
 ## Unreleased
 
+- **Move notice.** Every page shows a short notice (German or English) that NoSinglePoint moves to NotSoDeFi on 15 December 2026, with a link to the same data at notsodefi.com/networks.
+
 - **German is the default.** `/` is now the German home page, English moved to `/en`. No cookies, no automatic redirect by browser language. The old `/de` redirects to `/` (301, `web/public/_redirects`). Canonical, hreflang (`de`, `en`, `x-default` = `/`), sitemap, `llms.txt` and feed links follow. The beginner guide follows: `/guide` is German, `/guide/en` English, `/guide/de` redirects. Each language has its own root layout (route groups `(de)` and `(en)`), so `<html lang>` is correct in the served HTML.
 - **German 30-second video** (`explainer-de.mp4`), built with `python3 video/whatif.py --lang de`; the player picks the video by page language.
 - The two headline numbers and the data date are in the HTML at build time (no JavaScript needed); a short line explains why the protocol level and the hosting level differ; the EN | DE switch has a visible divider; the no-JavaScript note appears once, in the page language.
