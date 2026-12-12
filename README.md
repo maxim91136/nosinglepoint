@@ -84,4 +84,4 @@ Current version: **2.1.0** (7 December 2026). See [CHANGELOG.md](CHANGELOG.md) a
 
 ## License
 
-Code: MIT. Methodology/scores: CC BY 4.0.
+Code: MIT. Methodology, scores and own data: CC BY 4.0, credit "Dreier DeFi Score Networks by Steve Dreier (Dreier Labs), notsodefi.com, CC BY 4.0" (this measurement moves into NotSoDeFi as the Networks section). The names (NoSinglePoint, Dreier DeFi Score, Dreier Labs) are not part of the licence.
