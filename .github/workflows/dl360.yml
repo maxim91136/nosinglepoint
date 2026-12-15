@@ -1,9 +1,9 @@
 name: dl360
 # Holt einmal täglich das aktuelle Prüfsiegel dieser Seite von dreierlabs.com und legt es als eigene Datei ab.
 # So baut der Besucher keine Verbindung zu einer fremden Adresse auf.
+# Seit dem Umzug (15.12.2026) leitet die Seite nach notsodefi.com/networks weiter; das Siegel gibt es nicht mehr.
+# Darum kein Zeitplan mehr, nur noch von Hand.
 on:
-  schedule:
-    - cron: "37 7 * * *"   # nach den täglichen Prüfläufen
   workflow_dispatch:
 permissions:
   contents: write
