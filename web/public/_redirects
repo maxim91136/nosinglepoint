@@ -1,4 +1,27 @@
-/de / 301
-/de/ / 301
-/guide/de /guide 301
-/guide/de/ /guide 301
+# Umzug (15.12.2026): NoSinglePoint ist jetzt der Bereich „Netze“ von NotSoDeFi. Jede Adresse zeigt dauerhaft (301)
+# auf dieselbe Seite dort. Deutsch war hier „/“, Englisch „/en“; bei NotSoDeFi ist Englisch „/networks“, Deutsch „/de/networks“.
+/ https://notsodefi.com/de/networks 301
+/en https://notsodefi.com/networks 301
+/en/ https://notsodefi.com/networks 301
+/de https://notsodefi.com/de/networks 301
+/de/ https://notsodefi.com/de/networks 301
+/guide https://notsodefi.com/de/networks/guide 301
+/guide/ https://notsodefi.com/de/networks/guide 301
+/guide/de https://notsodefi.com/de/networks/guide 301
+/guide/en https://notsodefi.com/networks/guide 301
+/reports https://notsodefi.com/networks/reports 301
+/reports/:month https://notsodefi.com/networks/reports/:month 301
+/hosts https://notsodefi.com/networks/hosts 301
+/hosts/:slug https://notsodefi.com/networks/hosts/:slug 301
+/hosts/:slug/opengraph-image https://notsodefi.com/networks/og/:slug.png 301
+/embed https://notsodefi.com/networks/embed 301
+/share https://notsodefi.com/networks/share 301
+/share/card/:name https://notsodefi.com/networks/share/card/:name 301
+/privacy https://notsodefi.com/privacy 301
+/datenschutz https://notsodefi.com/de/privacy 301
+/feed.xml https://notsodefi.com/networks/feed.xml 301
+/data/:file https://notsodefi.com/networks/data/:file 301
+/badge/:file https://notsodefi.com/networks/badge/:file 301
+/llms.txt https://notsodefi.com/llms.txt 301
+/sitemap.xml https://notsodefi.com/sitemap.xml 301
+/* https://notsodefi.com/networks 301

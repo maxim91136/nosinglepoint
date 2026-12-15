@@ -4,6 +4,8 @@ All notable changes to nosinglepoint.com. Versions follow [semantic versioning](
 
 ## Unreleased
 
+- **Moved to NotSoDeFi (15 December 2026).** Every address redirects permanently (301) to the same page in the Networks section of notsodefi.com (`web/public/_redirects`). The browser-language entry function is gone (nothing left to choose), and the daily pipeline runs at NotSoDeFi now; here it only runs by hand.
+
 - **Move notice.** Every page shows a short notice (German or English) that NoSinglePoint moves to NotSoDeFi on 15 December 2026, with a link to the same data at notsodefi.com/networks.
 
 - **German is the default.** `/` is now the German home page, English moved to `/en`. No cookies, no automatic redirect by browser language. The old `/de` redirects to `/` (301, `web/public/_redirects`). Canonical, hreflang (`de`, `en`, `x-default` = `/`), sitemap, `llms.txt` and feed links follow. The beginner guide follows: `/guide` is German, `/guide/en` English, `/guide/de` redirects. Each language has its own root layout (route groups `(de)` and `(en)`), so `<html lang>` is correct in the served HTML.
