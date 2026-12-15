@@ -1,3 +1,5 @@
+/* Doppeltipp vergrößert nicht, Zwei-Finger-Zoom bleibt */
+*{touch-action:manipulation}
 /* NoSinglePoint design tokens and base styles.
    Plain CSS so everything also applies without JavaScript. */
 :root {
